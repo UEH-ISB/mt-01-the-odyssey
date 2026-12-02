@@ -1,0 +1,77 @@
+/*
+ * MT-01 design tokens — direction A "Học thuật, rõ ràng" (chosen 2026-12-01).
+ * Source: docs/systems/UX.md — WCAG 2.2 AA, light theme only (Q10), 360 px, keyboard-only.
+ * CSS custom properties only. Contrast ratios computed with the WCAG formula.
+ * Font files are NOT loaded here (adding a font source is a dependency — ask first); system-ui is the fallback.
+ */
+
+:root {
+  /* ---------- Colour: base ---------- */
+  --color-bg: #ffffff;
+  --color-surface: #f5f7fa;
+  --color-text: #1b2533;            /* 15.5:1 on bg · 14.4:1 on surface */
+  --color-text-muted: #4a5565;      /* 7.6:1 on bg · 7.0:1 on surface */
+  --color-border: #848e9d;          /* 3.3:1 on bg · 3.1:1 on surface (WCAG 1.4.11 ≥ 3:1) */
+
+  /* ---------- Colour: brand ---------- */
+  --color-primary: #1f4e79;         /* 8.7:1 on bg · 8.1:1 on surface */
+  --color-primary-hover: #173b5c;
+  --color-on-primary: #ffffff;      /* 8.7:1 on primary · 11.6:1 on primary-hover */
+  --color-focus: #1f4e79;           /* focus ring, 8.7:1 on bg */
+
+  /* ---------- Colour: status (always with text/icon, never colour alone — WCAG 1.4.1) ---------- */
+  --color-approved-fg: #1e6b3a;     /* 5.7:1 on approved-bg */
+  --color-approved-bg: #e6f4ea;
+  --color-pending-fg: #8a5300;      /* 5.8:1 on pending-bg */
+  --color-pending-bg: #fff4de;
+  --color-missing-fg: #b3261e;      /* 5.7:1 on missing-bg · "Đang thiếu" PLO, errors */
+  --color-missing-bg: #fdecea;
+  --color-on-danger: #ffffff;       /* 6.5:1 on missing-fg */
+
+  /* ---------- Typography ---------- */
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-size-sm: 0.875rem;         /* 14 px — captions only */
+  --font-size-base: 1rem;           /* 16 px body */
+  --font-size-lg: 1.25rem;          /* 20 px */
+  --font-size-xl: 1.5625rem;        /* 25 px */
+  --font-size-2xl: 1.9375rem;       /* 31 px */
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height-body: 1.6;
+  --line-height-heading: 1.25;
+
+  /* ---------- Spacing (base 4 px) ---------- */
+  --space-1: 0.25rem;               /* 4 */
+  --space-2: 0.5rem;                /* 8 */
+  --space-3: 0.75rem;               /* 12 */
+  --space-4: 1rem;                  /* 16 */
+  --space-5: 1.5rem;                /* 24 */
+  --space-6: 2rem;                  /* 32 */
+  --space-7: 3rem;                  /* 48 */
+
+  /* ---------- Shape ---------- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 2px;
+
+  /* ---------- Layout ---------- */
+  --target-min: 24px;               /* WCAG 2.2 · 2.5.8 target size */
+  --layout-min: 360px;              /* de-bai.md:93 */
+  --breakpoint-card: 600px;         /* Test bank table → cards below this (UX Q8); reference value — media queries cannot read vars */
+  --content-max: 72rem;
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 150ms;
+  --easing-standard: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+  }
+}

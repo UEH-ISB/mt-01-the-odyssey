@@ -69,6 +69,50 @@ curl -s localhost:8000/health       # phải ra {"status":"ok", ...}
 
 ---
 
+## Cài lại toàn bộ môi trường (BE + FE + Agent) — sau `git clone` / `git pull`
+
+Các thư mục nặng **không lên git** (`.gitignore`): `.venv/`, `node_modules/`, `dist/`, `.env`, các cache.
+Sau khi clone, tạo lại chúng bằng các lệnh dưới. Hướng dẫn cài công cụ có ảnh: [`docs/installations.md`](docs/installations.md).
+
+**Cần sẵn:** Git · Python 3.11+ (máy đang dùng 3.10.11 vẫn chạy được) · Node.js 22 LTS trở lên kèm npm
+(máy đang dùng Node 26.13.1, npm 11.20.0). Kiểm: `python --version` · `node -v` · `npm -v`.
+
+```powershell
+# 1) Back-end + AI Agent (FastAPI, LangGraph==1.2.24, pytest, ruff) — Windows PowerShell
+python -m venv .venv
+.venv\Scripts\activate                 # macOS/Linux: source .venv/bin/activate
+pip install -r requirements.txt
+
+# 2) Front-end (React 19 + Vite 8 + TypeScript) — đúng phiên bản trong package-lock.json
+npm ci
+
+# 3) Biến môi trường — TỰ điền key, không dán vào chat, không commit
+copy .env.example .env                 # macOS/Linux: cp .env.example .env
+```
+
+**Chạy** (hai terminal):
+
+| | Lệnh | Mở |
+|---|---|---|
+| Back-end | `python -m uvicorn src.main:app --reload --port 8000` | http://localhost:8000/docs |
+| Front-end | `npm run dev` | http://localhost:5173 |
+
+**Kiểm sau khi cài:**
+
+```powershell
+python -m pytest tests/ -q                                         # 45 passed
+python -m ruff check src/ tests/                                   # All checks passed!
+python -c "from langgraph.graph import StateGraph; print('ok')"    # ok
+npx tsc -b                                                         # không in gì = đạt
+npm run lint                                                       # 0 errors
+git check-ignore -v .env .venv node_modules                        # cả ba đều bị chặn
+```
+
+Tài liệu thiết kế của Ex 1.1–1.4 nằm ở [`docs/systems/`](docs/systems/) (`ARCHITECTURE_5BLOCK.md`, `SPEC.md`,
+`API.md`, `BACKEND_PLAN.md`, `AGENT.md`, ...).
+
+---
+
 ## `make test` sẽ ra đỏ. Đó là đúng.
 
 ```bash

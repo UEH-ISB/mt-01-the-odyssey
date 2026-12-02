@@ -119,16 +119,7 @@ Nói rõ từ buổi 01, nhắc lại mỗi khi có người muốn thêm:
 
 - Không tích hợp LMS thật (Canvas/Moodle). Nhập file là đủ.
 - Chỉ xử lý bài trắc nghiệm. Không chấm bài tự luận.
-- Không multi-agent, không fine-tune, không vector DB có phí.
-- Không Next.js ở bản cơ bản. Streamlit trước, đẹp sau.
+
 
 **Từ chối quan trọng ngang lựa chọn** — và đây cũng là câu mentor phải nói với đội ở tuần 3.
 
-## Dữ liệu và giới hạn
-
-Dữ liệu tập gồm syllabus và nội dung môn mẫu, PLO mẫu (`data/plo.md`) và bài nộp **mô phỏng**.
-**Không dùng dữ liệu sinh viên thật. Không dùng tài liệu chưa được phép chia sẻ.**
-
-MT-01 là **đề tập để mentor học kỹ thuật**, không phải thiết kế để triển khai ở Trường Tài năng.
-Hướng nghiên cứu này muốn đi tiếp thành đề tài thật thì cần khảo sát người dùng thật, dữ liệu thật
-và phê duyệt của trường — ba thứ khoá đào tạo không có.

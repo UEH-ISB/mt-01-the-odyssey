@@ -68,3 +68,14 @@ out/
 # The Odyssey: chan moi bien the .env, tru file mau.
 .env.*
 !.env.example
+
+# Front-end (Vite) — cai lai bang `npm ci`
+node_modules/
+.vite/
+*.tsbuildinfo
+*.local
+
+# Cache cua cong cu Python — tu tao lai khi chay
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

@@ -3,6 +3,8 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from src.api.errors import register_error_handlers
+from src.api.routers import assignments, auth, courses, me, questions
 from src.api.routes import router
 from src.config import get_settings
 
@@ -32,6 +34,11 @@ app.add_middleware(
 )
 
 app.include_router(router, prefix="/api/v1")
+
+# MT-01 routers (docs/systems/API.md) — skeleton, task BE-01
+register_error_handlers(app)
+for mt01_router in (auth.router, courses.router, questions.router, assignments.router, me.router):
+    app.include_router(mt01_router, prefix="/api/v1")
 
 
 @app.get("/health")
