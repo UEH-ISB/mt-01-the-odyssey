@@ -13,6 +13,8 @@
 >
 > Each exercise ends with a **Done when** check you run yourself.
 > Shell commands are written for **Git Bash** (the repo's default shell on Windows).
+>
+> **Gate 1 runs through every exercise.** Besides its files in `docs/systems/`, each exercise fills specific sections of the two Gate 1 documents — the **1-page brief** (`docs/brief.md`) and the **PRD** (`docs/prd.md`) — and Exercise 1.2 produces the **wireframe / UI flow** (`docs/ui-flow.md`). Read [§0.5](#05-gate-1--brief-prd-and-ui-flow-built-by-the-four-exercises) first; the source is [`docs_sp/gate-1-chot-de-tai.md`](../docs_sp/gate-1-chot-de-tai.md). In the Vietnamese deck [`buoi-03_vi.html`](buoi-03_vi.html) these are slides `#g1-brief-prd` and `#g1-map`.
 
 ---
 
@@ -20,11 +22,12 @@
 
 | # | Exercise | After slides | Today | Continues in |
 |---|----------|--------------|-------|--------------|
-| 0 | [Before you start — the rules of the game](#0--before-you-start--the-rules-of-the-game) | — | read | — |
-| 1.1 | [5-block map and stack](#exercise-11--5-block-map-and-stack) | 3 – 8 | steps 1 – 6 | every later exercise |
+| 0 | [Before you start — the rules of the game](#0--before-you-start--the-rules-of-the-game) — incl. **0.5 Gate 1: brief vs PRD** | — | read | — |
+| 1.1 | [5-block map and stack](#exercise-11--5-block-map-and-stack) | 3 – 8 | steps 1 – 7 | every later exercise |
 | 1.2 | [Front-end pages and APIs](#exercise-12--front-end-pages-and-apis) | 12 – 15 | steps 1 – 3 | buổi 4: steps 4 – 8 |
 | 1.3 | [Back-end components and APIs](#exercise-13--back-end-components-and-apis) | 18 – 21 | steps 1 – 3 | buổi 4: steps 4 – 7 · DevOps: step 8 |
 | 1.4 | [Agent job, rules and flow](#exercise-14--agent-job-rules-and-flow) | 27 – 29 | steps 1 – 2 | next chapter: steps 3 – 8 |
+| G1 | [Gate 1 — assemble and submit](#gate-1--assemble-and-submit) | — | after 1.4 | deadline: end of week 2 |
 | A | [Appendix — self-learning prompts](#appendix--self-learning-prompts-with-claude-code) | — | any time | — |
 
 Exercise slides in the deck: Ex 1.1 = slides 9 – 10 · Ex 1.2 = 16 – 17 · Ex 1.3 = 22 – 23 · Ex 1.4 = 30 – 31.
@@ -47,6 +50,12 @@ docs/de-bai.md ──► Ex 1.1  docs/systems/ARCHITECTURE_5BLOCK.md      (5 blo
                      └────────────────────────┴──► Ex 1.4  AGENT.md · LANGGRAPH_NOTES.md + src/agent/  (job, rules, flow)
                                                           │
                                                           └──► buổi 4: build, wire, test
+
+Gate 1, built along the way (§0.5):
+  Ex 1.1 ──► creates docs/brief.md + docs/prd.md, fills the foundation
+  Ex 1.2 ──► docs/ui-flow.md (wireframe + UI flow) · brief "Giải pháp" · PRD §3 §4 §5 §6
+  Ex 1.3 ──► brief "Đo thành công" · PRD §2 §3 §5 §6 §7 (the server side)
+  Ex 1.4 ──► brief "Vì sao cần AI" · PRD §5 §6 §7 §8 §9 (the agent side) ──► Gate 1 submit
 ```
 
 **Rule:** the first lines of every document you write in `docs/systems/` say which earlier files it is based on.
@@ -89,7 +98,71 @@ Slide 8 of the deck shows the six steps every software project walks through. **
 | 5 | Deploy | Move to the real environment. Usually buy a **VPS**; serverless only for a small landing page or a personal project. | later chapters (DevOps) |
 | 6 | Maintain | Monitor the running application and fix bugs. | later chapters |
 
-Each document you write in `docs/systems/` is a step 1 – 3 artifact; steps 4 – 6 need a running system, which comes after these skeletons exist.
+Each document you write in `docs/systems/` is a step 1 – 3 artifact; steps 4 – 6 need a running system, which comes after these skeletons exist. The Gate 1 documents of §0.5 sit in the same steps: the **brief** and the **PRD** are step 1 (requirement), the **wireframe / UI flow** is step 2 (design).
+
+### 0.5 Gate 1 — brief, PRD and UI flow, built by the four exercises
+
+**Gate 1 (G1)** is the first of six gates: *settle the problem and the design before writing logic* ([`gate-1-chot-de-tai.md`](../docs_sp/gate-1-chot-de-tai.md), "G1 là gì"). Deadline: end of week 2. It checks four deliverables:
+
+| # | Deliverable | File | Made in |
+|---|---|---|---|
+| 1 | 1-page brief | `docs/brief.md` | created in Ex 1.1, every exercise fills sections |
+| 2 | PRD | `docs/prd.md` | created in Ex 1.1, every exercise fills sections |
+| 3 | Wireframe / UI flow | `docs/ui-flow.md` | **Exercise 1.2**, step 2d |
+| 4 | GitHub repo + AI log | the repo, `.ai-log/` hooks | buổi 01 — only re-check the list in "Gate 1 — assemble and submit" |
+
+Nothing here is extra work at the end: each exercise already reads `de-bai.md` and writes a `docs/systems/` file; its **Gate 1 step** turns that work into the sections below. The brief and the PRD **link** to `docs/systems/` — they never copy it.
+
+#### Brief vs PRD — two documents, two different questions
+
+| | **1-page brief** — `docs/brief.md` | **PRD** — `docs/prd.md` |
+|---|---|---|
+| **Purpose** | Prove the team **understands the problem**: problem, users and solution on one page | Open the brief into something you **can code**: who may do what, how the system reacts |
+| **Answers** | Who has which problem? What does the product do? **Why does it need AI?** What do we deliberately **not** do? Which numbers say we succeeded? | What may each role do? The main flow? Where is a risky action **confirmed**? What does the user see on errors? Where does data come from? Which stack? What is **not decided yet**? |
+| **Readers** | coach, judges, the whole team — read in 2 minutes | the team's developers **and the AI coding agent** — read every day as context |
+| **Shape** | exactly **1 page**, 6 sections; about people, not technology | 9 sections, not long; each links to `docs/systems/` |
+| **Life cycle** | settled at G1; changes only when the scope changes | **living document** — updated **in the same PR as the code**; open points in §9 |
+| **Graded at** | **A1** Problem–Solution fit | **A2** Product thinking; §5 and §6 return at Demo Day as **B1, B3** |
+| **Self-test** | *Cannot fit it on one page → the problem is not settled yet.* | *PRD wrong = code wrong* — the agent reads the PRD, trusts it, and generates code from it. |
+
+The same MT-01 idea at the two levels:
+
+| Idea | Brief — one line, for people | PRD — enough to code and to test |
+|---|---|---|
+| Approving questions | Questions enter an assignment only after the lecturer approves them. | §5: only the course's lecturer may call `POST /questions/{id}/approve`; the confirmation screen shows the question, its PLOs and weights before the click; any other role → the server returns **403**. |
+| Reading suggestion | Why AI: find the right passage to read in the course content. | §6: no matching passage → say "no source", suggest nothing · §7: the course content is the **only** source; every suggestion carries its citation. |
+
+Templates: the brief and the PRD use **exactly** the headings in [`gate-1-chot-de-tai.md`](../docs_sp/gate-1-chot-de-tai.md) sections "1 · 1-page brief" and "2 · PRD" (keep the Vietnamese headings — the checks below grep for them). A section not written yet holds `TODO (Ex 1.x)` with the exercise that will write it.
+
+#### Which exercise fills which section
+
+**W** = writes the section first · **+** = adds to it. After Ex 1.4 every section has a draft.
+
+| Document · section | Ex 1.1 · 5 blocks | Ex 1.2 · Front-End | Ex 1.3 · Back-End | Ex 1.4 · Agent |
+|---|---|---|---|---|
+| **brief** · Bài toán | **W** from "Vấn đề" | | | |
+| · Người dùng mục tiêu (≥ 2 roles) | **W** from "Hai vai…" | | | |
+| · Giải pháp | **W** the one sentence | **+** 3–5 bullets: pages per role | | |
+| · Vì sao cần AI | | | | **W** the five questions, question 2 |
+| · Không làm (Non-goals) | **W** from "Phạm vi cố tình loại khỏi đề" | | | **+** the "Banned" row |
+| · Đo thành công bằng gì | | | **W** acceptance numbers (403 …) | **+** eval: golden ≥ 45 cases |
+| **PRD** · §1 Bối cảnh & Mục tiêu | **W** | | | |
+| · §2 User personas | **W** role · goal | | **+** permissions = role matrix | |
+| · §3 User stories P0/P1/P2 | | **W** MUST → P0 | **+** acceptance criteria | |
+| · §4 Luồng chính | | **W** from the UI flow | | |
+| · §5 Human-in-the-loop | | **W** confirmation screen | **+** server check, 403 | **+** graph interrupt |
+| · §6 Xử lý lỗi & giới hạn | | **W** processing · empty · error | **+** status codes, error format | **+** "no source", step limit, bad LLM output |
+| · §7 Dữ liệu | | | **W** entities, mock data only | **+** citation contract |
+| · §8 Tech stack | **W** the 5 blocks | **+** ADR-001 | **+** layers | **+** pinned versions |
+| · §9 Known Ambiguities | **W** "Cần chốt" + open decisions | **+** | **+** | **+** |
+| **ui-flow.md** · ≥ 6 screens + Mermaid | | **W** — the output of Ex 1.2 | | |
+
+#### Rules for the Gate 1 steps
+
+- **Claude drafts, the team decides.** Non-goals, success metrics and their thresholds are the team's choice (`.agents/rules/hoc-cung-ai.md`): every Gate 1 prompt lists candidates with their source and asks you one at a time.
+- **Every line cites its source** — a `de-bai.md` section or a `docs/systems/` file. A line with no source is marked `(assumed)` or moved to §9.
+- **Through a pull request, never pushed straight.** One branch per exercise (`feature/g1-ex11-brief-prd`, …) → PR into `develop` → one other member reviews → merge. G2 needs **≥ 10 merged PRs**, and they cannot be made up the night before — today's four PRs are the start (gate doc, "Pull Request — bắt đầu từ tuần 1").
+- **When the team changes direction, change the PRD in the same PR as the code.** 9/12 Cohort 1 teams left a stale PRD unflagged and their AI agent generated code for the wrong stack.
 
 ---
 
@@ -171,6 +244,7 @@ The repo, the team and `git clone` were set up in buổi 01 — run `git pull` a
 | 4 | **Propose technologies** — the **`tech-matching`** skill | prompt d — the skill finds the top 3 technologies per block, then interviews you; **you** choose | list 2 options per block, tick the one each `de-bai.md` line supports |
 | 5 | **Check against `de-bai.md`** | prompt e — a plain prompt, no skill: rule · section · where in the file · OK / MISSING / CONFLICT | tick each rule of `de-bai.md` against the file |
 | 6 | **Keep context small** | `/compact` in a long chat · `/clear` between tasks · `/context` to see what fills it | — |
+| 7 | **Gate 1 — create the brief and the PRD** | prompt f — creates `docs/brief.md` + `docs/prd.md` from the templates and fills only the foundation sections; asks you to pick the non-goals | copy the two templates from the gate doc, fill the same sections by hand from your underlined `de-bai.md` |
 
 `/init` **writes or updates CLAUDE.md** by scanning the repo — it does *not* explain the repo to you. This repo already has a CLAUDE.md with the course rules: `/init` will propose changes; keep the rules, review, then share it with the team. To *understand* the repo, ask Claude: `I am new to this repository. Without editing anything, list the top-level folders with one line each, and quote the files that describe the course and the brief.`
 
@@ -537,7 +611,7 @@ Then give me two commands to test it by hand: one that must exit 2 (a .py file w
 
 Test a hook **by hand** before you trust it: feed it a fake event, as in *Done when* below.
 
-### Main steps (continued) — prompts b, c, d
+### Main steps (continued) — prompts b, c, d, e
 
 **Prompt b — read the brief**
 
@@ -578,6 +652,36 @@ rule | de-bai.md section | where in the file | OK / MISSING / CONFLICT.
 Do not fix anything. For each CONFLICT show both sides and ask me which one to change.
 ```
 
+### Step 7 · Gate 1 — create the brief and the PRD, fill the foundation
+
+| Document | Sections this exercise writes | From |
+|---|---|---|
+| `docs/brief.md` | **Bài toán** · **Người dùng mục tiêu** (both roles) · **Giải pháp** (the one sentence only) · **Không làm (Non-goals)** | `de-bai.md` "Vấn đề", "Hai vai và ranh giới quyền", "Ba năng lực", "Phạm vi cố tình loại khỏi đề" |
+| `docs/prd.md` | **§1** Bối cảnh & Mục tiêu · **§2** User personas (role · description · main goal; permissions come in Ex 1.3) · **§8** Tech stack · **§9** Known Ambiguities | the same sections + the "Blocks" table and "Open decisions" of `ARCHITECTURE_5BLOCK.md` + `de-bai.md` "Cần chốt" |
+
+Why these: they are what you just read and decided — the problem, the two roles, the scope, the five blocks. Everything else waits for the exercise that produces it (map in §0.5).
+
+**Prompt f — Gate 1 foundation**
+
+```text
+Read docs/giao-trinh/docs_sp/gate-1-chot-de-tai.md (sections "1 · 1-page brief" and "2 · PRD"),
+docs/de-bai.md and docs/systems/ARCHITECTURE_5BLOCK.md.
+Create docs/brief.md and docs/prd.md with exactly the headings of the two templates.
+Fill ONLY these sections, every line citing its de-bai.md section:
+- brief "Bài toán": who has which problem, in which situation, how they cope today — 2–3 sentences about people, not technology;
+- brief "Người dùng mục tiêu": the 2 roles of "Hai vai và ranh giới quyền" — what each needs;
+- brief "Giải pháp": ONE sentence only;
+- brief "Không làm (Non-goals)": list candidates from "Phạm vi cố tình loại khỏi đề" — do not choose;
+- prd §1, §2 (role · description · main goal), §8 (from the Blocks table), §9 (the 6 items of "Cần chốt"
+  + the "Open decisions" of ARCHITECTURE_5BLOCK.md, each with "decide by: <when>").
+Put "TODO (Ex 1.2)", "TODO (Ex 1.3)" or "TODO (Ex 1.4)" in every other section, following the map in §0.5 of
+docs/giao-trinh/slide/buoi-03_ex.md. Then ask me ONE question at a time to pick 3–5 non-goals.
+```
+
+*Manual — the team decides:* the 3–5 non-goals, and how each role's need is "measured" (brief template: "cần gì, đo bằng gì"). Read the brief aloud: if a sentence names a framework, it belongs in the PRD, not the brief.
+
+Open a PR `docs(g1): tạo brief và PRD — phần nền (Ex 1.1)` from `feature/g1-ex11-brief-prd` into `develop`; another member reviews it.
+
 ### Keep context small
 
 | Command | Does | Does **not** |
@@ -594,10 +698,11 @@ Do not fix anything. For each CONFLICT show both sides and ask me which one to c
 - Choose the technologies **as a team** — Claude compares, you decide.
 - Read a hook command before enabling it — it runs with **your** permissions. Test it with a fake event before trusting it.
 - Read every skill Claude writes before saving it — a skill is instructions Claude will follow later.
+- **Choose the non-goals** as a team — Claude only lists candidates (Gate 1, step 7).
 
 ### Keywords — self-study
 
-5-tier / layered architecture · C4 model · Mermaid flowchart · tech-stack trade-offs · Architecture Decision Record (ADR) · Claude Code memory (CLAUDE.md) · Agent Skills (SKILL.md) · Claude Code hooks (PreToolUse, PostToolUse, Stop, exit code 2, matcher) · plan mode
+5-tier / layered architecture · C4 model · Mermaid flowchart · tech-stack trade-offs · Architecture Decision Record (ADR) · Claude Code memory (CLAUDE.md) · Agent Skills (SKILL.md) · Claude Code hooks (PreToolUse, PostToolUse, Stop, exit code 2, matcher) · plan mode · one-page product brief · PRD (product requirements document) · non-goals
 
 ### Done when — run it yourself
 
@@ -618,6 +723,11 @@ ls .claude/skills/{tech-matching,learn-by-keywords}/SKILL.md      # 2 files, no 
 grep -c '^description: Use when' .claude/skills/*/SKILL.md          # 1 per file
 echo '{"tool_name":"Read","tool_input":{"file_path":".env"}}'        | python .claude/hooks/block_secrets.py; echo "exit=$?"   # exit=2
 echo '{"tool_name":"Read","tool_input":{"file_path":"README.md"}}'   | python .claude/hooks/block_secrets.py; echo "exit=$?"   # exit=0
+# Gate 1 — foundation (step 7)
+grep -cE '^## ' docs/brief.md                                    # 6 — the six brief sections
+grep -cE '^## [1-9]\. ' docs/prd.md                              # 9 — the nine PRD sections
+grep -c 'TODO (Ex 1.1)' docs/brief.md docs/prd.md                # 0 in each file — this exercise's part is done
+grep -ci 'de-bai' docs/brief.md                                  # ≥ 3 — lines cite their source
 ```
 
 ### Common mistakes (mentor watch-list)
@@ -632,6 +742,9 @@ echo '{"tool_name":"Read","tool_input":{"file_path":"README.md"}}'   | python .c
 - A CLAUDE.md that is a copy of `de-bai.md`, or full of vague advice. → Keep only lines that prevent a mistake; link the documents.
 - A `Stop` hook that runs the tests with no `stop_hook_active` check. → Claude can loop forever on a failing test.
 - Expecting a hook to stop *you*. → Hooks only guard Claude's tool calls; your own terminal and editor are not covered.
+- A brief that talks about React, FastAPI and LangGraph. → The brief is about people and the problem; the stack goes in PRD §8.
+- One role in the brief. → The programme requires **≥ 2 roles**; MT-01 has student and lecturer — both go in "Người dùng mục tiêu".
+- Writing every brief and PRD section now "to be done". → Fill only this exercise's sections; the rest stays `TODO (Ex 1.x)` until the exercise that produces it.
 
 ---
 
@@ -641,14 +754,14 @@ echo '{"tool_name":"Read","tool_input":{"file_path":"README.md"}}'   | python .c
 
 ### Task
 
-From [`docs/de-bai.md`](../../de-bai.md) + the 5-block map of Exercise 1.1, propose the main **pages and components** for each user role → write the **UI-UX documents** and the **list of APIs** the pages need from the back-end.
+From [`docs/de-bai.md`](../../de-bai.md) + the 5-block map of Exercise 1.1, propose the main **pages and components** for each user role → write the **UI-UX documents** and the **list of APIs** the pages need from the back-end → draw the **wireframe and UI flow** — Gate 1 deliverable 3 (`docs/ui-flow.md`) — → turn the wireframe into **clickable HTML drafts** of the main pages and walk through them to settle the **UI components and API functions** → fill the user-facing sections of the brief and the PRD.
 
 ### Input & tools
 
 | | |
 |---|---|
 | **Knowledge** | React basics — components, props, state, routing (self-learn with Claude, see the Appendix) · the chat and dashboard patterns (slide 12) — MT-01 uses the dashboard-style one |
-| **Tools** | Claude Code · React + Vite + TypeScript · React Router · optional `frontend-design` plugin / Figma |
+| **Tools** | Claude Code · a web browser + DevTools (HTML drafts, 360 px) · React + Vite + TypeScript · React Router · optional `frontend-design` plugin / Figma |
 | **Files** | `docs/de-bai.md` · `docs/systems/ARCHITECTURE_5BLOCK.md` (Ex 1.1) |
 
 > `docs/de-bai.md`, *Phạm vi cố tình loại khỏi đề*, says "Streamlit trước, đẹp sau" for the basic version. If the team chose React in Exercise 1.1, write it down in `docs/systems/ADR-001-frontend.md` (5 lines: context · options · decision · why · cost).
@@ -673,15 +786,45 @@ The two key pages: **Test bank** (review and approve — the lecturer's gate: ta
 | Kind | Path → main content |
 |---|---|
 | Docs | `docs/systems/SPEC.md` → roles, pages, components, functions, **API list** (MUST / later) · `UX.md` → flows, states, 360 px, accessibility · `FE_PLAN.md` → route tree, component tree, data per page · `ADR-001-frontend.md` |
+| Gate 1 | `docs/ui-flow.md` → **wireframes of ≥ 6 screens** (both roles' main screens, confirmation, processing, error, empty) + **Mermaid UI flow** · `docs/brief.md` "Giải pháp" · `docs/prd.md` §3 §4 §5 §6 |
 | Code | `src/app/` → pages + routes · `src/components/` → reusable UI pieces · `src/lib/api.ts` → one typed function per API · `src/styles/tokens.css` → colours, type, spacing |
+| Drafts | `docs/mockups/` → clickable HTML drafts of the main pages (③ below) — throwaway, not the product |
 | Rules | a "Front-end" section in `CLAUDE.md` |
+
+**③ Visual drafts of the main pages → `docs/mockups/`** (step 2e) — plain HTML + CSS + JS with mock data, opened by double-clicking `index.html`. Each page has a dark **DRAFT** bar naming its role and the `api.ts` functions it would call, and buttons `ok · loading · empty · error` that switch it to each state screen.
+
+| File | Page · role | What you can click | States (`?state=`) | Gate 1 screen it shows |
+|---|---|---|---|---|
+| `style.css` · `mock.js` | shared look (the properties of `tokens.css`) · invented mock data + the DRAFT bar and top bar | — | — | — |
+| `index.html` | list of all pages, grouped by role | links to every page | — | — |
+| `login.html` | **Login** · both | pick a role → lands on that role's first page | `ok · loading · error` | wrong password |
+| `test-bank.html` | **Test bank** ★ · lecturer | edit a weight · **Approve** one, or tick several → **Approve selected** → confirmation dialog → `APPROVED` | `ok · loading · empty · error` | ① lecturer main · ③ confirm approve · ⑥ no course yet · ⑤ save failed |
+| `upload.html` | **Upload course** · lecturer | choose syllabus + content → submit → wait → **Open Test bank** | `ok · loading · done · error` | ④ generating the test bank · ⑤ specific error + Retry |
+| `class-results.html` | **Class results** · lecturer (later) | — | `ok · loading · empty` | ⑥ no submissions yet |
+| `assignment.html` | **Assignment** · student | choose a session · answer 10 questions (approved only) · submit → confirmation → My PLO result | `ok · loading · empty · error` | ⑥ no approved questions · ③ confirm submit · ⑤ submit failed |
+| `my-plo.html` | **My PLO result** ★ · student | bar per PLO · trace to question + weight · reading with its source · new assignment | `ok · loading · empty` | ② student main · ④ loading · ⑥ nothing submitted yet |
+| `forbidden.html` | **No permission (403)** · both | back to the role's first page | `student · lecturer` | ⑤ permission error |
+
+*What it looks like* — the drafts produced by running prompts e1 and e2 on this repo's `docs/systems/SPEC.md`, `UX.md` and `src/styles/tokens.css` (open them: [`docs/mockups/index.html`](../../mockups/index.html)). The dark bar on top is the DRAFT bar, not part of the product. ① – ⑥ are the Gate 1 screens of step 2d.
+
+<table>
+<tr><td width="50%" valign="top"><img src="img/buoi-03-ex12/02-test-bank.png" width="100%" alt="<b>Test bank</b> ★ · lecturer — ① main: PLO + weights, <code>PENDING</code> / <code>APPROVED</code>, edit, approve one or the selected ones"><br><sub><b>Test bank</b> ★ · lecturer — ① main: PLO + weights, <code>PENDING</code> / <code>APPROVED</code>, edit, approve one or the selected ones</sub></td><td width="50%" valign="top"><img src="img/buoi-03-ex12/03-test-bank-confirm.png" width="100%" alt="<b>Test bank</b> — ③ confirmation before Approve: the questions, their PLOs and weights, what happens next"><br><sub><b>Test bank</b> — ③ confirmation before Approve: the questions, their PLOs and weights, what happens next</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="img/buoi-03-ex12/09-my-plo.png" width="100%" alt="<b>My PLO result</b> ★ · student — ② main: bar per PLO, "Đang thiếu" in text + icon, trace, reading with its source"><br><sub><b>My PLO result</b> ★ · student — ② main: bar per PLO, "Đang thiếu" in text + icon, trace, reading with its source</sub></td><td width="50%" valign="top"><img src="img/buoi-03-ex12/07-assignment.png" width="100%" alt="<b>Assignment</b> · student — choose a session, 10 approved questions, counter, submit (asks to confirm)"><br><sub><b>Assignment</b> · student — choose a session, 10 approved questions, counter, submit (asks to confirm)</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="img/buoi-03-ex12/05-upload-loading.png" width="100%" alt="<b>Upload course</b> · lecturer — ④ processing: "Đang sinh test bank…", stay on the page"><br><sub><b>Upload course</b> · lecturer — ④ processing: "Đang sinh test bank…", stay on the page</sub></td><td width="50%" valign="top"><img src="img/buoi-03-ex12/06-upload-error.png" width="100%" alt="<b>Upload course</b> — ⑤ a specific error, chosen files kept, Retry"><br><sub><b>Upload course</b> — ⑤ a specific error, chosen files kept, Retry</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="img/buoi-03-ex12/08-assignment-empty.png" width="100%" alt="<b>Assignment</b> — ⑥ empty: no approved question yet, no start button (correct behaviour)"><br><sub><b>Assignment</b> — ⑥ empty: no approved question yet, no start button (correct behaviour)</sub></td><td width="50%" valign="top"><img src="img/buoi-03-ex12/04-test-bank-empty.png" width="100%" alt="<b>Test bank</b> — ⑥ empty: no course yet → Upload course"><br><sub><b>Test bank</b> — ⑥ empty: no course yet → Upload course</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="img/buoi-03-ex12/12-upload-done.png" width="100%" alt="<b>Upload course</b> — done: questions are <code>PENDING</code> → Open Test bank"><br><sub><b>Upload course</b> — done: questions are <code>PENDING</code> → Open Test bank</sub></td><td width="50%" valign="top"><img src="img/buoi-03-ex12/10-forbidden.png" width="100%" alt="<b>No permission (403)</b> · both roles — ⑤ the page every 403 lands on"><br><sub><b>No permission (403)</b> · both roles — ⑤ the page every 403 lands on</sub></td></tr>
+<tr><td width="50%" valign="top"><img src="img/buoi-03-ex12/01-login-error.png" width="100%" alt="<b>Login</b> · both roles — wrong password, user name kept"><br><sub><b>Login</b> · both roles — wrong password, user name kept</sub></td><td width="50%" valign="top"><img src="img/buoi-03-ex12/11-class-results.png" width="100%" alt="<b>Class results</b> · lecturer (later) — PLO levels of own class only"><br><sub><b>Class results</b> · lecturer (later) — PLO levels of own class only</sub></td></tr>
+<tr><td colspan="2"><img src="img/buoi-03-ex12/13-mobile-360.png" width="100%" alt="Test bank, Assignment and My PLO result at 360 px"><br><sub><b>360 px</b> — Test bank (table → cards), Assignment, My PLO result: no horizontal scroll (<code>de-bai.md</code> "dùng được trên màn hình 360 px")</sub></td></tr>
+</table>
+
+> **For mentors:** these drafts are a worked answer — show them **after** teams have built their own; their pages follow *their* `SPEC.md`. Values that `de-bai.md` "Cần chốt" leaves open (the threshold for a missing PLO, whether weights sum to 100 %, how many questions a new assignment has, how "đã đọc xong" is checked) appear as *chưa chốt* — a draft must not decide them. `docs/ui-flow.md` did not exist yet when the prompts ran, so the state messages come from `UX.md` "States".
 
 ### The eight steps at a glance
 
 | Step | What · why | AI-aided — Claude Code (· manual) | Output → main content |
 |---|---|---|---|
 | **1 Scaffold + rules** · today | **What:** an empty React app + FE rules · **Why:** every later prompt follows the same folders, names and API file · **How:** Vite template → rules in CLAUDE.md | Prompt (below) · *manual:* `npm create vite@latest` → `npm run dev` | `CLAUDE.md` → folders, naming, TS strict · `api.ts` → one typed stub per API |
-| **2 Pages, UX, APIs** · today | Roles → pages → components → APIs; flows, states, look | Draft prompt that marks the MUST APIs + interview with AskUserQuestion; optional `frontend-design` plugin · *manual:* sketch on paper | `SPEC.md` → roles, pages, components, API list · `UX.md` · `tokens.css` |
+| **2 Pages, UX, APIs** · today | Roles → pages → components → APIs; flows, states, look; **wireframe + UI flow** (Gate 1); **clickable HTML drafts** → walk through → settle components and APIs | Draft prompt that marks the MUST APIs + interview with AskUserQuestion; one prompt per draft page; review prompt; optional `frontend-design` plugin · *manual:* sketch on paper, click through the drafts as each role | `SPEC.md` → roles, pages, components, API list · `UX.md` · `tokens.css` · **`ui-flow.md`** → 6 screens + Mermaid · **`docs/mockups/*.html`** |
 | **3 Plan** · today | Routes, components, data per page | `Shift+Tab` plan mode → approve → placeholder pages · *manual:* draw the trees | `FE_PLAN.md` |
 | **4 Guardrails** · buổi 4 | Make rules automatic before the big build | `/hooks`: format + type-check after every edit; permissions | `.claude/settings.json` → `PostToolUse` hooks |
 | **5 Design system** · buổi 4 | Base components from the tokens | Skill `ui-component`: how we build one component | `src/components/ui/` · `.claude/skills/ui-component/SKILL.md` |
@@ -791,6 +934,181 @@ Present them side by side. After I pick one, write src/styles/tokens.css as CSS 
 
 *Manual:* pick a palette and font yourself, check contrast with a contrast checker, write the CSS variables.
 
+**2d — Wireframe + UI flow → `docs/ui-flow.md`** (Gate 1 deliverable 3)
+
+`SPEC.md` says *what* is on each page; `UX.md` says how it behaves. `ui-flow.md` is the picture a coach reads in one minute: **enough screens** and the **right flow**. It need not be pretty — a photographed hand sketch, Figma, Excalidraw or ASCII boxes are all accepted (gate doc, "3 · Wireframe / UI Flow"). It is also the first draft of the architecture diagram of G2 — don't redraw it from scratch later.
+
+The six screens Gate 1 requires, applied to MT-01:
+
+| # | Required screen | MT-01 screen (your names may differ) | Why it is required |
+|---|---|---|---|
+| 1 | Main screen of **role 1** | **Test bank** (lecturer) — questions with PLO + weight, `PENDING` / `APPROVED`, edit weight, Approve | minimum product requirement: ≥ 2 roles |
+| 2 | Main screen of **role 2** | **My PLO result** (student) — level per PLO, missing PLOs, trace, reading with its source, new assignment | a missing second role fails the product condition |
+| 3 | **Confirmation** before a risky action | **Approve question** — shows the question, its PLOs and weights, "students will get it in assignments" · Cancel / Approve | human-in-the-loop, graded at B1 and B3 |
+| 4 | **Processing** state | "Generating the test bank…" after upload · "Finding what to read for PLO3…" | the agent runs 5 – 20 s; without it users think the app froze |
+| 5 | **Error / cannot answer** | "No passage in the course content covers PLO3 — no reading suggested" · generation failed → retry · 403 "only the lecturer of this course can approve" | "handle errors and state the limits clearly" — required |
+| 6 | **Empty** state | student: "No approved questions yet — your lecturer has not approved the test bank" (`de-bai.md`: this is the *correct* behaviour) · lecturer: "No course yet — upload a syllabus" | the first screen a user sees; affects B3 directly |
+
+*Manual:* sketch the six screens on paper (boxes and labels), photograph them into `docs/img/`, then draw the arrows between them and write the condition on every arrow.
+
+*AI-aided:*
+
+```text
+Read docs/systems/SPEC.md, docs/systems/UX.md, the section "3 · Wireframe / UI Flow" of
+docs/giao-trinh/docs_sp/gate-1-chot-de-tai.md, and my sketches in docs/img/ if any.
+Write docs/ui-flow.md:
+1. One "### n · <screen>" section for each of the 6 required screens: the lecturer's main screen, the student's
+   main screen, the confirmation before Approve, processing, error / no source, empty. For each: a low-fidelity
+   wireframe (ASCII boxes, or a link to my photo), what it shows, the user's actions, the api.ts function it calls,
+   and the de-bai.md line it serves.
+2. A "## UI flow" Mermaid flowchart that joins every screen; label every arrow with its condition
+   (role, OK / error, approved questions yes / no, passage found yes / no).
+Write empty and error states in the words the user will read. Mark anything not in SPEC.md or UX.md "(assumed)".
+Ask me before adding a screen that is not in SPEC.md.
+```
+
+*Expected `ui-flow.md` shape (the start — the rest is yours):*
+
+````markdown
+# MT-01 — Wireframe & UI flow
+Based on: docs/systems/SPEC.md · docs/systems/UX.md · de-bai.md
+
+## Screens
+### 1 · Test bank — lecturer, main
++-- Test bank · Course X ----------------------------+
+| [PENDING] Q1 · PLO1 0.6 · PLO3 0.4  [Edit] [Approve] |
++----------------------------------------------------+
+Shows: … · Actions: … · API: getQuestions, updateWeight, approveQuestion · de-bai.md "A"
+### 2 · My PLO result — student, main
+### 3 · Confirm approve
+### 4 · Processing
+### 5 · Error / no source
+### 6 · Empty — no approved questions yet
+
+## UI flow
+```mermaid
+flowchart LR
+  L[Login] --> R{Role?}
+  R -->|Lecturer| TB[Test bank]
+  R -->|Student| Q{Approved questions?}
+  Q -->|No| EM[Empty: not approved yet]
+  TB -->|Approve| CF[Confirm: question · PLO · weights]
+  …
+```
+````
+
+Check yourself: every screen of the table appears in the flow; every flow arrow has a label; both roles are reachable from Login.
+
+**2e — Clickable drafts of the main pages → `docs/mockups/`**
+
+| | |
+|---|---|
+| **What** | one small HTML page per page of `SPEC.md`, with mock data, real buttons and the state screens of `ui-flow.md` |
+| **Why** | a table in `SPEC.md` hides gaps that a screen shows at once: a missing button, data no API returns, a state nobody wrote. Clicking through a draft costs minutes; finding the same gap in React costs hours |
+| **How** | pick a format (below) → one prompt for the shared base → one prompt per page → open in the browser → step 2f |
+
+*Which format?* — pick the one the team can **open in one click** and **change with a short prompt**.
+
+| Format | How you view it | Token cost | Good for | Weak at |
+|---|---|---|---|---|
+| **Static HTML + CSS + JS** ★ recommended | double-click the file — any browser, no install | **low** — shared CSS and mock data written once; each page 60 – 120 lines; small edits later | clickable buttons, dialogs, the four states, a real 360 px test in DevTools; component names carry over to React | it is not the product — it will drift if you keep editing it after step 3 |
+| ASCII / Mermaid in `ui-flow.md` (step 2d) | Markdown preview, GitHub | lowest | which screens, which arrows | no look, no click, no 360 px |
+| One single-file HTML with every page | double-click | medium — every change rewrites part of a long file | sharing one link | grows past what one prompt can edit cleanly |
+| React placeholder pages (step 3) | `npm run dev` | high — routes, types, build errors | the real code | too early: you debug the build before you agree on the screens |
+| Figma (`figma` plugin) | Figma account | high — design data travels through the plugin | a team with a designer | needs an account and a designer; Claude cannot click it for you |
+| Paper / Excalidraw | photo | none | the first sketch (step 2d) | not clickable |
+
+**Rules that keep the drafts cheap:** no library and no CDN (the file must open offline by double-click) · shared `style.css` + `mock.js` written **once**, every page reuses them · **one page per prompt** · ask Claude to reply with a short summary, not the file content · fix by asking for one change ("make the weight input 64 px"), not "redo the page" · mock data only — invented names, no real students.
+
+*Manual first:* list your pages from `SPEC.md` with, for each: the role, the actions to make clickable, the states, the `api.ts` functions (table ③ of the Expected output is the MT-01 shape). This list is the input of every page prompt below.
+
+*AI-aided — prompt e1, the shared base (once):*
+
+```text
+Read docs/systems/SPEC.md, docs/systems/UX.md, docs/ui-flow.md and src/styles/tokens.css.
+Create clickable low-fidelity drafts of the MT-01 pages in docs/mockups/ — plain HTML + CSS + JS,
+no library, no CDN, no build step; every page must open by double-clicking the file.
+This prompt: ONLY the shared base.
+1. docs/mockups/style.css — the custom properties of tokens.css, then small classes for: card, table,
+   badge (PENDING / APPROVED), button, progress bar, the state boxes (loading, empty, error), a <dialog>;
+   a media query for 360 px.
+2. docs/mockups/mock.js — invented mock data: 1 course, the PLOs of data/plo.md, 5 questions with PLO weights
+   (some PENDING), one student's PLO result with a trace to question + weight, one reading suggestion with
+   its location in the course content, 3 fake students. Plus a helper that reads ?state=ok|loading|empty|error
+   from the URL and draws a dark "DRAFT" bar: page name, role, the api.ts functions it would call, a link per state.
+3. docs/mockups/index.html — every page of SPEC.md, grouped by role, with the ui-flow.md screens each one shows.
+No real names or student data. A value that de-bai.md "Cần chốt" leaves open is shown as "chưa chốt" —
+do not invent a threshold or a rule. Each file under 120 lines. Stop after these three files.
+```
+
+*AI-aided — prompt e2, one per page (fill the `<…>` from your page list):*
+
+```text
+Using docs/mockups/style.css and docs/mockups/mock.js (do not change them; if you must, tell me why first),
+create docs/mockups/<file>.html for the page "<Page>" of docs/systems/SPEC.md.
+- Show the components SPEC.md lists for this page, filled with mock data.
+- Clickable: <actions>. A risky action (approve, submit, upload) opens a confirmation <dialog> first.
+- States via ?state=: <states> — use the messages of docs/ui-flow.md word for word.
+- DRAFT bar: role "<role>", api.ts functions <functions>.
+- Works at 360 px and with the keyboard only (real <button>, <label> on every input).
+Under 120 lines. Reply with the path and a 3-line summary — not the file content.
+```
+
+Filled in for the key lecturer page:
+
+```text
+... create docs/mockups/test-bank.html for the page "Test bank" of docs/systems/SPEC.md.
+- Clickable: filter by status, edit a PLO weight (PENDING only), Approve → confirmation dialog showing the
+  question, its PLOs and weights and "students will get it in assignments" → Cancel / Approve → status APPROVED.
+- States: ok · loading · empty ("No course yet — upload a syllabus") · error (403 "only the lecturer of this
+  course can approve").
+- DRAFT bar: role "lecturer", api.ts functions getQuestions, updateWeight, approveQuestion.
+```
+
+Order: `login` → `test-bank` and `my-plo` (the two key pages) → `upload`, `assignment`, `class-results`. Six pages ≈ seven short prompts.
+
+*View them — no server needed:*
+
+```bash
+start docs/mockups/index.html            # Windows   (macOS: open … · Linux: xdg-open …)
+# if the browser blocks a script from a file:// page, serve the folder instead:
+python -m http.server 5500 -d docs/mockups   # then open http://localhost:5500
+```
+
+- **360 px:** `F12` → device toolbar (`Ctrl+Shift+M`) → width 360 → no horizontal scroll, every button reachable.
+- **States:** click `ok · loading · empty · error` in the DRAFT bar of each page.
+- **Keyboard:** `Tab` through a page — every action reachable, focus visible, `Esc` closes the dialog.
+- **Gate 1:** screenshot each state screen into `docs/img/` and link it from the matching section of `docs/ui-flow.md` — screenshots of the drafts are accepted as wireframes.
+- Optional: VS Code "Live Preview" to see changes as Claude writes them; Claude in Chrome takes the screenshots for you (step 7, buổi 4).
+
+**2f — Walk through the drafts: settle the UI components and the API functions**
+
+| | |
+|---|---|
+| **What** | the team clicks through the drafts as each role, following the `de-bai.md` "Acceptance demo", and decides which components and which APIs the real app needs |
+| **Why** | `SPEC.md` was written before anyone could see a page; this is the first time the list of APIs meets real screens |
+| **How** | 15 minutes, one person clicks, the others note → review prompt → the team decides → `SPEC.md` and `api.ts` updated |
+
+*Manual — the walk-through:* lecturer: Login → Upload → Test bank → edit a weight → Approve (dialog) → Class results; then student: Login → Assignment → submit → My PLO result → reading → new assignment; then every `empty` and `error` state. For each screen write down: what data is shown, which action, which `api.ts` function, and anything that felt missing or unclear.
+
+*AI-aided — prompt f, review (Claude reports, the team decides):*
+
+```text
+Read docs/mockups/*.html, docs/systems/SPEC.md, docs/systems/UX.md and src/lib/api.ts. Do not edit anything yet.
+1. Components: list every UI piece the drafts use on more than one page (for example a status badge, a PLO bar,
+   a confirmation dialog, a state box) with its props → candidates for src/components/ui/ (step 5).
+2. APIs: one row per action or piece of data on each page:
+   page · action / data · api.ts function · in the SPEC.md API list? · in api.ts? · roles allowed
+   (de-bai.md "Hai vai và ranh giới quyền").
+3. Gaps: functions the drafts need that SPEC.md lacks; SPEC.md APIs no draft uses; data a page shows that no API returns.
+Then ask me ONE question at a time (AskUserQuestion): keep, drop or rename each gap.
+After my answers, update the API list and the components of SPEC.md and the stubs in src/lib/api.ts. Show me the diff.
+```
+
+*Expected:* a components table of 5 – 8 rows and an API table with a few gaps — for example, the Class results draft needs `getClassResults`, which is not among the step 1 stubs. Then `SPEC.md` and `api.ts` updated, so the API list Exercise 1.3 starts from has been checked against real screens.
+
+*Manual — the team decides:* which gaps become MUST and which wait ("later"); which components to build first. **Stop editing the drafts after this step** — from step 3 the React pages are the truth; the drafts stay as the picture of what was agreed.
+
 ### Step 3 · Plan in plan mode
 
 *Manual:* draw the route tree (`/login`, `/lecturer/upload`, `/lecturer/test-bank`, `/lecturer/results`, `/student/assignment`, `/student/results` — your names may differ), the component tree for each page, which `api.ts` function each needs, and where state lives (URL, server, component).
@@ -815,16 +1133,44 @@ Starting points to reuse next session:
 - **7 Browser check** — open every page at 360 px; keyboard-only pass; stop the back-end and watch the errors (slide 15). Record results in `FE_CHECK.md`.
 - **8 Review + ship** — `/code-review`, `/security-review`, check no secrets in the bundle, deploy with the DevOps section.
 
+### Gate 1 — the user-facing sections of the brief and the PRD
+
+| Document | Sections this exercise writes | From |
+|---|---|---|
+| `docs/brief.md` | **Giải pháp** — keep the one sentence of Ex 1.1, add 3 – 5 bullets on *how*, in user words | `SPEC.md` pages, `ui-flow.md`, `docs/mockups/` |
+| `docs/prd.md` | **§3** User stories (P0 / P1 / P2) · **§4** Luồng chính (happy path) · **§5** Human-in-the-loop — the *screen* side · **§6** Xử lý lỗi & giới hạn — what the user *sees* · **§8** + ADR-001 · **§9** + new open questions | `SPEC.md` API list (MUST → P0), `UX.md`, `ui-flow.md`, `de-bai.md` "Acceptance demo" |
+
+```text
+Read docs/systems/SPEC.md, docs/systems/UX.md, docs/ui-flow.md and docs/de-bai.md ("Acceptance demo").
+Update ONLY these sections and replace their "TODO (Ex 1.2)":
+- docs/brief.md "Giải pháp": keep the one sentence; add 3–5 bullets on how the product does it,
+  one per key page, in the words a lecturer or a student would use — no framework names.
+- docs/prd.md §3: one story "Là <vai>, tôi muốn <hành động>, để <kết quả>" per page function;
+  P0 = every MUST API in SPEC.md, P1 = "later", P2 = nice to have; each story names its SPEC.md page.
+- §4: the numbered happy path of the Acceptance demo, one step per screen of ui-flow.md.
+- §5: one row per risky action (approve a question, edit a weight, submit an assignment, upload a course):
+  the screen where the user confirms and what they see before clicking. Leave "server side: TODO (Ex 1.3)".
+- §6: the processing, empty and error screens — the exact message the user reads.
+- §8: add the front-end choice and link docs/systems/ADR-001-frontend.md. §9: add any new open question.
+Link to SPEC.md, UX.md and ui-flow.md instead of copying them. Show me the diff.
+```
+
+*Manual — the team decides:* which stories are P0 (the MVP) — P0 is a promise for Demo Day; keep the list short.
+
+PR: `docs(g1): wireframe, UI flow, user stories (Ex 1.2)` from `feature/g1-ex12-ui-flow` into `develop`.
+
 ### Manual — do these yourself, no AI
 
 - Run `npm create` / `npm install` yourself — **check each package name** before installing.
 - **No API key in front-end code** — every `VITE_*` value ships to the browser.
 - Review `SPEC.md` against `de-bai.md` — **you own** the page and API list.
 - Mock data only — no real student data. Deploy settings and domain are set by hand.
+- **Sketch the six screens yourself** before asking Claude — the wireframe shows what the *team* thinks the product is.
+- **Click through every draft yourself** as each role (step 2f) — and decide every gap Claude finds; the API list is yours.
 
 ### Keywords — self-study
 
-React components · props & state · React Router · Vite · TypeScript strict · wireframe · user flow · design tokens · responsive design (360 px) · WCAG 2.2 · fetch / REST client
+React components · props & state · React Router · Vite · TypeScript strict · wireframe · user flow · design tokens · responsive design (360 px) · WCAG 2.2 · fetch / REST client · empty / loading / error states · user story · MoSCoW / P0–P2 priority · Mermaid flowchart · low-fidelity prototype · clickable mockup · `<dialog>` element · mock data · DevTools device toolbar
 
 ### Done when — run it yourself
 
@@ -836,10 +1182,31 @@ grep -c 'api.ts' CLAUDE.md                                     # ≥ 1
 npm run build                                                  # exits 0
 npm run dev                                                    # open each page in DevTools device mode at 360 px:
                                                                # renders, no horizontal scroll, no red console error
+# Gate 1 — wireframe, UI flow, user-facing sections
+grep -cE '^### ' docs/ui-flow.md                               # ≥ 6 — one section per required screen
+grep -c '```mermaid' docs/ui-flow.md                           # ≥ 1 — the UI flow
+grep -ciE 'lecturer|giảng viên' docs/ui-flow.md                # ≥ 1 } both roles
+grep -ciE 'student|sinh viên' docs/ui-flow.md                  # ≥ 1 }
+grep -c 'P0' docs/prd.md                                       # ≥ 1 — prioritised user stories
+grep -c 'TODO (Ex 1.2)' docs/brief.md docs/prd.md              # 0 in each file
+# HTML drafts (step 2e – 2f)
+ls docs/mockups/*.html | wc -l                                 # = your pages in SPEC.md + 1 (index.html)
+grep -lE 'cdn|https?://' docs/mockups/*.html                   # prints nothing — no library, opens offline
+grep -c 'state' docs/mockups/test-bank.html                    # ≥ 1 — the state screens can be switched
+grep -c '<dialog' docs/mockups/*.html | grep -v ':0'           # ≥ 1 file — the confirmation before Approve
 ```
+
+Then open `docs/ui-flow.md` on GitHub (or in a Mermaid preview) and check the diagram **renders**. Open `docs/mockups/index.html`: every page opens, every state button works, the Approve dialog appears, and at 360 px nothing scrolls sideways.
 
 ### Common mistakes
 
+- Only the happy path in the wireframe. → The four state screens (confirmation, processing, error, empty) are where Cohort 1 lost most B3 points.
+- An empty state that apologises. → "No approved questions yet" is correct MT-01 behaviour (`de-bai.md` "Vòng lặp theo từng sinh viên"); say what happens next.
+- A UI flow with unlabeled arrows. → Every arrow carries its condition (role, OK / error, yes / no).
+- Drafts written as React, or with Tailwind / Bootstrap from a CDN. → They stop opening by double-click and cost many more tokens; plain HTML is enough to decide screens and APIs.
+- Polishing the drafts for days. → They are throwaway: stop after step 2f and build the real pages from step 3.
+- A draft that shows a number nobody decided ("PLO missing below 50 %"). → Show *chưa chốt* and put the question in PRD §9.
+- Skipping step 2f. → The drafts only pay off when the API list is checked against them; otherwise Ex 1.3 builds the old list.
 - Calling `fetch` inside components instead of `src/lib/api.ts`. → `grep -rn "fetch(" src/app src/components` should print nothing.
 - Hiding the Approve button and calling it "permission". → Fine for UX, but Exercise 1.3 must still return 403.
 - A student page that shows a `PENDING` question or another student's result, or a lecturer page that shows another lecturer's course. → Both break `de-bai.md`.
@@ -1009,6 +1376,37 @@ EXCEPT the role dependency, which reads the X-Role header and returns 403 when t
 - **7 Test vs contract** — `Write one test per row of API.md and one per 403 cell of the role matrix.`
 - **8 Secure + deploy** — secrets, CORS, rate limits, `/security-review`, deploy — with the DevOps section.
 
+### Gate 1 — what the server guarantees: brief metrics and PRD §2 §3 §5 §6 §7
+
+| Document | Sections this exercise writes | From |
+|---|---|---|
+| `docs/brief.md` | **Đo thành công bằng gì** — 2 – 3 product numbers the acceptance demo can show | `de-bai.md` "Yêu cầu đầu ra", "Acceptance demo" |
+| `docs/prd.md` | **§2** + the *Quyền hạn* column = the role matrix · **§3** + acceptance criteria per P0 story · **§5** + the *server* side · **§6** + status codes and the error format · **§7** Dữ liệu · **§8** + layers · **§9** + open points | `API.md` (role matrix), `BACKEND_PLAN.md`, `tasks.json` |
+
+Why here: Cohort 1 had 11/12 teams that blocked risky actions **only in the prompt** — no guard in code. §5 must name *where in the code* the check lives (the role dependency, before the handler), not just "the agent won't do it".
+
+```text
+Read docs/systems/API.md, docs/systems/BACKEND_PLAN.md, docs/systems/tasks.json and docs/de-bai.md
+("Yêu cầu đầu ra", "Acceptance demo", "Hai vai và ranh giới quyền"). Replace every "TODO (Ex 1.3)":
+- docs/brief.md "Đo thành công bằng gì": list 4–6 CANDIDATE metrics, each with a number and the de-bai.md line
+  it comes from (e.g. a student calling approve gets 403; every API.md row has a passing test). Do not choose —
+  ask me one at a time to keep 2–3 and set the numbers.
+- docs/prd.md §2: fill "Quyền hạn" from the role matrix in API.md; link it.
+- §3: under every P0 story, one acceptance criterion that a test can check, naming its tasks.json id.
+- §5: for every risky action already listed, add the server side: endpoint, allowed role, where the check runs
+  (role dependency, before the handler), the status code for any other role.
+- §6: the status codes the user can meet (401, 403, 404, 422, 501 while skeleton) and the error format
+  {"detail","code"}; what the screen shows for each.
+- §7: the entities of BACKEND_PLAN.md, where each comes from (file upload, simulated data) — public,
+  simulated or anonymised data only, no real student data.
+- §8: add the back-end layers; §9: add BACKEND_PLAN.md "Known shortcuts" (e.g. X-Role instead of real login).
+Link to API.md and BACKEND_PLAN.md instead of copying them. Show me the diff.
+```
+
+*Manual — the team decides:* which 2 – 3 metrics, and their numbers. *Check:* the role matrix in PRD §2 and in `API.md` are the **same** table (a link, not a copy).
+
+PR: `docs(g1): role matrix, acceptance criteria, data (Ex 1.3)` from `feature/g1-ex13-prd-server` into `develop`.
+
 ### Manual — do these yourself, no AI
 
 - Write secrets yourself — `.env`, JWT secret, DB password: **never in the chat, never in git**.
@@ -1033,10 +1431,19 @@ curl -s -o /dev/null -w "%{http_code}\n" -X POST localhost:8000/api/v1/questions
 #   501   (skeleton: allowed, not implemented yet)
 python -c "import json; t=json.load(open('docs/systems/tasks.json')); print(len(t), all('test' in x for x in t))"
 #   N True
+# Gate 1 — server side of the PRD
+grep -c 'TODO (Ex 1.3)' docs/brief.md docs/prd.md
+#   0 in each file
+grep -c '403' docs/prd.md
+#   ≥ 1 — §5 says who the server refuses
+grep -c 'API.md' docs/prd.md
+#   ≥ 1 — the role matrix is linked, not copied
 ```
 
 ### Common mistakes
 
+- "Đo thành công" without numbers ("users are happy"). → Every metric has a number the acceptance demo can show.
+- A guard written only as an instruction to the agent. → PRD §5 names the code that refuses (role dependency → 403).
 - Role check inside the service or, worse, only in the UI. → It belongs in a server dependency that runs before the handler.
 - Business rules in routers (`if report.status == ...` inside the route). → Move to the service.
 - `tasks.json` items with no runnable `test`. → A task you cannot check is not a task.
@@ -1192,6 +1599,37 @@ Read the official quickstart and write the general notes in `LANGGRAPH_NOTES.md`
 
 **Then check one link yourself:** open one URL from `LANGGRAPH_NOTES.md` and compare it with its bullets.
 
+### Gate 1 — why AI, and the agent side of the PRD
+
+| Document | Sections this exercise writes | From |
+|---|---|---|
+| `docs/brief.md` | **Vì sao cần AI** — the answer to question 2 · **Không làm** + from the "Banned" row · **Đo thành công** + one AI-quality metric | `AGENT.md` Job and Rules tables, `de-bai.md` "Yêu cầu đầu ra" (golden dataset ≥ 45 cases) |
+| `docs/prd.md` | **§5** + the graph pause (interrupt) · **§6** + "no source", step limit, LLM output in the wrong format · **§7** + the **citation contract** · **§8** + LLM provider, pinned `langgraph` version · **§9** what is still open | `AGENT.md`, `LANGGRAPH_NOTES.md`, `requirements.txt` |
+
+**"Vì sao cần AI" is the section judges test first.** A Cohort 1 team built a product that still worked with the LLM removed — and was asked exactly that at Q&A. Say which parts *must* have an LLM / agent (A: drafting questions and PLO weights from free text; C: finding and citing the passage to read) and which parts are plain software (B: scoring by approved weights, role checks, building an assignment from approved questions). If you cannot say it, the topic is pointing the wrong way.
+
+**Citation contract (§7).** 9/12 Cohort 1 teams had none. Write down what every reading suggestion must carry — e.g. document, section or page, the quoted passage — and that the course content is the only source (`de-bai.md` "C").
+
+```text
+Read docs/systems/AGENT.md, docs/systems/LANGGRAPH_NOTES.md, requirements.txt and docs/de-bai.md
+("Ba năng lực", "Yêu cầu đầu ra", "Phạm vi cố tình loại khỏi đề"). Replace every "TODO (Ex 1.4)":
+- docs/brief.md "Vì sao cần AI": from our answer to question 2 in AGENT.md — which parts need an LLM/agent and
+  why plain code cannot do them; which parts are plain code. End with: "Without the LLM, <what> stops working."
+- brief "Không làm (Non-goals)": list the "Banned" items of AGENT.md not yet in the list, as CANDIDATES.
+- brief "Đo thành công bằng gì": propose 2–3 CANDIDATE AI-quality metrics based on the golden dataset
+  (≥ 45 cases, de-bai.md "Yêu cầu đầu ra"), e.g. share of reading suggestions that cite the right place.
+  Do not set thresholds — ask me.
+- docs/prd.md §5: the pause in the Flow of AGENT.md (interrupt) — the graph stops after saving PENDING; nothing
+  approves automatically. §6: no matching passage → "no source"; max steps per request; LLM output that fails
+  validation → what the user sees. §7: the citation contract — fields every suggestion carries; course content
+  is the only source. §8: LLM provider + "langgraph==<version in requirements.txt>". §9: what is still open.
+Ask me ONE question at a time for every candidate and threshold. Show me the diff.
+```
+
+*Manual — the team decides:* the final 3 – 5 non-goals, the AI-quality thresholds, N (max steps). *Check:* read "Vì sao cần AI" and ask the judges' question yourself — *remove the LLM: what still works?*
+
+PR: `docs(g1): vì sao cần AI, citation contract (Ex 1.4)` from `feature/g1-ex14-why-ai` into `develop`.
+
 ### Manual — do these yourself, no AI
 
 - LLM API key in `.env` yourself — **never in the chat, code or git**.
@@ -1213,14 +1651,79 @@ grep -ciE 'approv|PENDING|refus|banned' docs/systems/AGENT.md      # ≥ 3
 grep -c 'flowchart' docs/systems/AGENT.md                          # ≥ 1 — the Flow section
 grep -c 'https://' docs/systems/LANGGRAPH_NOTES.md                 # ≥ 3
 ls src/agent/CLAUDE.md
+# Gate 1 — agent side
+grep -c 'TODO (Ex 1.4)' docs/brief.md docs/prd.md                  # 0 in each file
+grep -A6 'Vì sao cần AI' docs/brief.md                             # read it: LLM parts vs plain-code parts both named
+grep -ciE 'langgraph==' docs/prd.md                                # ≥ 1 — same version as requirements.txt
 ```
 
 ### Common mistakes
 
+- "Vì sao cần AI" that only praises AI. → Name the parts that need an LLM **and** the parts that do not (B is plain code).
+- A reading suggestion with no citation rule in the PRD. → §7 states the citation contract; §6 says what happens when there is no source.
 - Starting with nodes and code. → The five questions, two tables and a boxes-and-arrows flow first; state and nodes next chapter.
 - "Use an agent" with no answer to question 2. → If one LLM call does the job, an agent adds cost and risk.
 - Write tools without an approval row. → Every write needs a line under "Needs approval".
 - Notes without URLs, or URLs nobody opened. → One person opens one link and confirms.
+
+---
+
+## Gate 1 · Assemble and submit
+
+**When:** after Exercise 1.4 · **Deadline:** end of week 2, 23:59 — the coach has 7 days to grade; submit early so there is time to fix a Fail · **Source:** [`gate-1-chot-de-tai.md`](../docs_sp/gate-1-chot-de-tai.md)
+
+Four PRs later, each section of the brief and the PRD has a draft. This last step reads the three documents **as one**, the way a judge will: the brief for **A1** (Problem–Solution fit), the PRD and UI flow for **A2** (product thinking), §5 / §6 again at Demo Day for **B1, B3**.
+
+### 1 · Read through — one page, no TODO, no contradiction
+
+*Manual:* print `docs/brief.md` (or open the print preview): it must fit on **one page**. If it does not, cut — a two-page brief means the problem is not settled yet. Read it to someone outside the team in two minutes.
+
+*AI-aided — a consistency check, no fixing:*
+
+```text
+Read docs/brief.md, docs/prd.md, docs/ui-flow.md and every file in docs/systems/. Do not edit anything. Report:
+1. every "TODO (Ex" still present (file · line);
+2. every brief section missing compared to the template in docs/giao-trinh/docs_sp/gate-1-chot-de-tai.md;
+3. every place where the PRD contradicts docs/systems/ or the code — stack, routes, roles, screens
+   (file · line · what each side says);
+4. every PRD line that copies docs/systems/ instead of linking it.
+For each contradiction, ask me which side to change. A decision we cannot take yet goes to PRD §9.
+```
+
+### 2 · The submission checklist
+
+Adapted from "Checklist nộp G1" of the gate doc:
+
+- [ ] `docs/brief.md` — exactly one page; has **"Vì sao cần AI"** and **"Không làm (Non-goals)"**; both roles in "Người dùng mục tiêu"
+- [ ] `docs/prd.md` — all 9 sections, including **§5 Human-in-the-loop**, **§6 Xử lý lỗi & giới hạn**, **§9 Known Ambiguities**
+- [ ] `docs/ui-flow.md` — ≥ 6 screens, a Mermaid UI flow, both roles
+- [ ] Repo clones, server runs on localhost (Swagger at `/docs`), `.env` **not** in git — set up in buổi 01
+- [ ] README placeholders replaced: description, members + roles, quick start
+- [ ] Branch `develop` exists; the three documents arrived **through merged PRs**, each reviewed by another member
+- [ ] AI-log hooks installed and logs reached the server (`.agents/rules/ai-log-hook.md`) — never `--no-verify`
+- [ ] Evidence links posted in the team's `T-XXX` Discord channel before 23:59 of the deadline
+
+### Done when — run it yourself
+
+```bash
+ls docs/brief.md docs/prd.md docs/ui-flow.md                     # 3 files, no "No such file"
+wc -w docs/brief.md                                              # about ≤ 500 words — then check the print preview
+grep -cE '^## ' docs/brief.md                                    # 6
+grep -cE '^## (Vì sao cần AI|Không làm)' docs/brief.md           # 2
+grep -cE '^## [1-9]\. ' docs/prd.md                              # 9
+grep -cE '^## (5|6|9)\. ' docs/prd.md                            # 3 — HITL, errors & limits, ambiguities
+grep -cE '^### ' docs/ui-flow.md                                 # ≥ 6
+grep -rn 'TODO (Ex' docs/brief.md docs/prd.md docs/ui-flow.md    # prints nothing
+git ls-files .env                                                # prints nothing
+gh pr list --base develop --state merged --limit 20              # today's Gate 1 PRs are listed as merged
+```
+
+### Common mistakes
+
+- Writing the brief and the PRD the night before the deadline. → They are the by-product of the four exercises; this step only assembles them.
+- A PRD that says one stack while the code uses another. → Fix the PRD in the same PR as the code; if undecided, write it in §9.
+- Pushing the documents straight to `main` or `develop`. → G1 checks that they came through merged PRs; G2 needs ≥ 10.
+- Submitting at 23:59. → A Fail can no longer be fixed in time.
 
 ---
 
