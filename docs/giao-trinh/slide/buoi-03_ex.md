@@ -760,7 +760,7 @@ From [`docs/de-bai.md`](../../de-bai.md) + the 5-block map of Exercise 1.1, prop
 
 | | |
 |---|---|
-| **Knowledge** | React basics — components, props, state, routing (self-learn with Claude, see the Appendix) · the chat and dashboard patterns (slide 12) — MT-01 uses the dashboard-style one |
+| **Knowledge** | React basics — components, props, state, routing (self-learn with Claude, see the Appendix) · file types, the move from HTML/CSS/JS to React and Next.js, and where each MT-01 front-end file lives: [`buoi-03_vi.html`](buoi-03_vi.html) slides `#fe-files`, `#fe-map`, `#fe-mt01` · the chat and dashboard patterns (slide 12) — MT-01 uses the dashboard-style one |
 | **Tools** | Claude Code · a web browser + DevTools (HTML drafts, 360 px) · React + Vite + TypeScript · React Router · optional `frontend-design` plugin / Figma |
 | **Files** | `docs/de-bai.md` · `docs/systems/ARCHITECTURE_5BLOCK.md` (Ex 1.1) |
 
