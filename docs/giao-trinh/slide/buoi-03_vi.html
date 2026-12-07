@@ -181,6 +181,32 @@
   #stage table.steps.v3 td { padding:10px 12px; }
   #stage table.steps.v3.roomy td { padding:13px 12px; }
 
+
+  /* --- FE: file types, traditional → React/Next.js, React in MT-01 --- */
+  #stage table.fz { font-size:16px; line-height:1.34; border:1px solid #D9DBD4; border-radius:10px; }
+  #stage table.fz th { background:#16202E; color:#F6F6F2; font-weight:600; padding:10px 12px; }
+  #stage table.fz td { padding:9px 12px; color:#48515E; background:#FFFFFF; border-bottom:1px solid #E4E5DF; }
+  #stage table.fz tr:nth-child(odd) td { background:#F1F1EC; }
+  #stage table.fz td:first-child { font-weight:600; color:#16202E; }
+  #stage table.fz b { color:#16202E; }
+  #stage table.fz code { font-size:.94em; color:#6B4A0C; }
+  #stage .ft { display:inline-block; font-family:'Courier New', monospace; font-size:17px; font-weight:700; border-radius:6px; padding:2px 8px; }
+  #stage .lbx { font-size:15px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#1C6B72; }
+  #stage .mtc { flex:1; display:flex; flex-direction:column; gap:7px; background:#FFFFFF; border:1px solid #D9DBD4; border-top:6px solid #1C6B72;
+                border-radius:12px; padding:14px 18px 16px; font-size:15.5px; line-height:1.4; color:#48515E; }
+  #stage .mtc .mh { font-size:22px; font-weight:700; color:#16202E; line-height:1.2; margin-bottom:2px; }
+  #stage .mtc .mh span { display:block; font-size:14px; font-weight:400; font-style:italic; color:#7E8A96; }
+  #stage .mtc code { font-size:.93em; color:#6B4A0C; }
+  #stage .mtc b { color:#16202E; }
+  #stage .mtc[data-big] { font-size:17px; gap:9px; }
+  #stage .mtc[data-big] .mh { font-size:24px; }
+  #stage .chain2 { display:flex; align-items:stretch; gap:8px; }
+  #stage .chain2 span { flex:1; display:flex; flex-direction:column; gap:2px; background:#22303F; border:1px solid #3A4A5C; border-radius:8px;
+                        padding:7px 11px; font-size:14px; line-height:1.3; color:#BFD0D8; }
+  #stage .chain2 span b { font-family:'Courier New', monospace; font-size:15px; color:#F6F6F2; }
+  #stage .chain2 span.a { border-color:#7FC4C9; } #stage .chain2 span.a b { color:#7FC4C9; }
+  #stage .chain2 span.b { border-color:#E8B34A; } #stage .chain2 span.b b { color:#E8B34A; }
+  #stage .chain2 i { align-self:center; font-style:normal; font-size:22px; color:#7E8A96; }
   /* --- Gate 1: brief vs PRD, exercise → section map, per-exercise "Gate 1" box --- */
   #stage .chain { display:flex; align-items:stretch; gap:10px; }
   #stage .chain .ck { flex:1; display:flex; flex-direction:column; gap:2px; background:#FFFFFF; border:1px solid #D9DBD4;
@@ -396,7 +422,7 @@ Mục tiêu cuối buổi: ai cũng vẽ được năm khối, giải thích tr�
 <li>2.2 Interface patterns</li>
 <li>2.3 Ví dụ UI/UX không tốt và tốt</li>
 <li>2.4 Cấu tạo chat interface</li>
-<li>2.5 React và Next.js</li>
+<li>2.5 React, Next.js · file, cấu trúc, MT-01</li>
 <li>2.6 Thông số đánh giá, đo thử</li>
 <li>2.7 How the Web works?</li>
 <li style="color:#B07A12;font-weight:600">▸ Bài tập 1.2 · khung FE</li>
@@ -1571,6 +1597,183 @@ Bảng trả lời câu hỏi thường gặp "React hay Next.js?". React là đ
 Hàng "Phù hợp với AI agent" là lập luận của chương 3: streaming, linh hoạt và sẵn sàng cho production. Hàng được tô đậm là lý do chính khoá học chọn React: nó scale được. Cùng một mô hình component dùng được cho một chat widget lẫn một sản phẩm lớn, hệ sinh thái và lượng developer lớn nhất trong các front-end library, và Meta chạy nó trong production ở quy mô rất lớn. Nhóm bắt đầu với React không phải viết lại front-end khi dự án lớn lên. Chương 3 cũng ghi rằng một công cụ prototype bằng Python như Streamlit hay Gradio là bước đầu hợp lệ khi thời gian gấp.</aside>
 </section>
 
+<!-- ============ 8b · FE: REACT / NEXT.JS — FILE TYPES ============ -->
+<section id="fe-files" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:64px 128px 56px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<p class="eyebrow">Phần 2 · Front-End · React, Next.js từ bên trong</p>
+<h2 style="font-family:'Lora', Georgia, serif;font-size:50px;font-weight:600;line-height:1.1">Một dự án React gồm những loại file nào — và mỗi loại làm gì?</h2>
+</div>
+<div style="display:flex;gap:24px;align-items:stretch">
+<table class="fz" style="flex:1">
+<tr><th style="width:12%">File</th><th style="width:27%">Là gì → nhiệm vụ chính</th><th style="width:22%">React + Vite <span class="aka" style="color:#BFD0D8">(MT-01)</span></th><th style="width:22%">Next.js</th><th style="width:17%">Ví dụ MT-01</th></tr>
+<tr><td><span class="ft" style="background:#E7F0F1;color:#1C6B72">.tsx</span></td><td><b>TypeScript + JSX</b> — HTML viết ngay trong code. Một <b>component</b>: giao diện (JSX) và hành vi (state, sự kiện) trong cùng một file</td><td>trang, component, cây route</td><td>như React; trong <code>app/</code> <b>tên file là vai trò</b>: <code>page.tsx</code>, <code>layout.tsx</code>, <code>loading.tsx</code>, <code>error.tsx</code></td><td><code>TestBankPage.tsx</code><br><code>StatusBadge.tsx</code></td></tr>
+<tr><td><span class="ft" style="background:#E7F0F1;color:#1C6B72">.ts</span></td><td><b>TypeScript thuần</b>, không có giao diện: gọi API, kiểu dữ liệu (<code>type</code>), hook, hàm tiện ích</td><td><code>api.ts</code>, <code>auth.ts</code>, <code>useXxx.ts</code></td><td>như React, thêm <code>route.ts</code> (API chạy trên server) và <code>middleware.ts</code></td><td><code>src/lib/api.ts</code></td></tr>
+<tr><td><span class="ft" style="background:#FBF5E6;color:#B07A12">.css</span></td><td><b>CSS thuần</b>, như cũ: màu, chữ, khoảng cách, bố cục. Không nằm trong .tsx — được <code>import</code> vào</td><td><code>tokens.css</code> (biến CSS) · <code>X.module.css</code> (CSS Modules) · hoặc Tailwind</td><td><code>app/globals.css</code> + CSS Modules / Tailwind</td><td><code>src/styles/tokens.css</code></td></tr>
+<tr><td><span class="ft" style="background:#EDEDE7;color:#48515E">.html</span></td><td><b>Vỏ trang</b> mà trình duyệt mở đầu tiên. Trong React chỉ còn một vỏ rỗng: <code>&lt;div id="root"&gt;</code> + nạp <code>main.tsx</code></td><td><b>đúng 1 file</b> <code>index.html</code> ở gốc repo</td><td><b>không viết</b> — Next.js sinh HTML trên server từ <code>layout.tsx</code> + <code>page.tsx</code></td><td><code>index.html</code></td></tr>
+<tr><td><span class="ft" style="background:#EDEDE7;color:#48515E">.js .jsx</span></td><td><b>JavaScript</b> không có kiểu — thứ trình duyệt <b>thật sự chạy</b>. Build dịch .ts / .tsx thành .js</td><td>gần như không viết tay; chỉ thấy trong <code>dist/</code> sau <code>npm run build</code></td><td>trong <code>.next/</code> sau <code>next build</code></td><td><code>dist/assets/*.js</code> <i>(sinh ra)</i></td></tr>
+<tr><td><span class="ft" style="background:#16202E;color:#E8B34A">config</span></td><td><code>package.json</code>: thư viện + lệnh chạy · <code>tsconfig.json</code>: luật TypeScript (strict) · file cấu hình build</td><td><code>vite.config.ts</code></td><td><code>next.config.ts</code></td><td><code>package.json</code> · <code>tsconfig*.json</code></td></tr>
+</table>
+<div style="width:560px;display:flex;flex-direction:column;gap:12px">
+<p class="lbx">Một component = HTML + JS, CSS import vào</p>
+<pre class="code" style="font-size:15px;line-height:1.42;padding:12px 16px"><span class="c">// src/components/lecturer/StatusBadge.tsx</span>
+<span class="k">import</span> <span class="h">'./StatusBadge.css'</span>   <span class="c">// CSS: file riêng</span>
+
+<span class="k">type</span> Props = {                <span class="c">// TS: kiểu dữ liệu</span>
+  status: <span class="h">'PENDING'</span> | <span class="h">'APPROVED'</span>
+}
+
+<span class="k">export function</span> StatusBadge({ status }: Props) {
+  <span class="k">return</span> <span class="k">&lt;span</span> className={<span class="h">`badge ${status}`</span>}<span class="k">&gt;</span>
+           {status}            <span class="c">// JSX ≈ HTML</span>
+         <span class="k">&lt;/span&gt;</span>
+}</pre>
+<pre class="code" style="font-size:15px;line-height:1.42;padding:10px 16px"><span class="c">// dùng lại ở bất kỳ trang nào — như một thẻ HTML mới</span>
+<span class="k">&lt;StatusBadge</span> status=<span class="h">"PENDING"</span> <span class="k">/&gt;</span></pre>
+<div style="display:flex;flex-direction:column;gap:6px;background:#FFFFFF;border:1px solid #D9DBD4;border-left:5px solid #B07A12;border-radius:10px;padding:10px 16px">
+<p style="font-size:16px;line-height:1.4;color:#48515E"><b style="color:#16202E">Quy ước đặt tên</b> (CLAUDE.md "Front-end"): component <code>PascalCase.tsx</code> · trang kết thúc bằng <code>Page</code> · hook <code>useXxx.ts</code> · hàm, biến <code>camelCase</code> · thư mục chữ thường</p>
+</div>
+</div>
+</div>
+<div style="display:flex;gap:16px;align-items:center;background:#16202E;padding:14px 28px;border-radius:12px">
+<p style="font-size:19px;line-height:1.4;color:#BFD0D8"><b style="color:#F6F6F2">Bạn và AI viết</b> <code style="color:#7FC4C9">.tsx</code> <code style="color:#7FC4C9">.ts</code> <code style="color:#E8B34A">.css</code> → <b style="color:#E8B34A">build</b> (Vite / Next.js) dịch, gộp, nén → <b style="color:#F6F6F2">trình duyệt</b> vẫn chỉ nhận <code style="color:#F6F6F2">.html</code> <code style="color:#F6F6F2">.css</code> <code style="color:#F6F6F2">.js</code>. TypeScript bắt lỗi kiểu <b style="color:#F6F6F2">trước khi chạy</b> (<code style="color:#7FC4C9">npx tsc -b</code>) — đó là lý do repo bật <code style="color:#7FC4C9">strict</code>.</p>
+</div>
+<aside>Slide này trả lời câu hỏi người mới hay hỏi nhất khi mở một repo React: "sao không thấy file HTML nào, và .ts khác .tsx chỗ nào?". Đọc bảng theo từng dòng.
+
+.tsx là nơi làm việc chính: TypeScript cộng JSX. JSX trông như HTML nhưng nằm ngay trong code, nên một component chứa cả giao diện lẫn hành vi — thứ mà trước đây phải tách ra file .html và .js. .ts là TypeScript không có giao diện: gọi API, khai báo kiểu, hook. Trong repo này mọi lời gọi HTTP nằm ở src/lib/api.ts.
+
+CSS không bị "nhét" vào .tsx: nó vẫn là file .css riêng, được import vào component. Repo dùng biến CSS trong tokens.css. CSS Modules và Tailwind là hai cách khác, phổ biến trong Next.js.
+
+.html gần như biến mất: React chỉ cần một vỏ index.html với một div rỗng, rồi React vẽ mọi thứ vào đó. Next.js thì không cần file HTML nào — nó tự sinh HTML trên server. .js là thứ trình duyệt thật sự chạy, nhưng ta không viết tay: build dịch .ts và .tsx thành .js trong thư mục dist.
+
+Dải tối ở cuối là ý chính: trình duyệt vẫn chỉ hiểu HTML, CSS, JavaScript như slide "ba khối" trước. React và TypeScript là để người và AI viết dễ hơn và bắt lỗi sớm hơn.</aside>
+</section>
+
+<!-- ============ 8c · FE: TRADITIONAL → REACT / NEXT.JS ============ -->
+<section id="fe-map" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:60px 128px 52px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<p class="eyebrow">Phần 2 · Front-End · React, Next.js từ bên trong</p>
+<h2 style="font-family:'Lora', Georgia, serif;font-size:48px;font-weight:600;line-height:1.1">Từ HTML, CSS, JS truyền thống sang React và Next.js</h2>
+</div>
+<div style="display:flex;gap:22px;align-items:stretch">
+<table class="fz" style="flex:1;font-size:17.5px">
+<tr><th style="width:17%">Việc cần làm</th><th style="width:25%">Truyền thống <span class="aka" style="color:#BFD0D8">(bản nháp 2e)</span></th><th style="width:30%">React + Vite <span class="aka" style="color:#BFD0D8">(MT-01)</span></th><th style="width:28%">Next.js <span class="aka" style="color:#BFD0D8">(App Router)</span></th></tr>
+<tr><td>Một trang</td><td><code>test-bank.html</code></td><td><code>TestBankPage.tsx</code> + 1 dòng trong <code>router.tsx</code></td><td><code>app/lecturer/test-bank/page.tsx</code> — <b>thư mục = URL</b></td></tr>
+<tr><td>Phần lặp lại</td><td>copy-paste header, nút, badge vào từng file</td><td><b>component</b>: viết 1 lần <code>AppHeader.tsx</code>, dùng <code>&lt;AppHeader /&gt;</code></td><td>như React; khung chung là <code>layout.tsx</code></td></tr>
+<tr><td>Chuyển trang</td><td><code>&lt;a href="upload.html"&gt;</code> — tải lại cả trang</td><td><code>&lt;Link to="/lecturer/upload"&gt;</code> (React Router) — không tải lại</td><td><code>&lt;Link href="/lecturer/upload"&gt;</code> — có sẵn</td></tr>
+<tr><td>Cập nhật màn hình</td><td>tự sửa DOM: <code>querySelector</code>, <code>innerHTML</code></td><td>đổi <b>state</b> (<code>useState</code>) → React tự vẽ lại</td><td>như React, trong Client Component (<code>"use client"</code>)</td></tr>
+<tr><td>Gọi back-end</td><td><code>fetch</code> rải trong các file .js</td><td>mọi lời gọi qua <code>src/lib/api.ts</code></td><td><code>api.ts</code>, hoặc lấy dữ liệu ngay trên server (Server Component, <code>route.ts</code>)</td></tr>
+<tr><td>Giao diện chung</td><td><code>style.css</code></td><td><code>tokens.css</code> (biến CSS), import trong <code>main.tsx</code></td><td><code>app/globals.css</code> import trong <code>layout.tsx</code></td></tr>
+<tr><td>Dữ liệu giả</td><td><code>mock.js</code></td><td>stub trong <code>api.ts</code> trả dữ liệu có kiểu</td><td>như React</td></tr>
+<tr><td>Loading · trống · lỗi</td><td>viết tay ở mỗi trang (<code>?state=</code>)</td><td>component <code>LoadingSkeleton</code>, <code>EmptyState</code>, <code>ErrorBanner</code></td><td>file quy ước <code>loading.tsx</code>, <code>error.tsx</code>, <code>not-found.tsx</code></td></tr>
+<tr><td>Chặn theo vai</td><td>không có</td><td><code>RequireRole</code> quanh nhánh route — <b>chỉ là UX</b></td><td><code>middleware.ts</code> — vẫn chỉ là UX</td></tr>
+<tr><td>Chạy · build</td><td>double-click file</td><td><code>npm run dev</code> · <code>npm run build</code> → <code>dist/</code> (file tĩnh)</td><td><code>next dev</code> · <code>next build</code> → <code>.next/</code> + server Node</td></tr>
+</table>
+<div style="width:600px;display:flex;flex-direction:column;gap:10px">
+<p class="lbx">Cấu trúc thư mục</p>
+<pre class="code" style="font-size:15.5px;line-height:1.4;padding:12px 16px"><span class="h">React + Vite</span>  <span class="c">— chạy hết trong trình duyệt</span>
+index.html          <span class="c">← vỏ HTML duy nhất (#root)</span>
+src/main.tsx        <span class="c">← điểm vào: gắn React vào #root</span>
+src/app/router.tsx  <span class="c">← URL → trang</span>
+src/app/…Page.tsx   <span class="c">← mỗi trang một file</span>
+src/components/     <span class="c">← khối UI dùng lại</span>
+src/lib/api.ts      <span class="c">← gọi back-end</span>
+src/styles/         <span class="c">← màu, chữ, khoảng cách</span>
+public/             <span class="c">← ảnh, icon tĩnh</span></pre>
+<pre class="code" style="font-size:15.5px;line-height:1.4;padding:12px 16px"><span class="h">Next.js</span>  <span class="c">— server dựng HTML trước</span>
+app/layout.tsx      <span class="c">← khung chung (thay index.html)</span>
+app/page.tsx        <span class="c">← trang "/"</span>
+app/lecturer/test-bank/
+  page.tsx          <span class="c">← "/lecturer/test-bank"</span>
+  loading.tsx       <span class="c">← màn hình đang tải</span>
+app/api/…/route.ts  <span class="c">← API phía server</span>
+components/  lib/  public/</pre>
+<div style="display:flex;flex-direction:column;gap:4px;background:#FFFFFF;border:1px solid #D9DBD4;border-left:5px solid #1C6B72;border-radius:10px;padding:10px 16px;font-size:16.5px;line-height:1.45;color:#48515E">
+<p><b style="color:#16202E">React:</b> trình duyệt tải <code>index.html</code> → <code>main.tsx</code> → <code>router.tsx</code> → trang → component → <code>api.ts</code> → FastAPI</p>
+<p><b style="color:#16202E">Next.js:</b> request → server dựng <code>layout</code> + <code>page</code> thành HTML → gửi về → JS "đánh thức" phần tương tác (hydrate)</p>
+</div>
+</div>
+</div>
+<aside>Slide này nối bản nháp HTML của bước 2e với code thật. Mỗi dòng của bảng là một việc front-end nào cũng phải làm; ba cột cho thấy cùng việc đó làm thế nào ở ba cách.
+
+Ba dòng quan trọng nhất cho người không lập trình. Một: "Phần lặp lại" — thay vì copy-paste header vào từng file HTML, React gói nó thành component, viết một lần, dùng như một thẻ HTML mới. Hai: "Cập nhật màn hình" — ở JS truyền thống ta tự tìm phần tử và sửa nó; ở React ta chỉ đổi dữ liệu (state) và React tự vẽ lại. Đây là ý tưởng lõi của React. Ba: "Gọi back-end" — repo này gom mọi lời gọi về một file api.ts, nên muốn biết front-end nói chuyện với back-end thế nào chỉ cần đọc một file.
+
+Dòng "Chặn theo vai" nhắc lại luật của de-bai.md: ẩn trang hay ẩn nút theo vai chỉ là trải nghiệm; quyền thật do server kiểm và trả 403.
+
+Bên phải là hai cây thư mục. React với Vite: một vỏ index.html, mọi thứ còn lại nằm trong src. Next.js: không có index.html, thư mục trong app chính là URL, và có thể đặt API phía server ngay cạnh trang. MT-01 đã có back-end FastAPI riêng nên chọn React + Vite (ADR-001); nếu một nhóm khác chọn Next.js, bảng này cho biết mỗi thứ sẽ nằm ở đâu.</aside>
+</section>
+
+<!-- ============ 8d · FE: REACT IN MT-01 ============ -->
+<section id="fe-mt01" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:60px 128px 52px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<p class="eyebrow">Phần 2 · Front-End · React trong dự án MT-01</p>
+<h2 style="font-family:'Lora', Georgia, serif;font-size:48px;font-weight:600;line-height:1.1">React trong MT-01: file nào lo việc gì — UX, UI, API, khung</h2>
+</div>
+<div style="display:flex;gap:16px;align-items:stretch">
+<div class="mtc" data-big="1" style="border-top-color:#B07A12">
+<p class="mh" style="color:#B07A12">UX · thiết kế <span>docs/ — viết trước code</span></p>
+<p><code>docs/systems/SPEC.md</code> vai, trang, component, <b>danh sách API</b></p>
+<p><code>docs/systems/UX.md</code> flow, trạng thái, 360 px, WCAG</p>
+<p><code>docs/ui-flow.md</code> wireframe 6 màn + Mermaid <i>(Gate 1)</i></p>
+<p><code>docs/mockups/*.html</code> bản nháp bấm thử <i>(2e)</i></p>
+<p><code>docs/systems/FE_PLAN.md</code> cây route, cây component</p>
+<p><code>docs/systems/ADR-001-frontend.md</code> vì sao React + Vite</p>
+</div>
+<div class="mtc" data-big="1" style="flex:1.35;border-top-color:#1C6B72">
+<p class="mh" style="color:#1C6B72">UI · giao diện <span>.tsx · .css</span></p>
+<p><code>src/app/router.tsx</code> URL → trang; <code>RequireRole</code> bọc nhánh theo vai</p>
+<p><code>src/app/</code> <code>LoginPage</code> · <code>ForbiddenPage</code> · <code>NotFoundPage</code></p>
+<p><code>src/app/lecturer/</code> <code>LecturerLayout</code> · <b>TestBankPage</b> · <code>UploadCoursePage</code> · <code>ClassResultsPage</code></p>
+<p><code>src/app/student/</code> <code>StudentLayout</code> · <code>AssignmentPage</code> · <b>MyPloResultPage</b></p>
+<p><code>src/components/common/</code> <code>AppHeader</code> · <code>ConfirmDialog</code> · <code>EmptyState</code> · <code>ErrorBanner</code> · <code>LoadingSkeleton</code></p>
+<p><code>src/components/lecturer/</code> <code>QuestionTable</code> · <code>WeightEditor</code> · <code>StatusBadge</code> · <code>ApproveButton</code> · <code>BulkApproveBar</code> …</p>
+<p><code>src/components/student/</code> <code>PloBars</code> · <code>TraceList</code> · <code>ReadingCard</code> · <code>SourceChip</code> …</p>
+<p><code>src/components/auth/</code> <code>AuthContext</code> · <code>LoginForm</code> · <code>RolePicker</code></p>
+<p><code>src/styles/tokens.css</code> màu, chữ, khoảng cách — WCAG AA</p>
+</div>
+<div class="mtc" data-big="1" style="border-top-color:#16202E">
+<p class="mh">API · nói với back-end <span>.ts</span></p>
+<p><code>src/lib/api.ts</code> <b>một hàm có kiểu cho mỗi API</b> — nơi duy nhất gọi HTTP; khớp <code>docs/systems/API.md</code> (Ex 1.3)</p>
+<p><code>src/lib/auth.ts</code> token, vai người dùng đang đăng nhập</p>
+<p style="margin-top:4px"><b>Kiểm:</b> <code>grep -rn "fetch(" src/app src/components</code> → không in gì</p>
+<p><b>Quyền:</b> ẩn nút chỉ là UX; server kiểm ở <code>src/api/deps.py</code> và trả <b>403</b></p>
+<p><b>Không</b> đặt API key trong FE — mọi biến <code>VITE_*</code> đều tới trình duyệt</p>
+</div>
+<div class="mtc" data-big="1" style="border-top-color:#7E8A96">
+<p class="mh" style="color:#48515E">Khung · cấu hình <span>gốc repo</span></p>
+<p><code>index.html</code> vỏ, <code>&lt;div id="root"&gt;</code></p>
+<p><code>src/main.tsx</code> điểm vào: <code>AuthProvider</code> → <code>BrowserRouter</code> → <code>AppRoutes</code>; import <code>tokens.css</code></p>
+<p><code>package.json</code> React 19, React Router 7, Vite; lệnh <code>dev</code> · <code>build</code> · <code>lint</code></p>
+<p><code>tsconfig*.json</code> TypeScript strict · <code>vite.config.ts</code> plugin React</p>
+<p><code>public/</code> favicon, icon</p>
+<p><code>CLAUDE.md</code> "Front-end": thư mục, đặt tên, luật <code>api.ts</code></p>
+<p><i>Mẫu Vite còn trên đĩa, không dùng: <code>App.tsx</code>, <code>App.css</code>, <code>index.css</code>, <code>assets/</code></i></p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#16202E;padding:14px 24px 16px;border-radius:12px">
+<p style="font-size:15px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B34A">Một cú bấm "Duyệt" đi qua những file nào</p>
+<div class="chain2">
+<span><b>ApproveButton.tsx</b>giảng viên bấm</span><i>→</i>
+<span><b>ConfirmDialog.tsx</b>xác nhận</span><i>→</i>
+<span><b>TestBankPage.tsx</b>gọi hàm, giữ state</span><i>→</i>
+<span class="a"><b>api.ts · approveQuestion()</b>POST /questions/{id}/approve</span><i>→</i>
+<span class="b"><b>src/api/deps.py</b>server kiểm vai · 200 / 403</span><i>→</i>
+<span><b>StatusBadge.tsx</b>PENDING → APPROVED</span>
+</div>
+<p style="font-size:15px;line-height:1.4;color:#BFD0D8">FE (<code style="color:#7FC4C9">.ts .tsx .css</code>) và BE (<code style="color:#E8B34A">.py</code>) cùng nằm trong <code style="color:#F6F6F2">src/</code> nhưng <b style="color:#F6F6F2">không bao giờ chung một thư mục con</b> — <code style="color:#F6F6F2">src/app</code>, <code style="color:#F6F6F2">components</code>, <code style="color:#F6F6F2">lib</code>, <code style="color:#F6F6F2">styles</code> là FE; <code style="color:#F6F6F2">src/api</code>, <code style="color:#F6F6F2">services</code>, <code style="color:#F6F6F2">agents</code> là BE.</p>
+</div>
+<aside>Slide này là bản đồ của chính repo MT-01. Bốn cột tương ứng bốn câu hỏi người học sẽ hỏi Claude khi làm bài 1.2.
+
+Cột UX là tài liệu, nằm trong docs và được viết trước code: SPEC nói có trang và API nào, UX nói chúng hoạt động ra sao, ui-flow và bản nháp HTML cho thấy chúng trông thế nào, FE_PLAN biến tất cả thành cây route và cây component. Khi code và tài liệu lệch nhau, sửa tài liệu trước.
+
+Cột UI là phần lớn nhất: trang nằm trong src/app, chia theo vai lecturer và student, mỗi vai có một Layout bọc ngoài. Khối dùng lại nằm trong src/components, chia theo common, lecturer, student, auth. Giao diện chung nằm trong một file tokens.css. Hai trang in đậm là hai trang chính của Gate 1.
+
+Cột API chỉ có hai file, và đó là chủ đích: mọi lời gọi tới back-end đi qua api.ts, nên lệnh grep ở dưới phải không in gì. Nhắc lại hai luật an toàn: quyền do server kiểm và không đặt API key ở front-end.
+
+Cột Khung là những file ít khi sửa: vỏ index.html, điểm vào main.tsx, cấu hình. Mẫu Vite ban đầu vẫn còn trên đĩa nhưng main.tsx không import nữa.
+
+Dải tối đi theo một cú bấm Duyệt từ nút tới server và quay lại. Mentor có thể dùng nó để hỏi người học: nếu nút bị ẩn với sinh viên, thì sinh viên gọi thẳng API có bị chặn không? Câu trả lời đúng: có, ở deps.py, server trả 403.</aside>
+</section>
+
 <!-- ============ 10 · FE: EVALUATION ============ -->
 <section id="fe-evaluation" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:26px">
 <div style="display:flex;flex-direction:column;gap:14px">
@@ -1705,7 +1908,7 @@ Nhấn mạnh hộp đỏ: các công cụ này chỉ đọc thông tin công kh
 
 Đọc ba prompt theo cấu trúc đã học: mục tiêu rõ, lệnh cụ thể, ngưỡng để so sánh, định dạng đầu ra, và ràng buộc như "chỉ dùng số trong file" hay "chỉ kiểm tra thụ động". Ràng buộc chính là cách giảm việc AI đoán bừa.
 
-Thẻ thứ ba là lý do thật sự slide 18 quan trọng với vibe coding: code do AI sinh ra thường trông xong nhưng có thể chậm, lộ API key hoặc render HTML không an toàn. Chạy các phép kiểm này trên chính dự án trước mỗi lần deploy, và ghi chúng vào CLAUDE.md như tiêu chí hoàn thành.
+Thẻ thứ ba là lý do thật sự slide 21 quan trọng với vibe coding: code do AI sinh ra thường trông xong nhưng có thể chậm, lộ API key hoặc render HTML không an toàn. Chạy các phép kiểm này trên chính dự án trước mỗi lần deploy, và ghi chúng vào CLAUDE.md như tiêu chí hoàn thành.
 
 Dòng tô vàng trong bảng là quy tắc chung của khoá học: AI có thể đọc nhầm số. Mỗi con số Claude báo cáo phải đối chiếu được với file report gốc. Demo: mở lh.json, tìm largest-contentful-paint, so với số Claude nói.</aside>
 </section>
@@ -1809,7 +2012,7 @@ Vì sao điều này quan trọng với vibe coding: khi trang trắng và conso
 <!-- ============ 10a · EXERCISE 2: BRIEF ============ -->
 <section id="ex2-brief" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:84px 128px 88px;display:flex;flex-direction:column;gap:18px">
 <div style="display:flex;flex-direction:column;gap:10px">
-<p class="eyebrow ex">Bài tập 1.2 · Front-End · sau slide 14–21</p>
+<p class="eyebrow ex">Bài tập 1.2 · Front-End · sau slide 14–24</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:48px;font-weight:600;line-height:1.1">Thiết kế front-end MT-01: vai → trang → API</h2>
 </div>
 <div style="flex:1;display:flex;gap:24px;align-items:stretch">
@@ -1980,7 +2183,7 @@ Bước 2e và 2f: sau wireframe, nhóm cho Claude dựng bản nháp từng tra
 <!-- ============ 10z · FE ↔ BE BRIDGE ============ -->
 <section id="be-bridge" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:80px 128px 76px;display:flex;flex-direction:column;gap:20px">
 <div style="display:flex;flex-direction:column;gap:12px">
-<p class="eyebrow">Phần 3 · Back-End · nối tiếp slide 21</p>
+<p class="eyebrow">Phần 3 · Back-End · nối tiếp slide 24</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:50px;font-weight:600;line-height:1.1">Front-end gặp back-end: phóng to nửa bên phải của sơ đồ</h2>
 </div>
 <svg width="1664" height="440" viewBox="0 0 1664 440">
@@ -2072,7 +2275,7 @@ Bước 2e và 2f: sau wireframe, nhóm cho Claude dựng bản nháp từng tra
 <tr><td>Giữ bí mật?</td><td>không bao giờ để API key, mật khẩu DB ở đây</td><td>API key, mật khẩu database, quy tắc chấm điểm</td></tr>
 <tr><td>Ví dụ MT-01</td><td>trang Kết quả PLO vẽ mỗi PLO một thanh</td><td>tính mức đạt PLO, kiểm tra vai giảng viên / sinh viên, lưu vào database</td></tr>
 </table>
-<aside>Slide này là cây cầu giữa phần 2 và phần 3. Mở lại sơ đồ slide 21 trong đầu: trình duyệt bên trái, server và database bên phải. Phần 2 đã học nửa bên trái, nên ở đây nó được làm mờ. Hôm nay ta phóng to nửa bên phải.
+<aside>Slide này là cây cầu giữa phần 2 và phần 3. Mở lại sơ đồ slide 24 trong đầu: trình duyệt bên trái, server và database bên phải. Phần 2 đã học nửa bên trái, nên ở đây nó được làm mờ. Hôm nay ta phóng to nửa bên phải.
 
 Ô vàng nét đứt ở giữa là API — ranh giới duy nhất giữa hai thế giới. Front-end không bao giờ chạm thẳng vào database; nó chỉ gửi request qua API và nhận response. Trong nhà hàng, đó là quầy order: khách không vào bếp, chỉ đưa phiếu và nhận món.
 
@@ -2374,7 +2577,7 @@ app = FastAPI(title=<span class="k">"AI Agent API"</span>)
 </div>
 </div>
 <div style="display:flex;flex-direction:column;gap:8px">
-<p style="font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1C6B72">Pattern chung cho mọi endpoint — cùng bốn thành phần như slide 26</p>
+<p style="font-size:16px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1C6B72">Pattern chung cho mọi endpoint — cùng bốn thành phần như slide 29</p>
 <div style="display:flex;gap:12px;align-items:stretch">
 <div class="ep" style="border-top-color:#E8B34A"><p class="eh" style="color:#6B4A0C">① Endpoint</p><p><span class="m">POST</span> <code>/api/v1/chat</code></p><pre>@app.post("/api/v1/chat")</pre><p class="c2">method + path</p></div>
 <div class="ep" style="border-top-color:#E8B34A"><p class="eh" style="color:#6B4A0C">② Request packet</p><pre>{"message": "What is a CLO?"}</pre><pre>class ChatRequest(BaseModel):
@@ -2386,7 +2589,7 @@ async def chat(req: ChatRequest) -&gt; ChatResponse</pre><pre>// JavaScript (Exp
 async function chat(req, res) { … }</pre><p class="c2"><code>await</code> = chờ LLM mà không chặn người khác</p></div>
 </div>
 </div>
-<aside>Slide này đồng bộ với slide 26: cùng bốn thành phần — endpoint, request packet, response packet, prototype — nhưng giờ tìm chúng trong code thật. Nếu mentor tìm ra được bốn chỗ này, họ đọc được mọi file endpoint trong repository của nhóm, dù viết bằng Python hay JavaScript.
+<aside>Slide này đồng bộ với slide 29: cùng bốn thành phần — endpoint, request packet, response packet, prototype — nhưng giờ tìm chúng trong code thật. Nếu mentor tìm ra được bốn chỗ này, họ đọc được mọi file endpoint trong repository của nhóm, dù viết bằng Python hay JavaScript.
 
 Đi theo các dòng chú thích màu vàng trong code. Request packet là class ChatRequest: mẫu phiếu order — request nào không khớp thì bếp không bao giờ thấy, client nhận về 422 kèm giải thích. Response packet là class ChatResponse, được chuyển thành JSON kèm status 200; lỗi đi ra qua HTTPException với status riêng. Endpoint là decorator @app.post gắn method POST và path /api/v1/chat vào hàm. Prototype là dòng async def: tên hàm, kiểu input, kiểu output.
 
@@ -2561,7 +2764,7 @@ Nhắc lại ranh giới: chỉ quan sát những gì trình duyệt của mình
 <!-- ============ 14a · EXERCISE 3: BRIEF ============ -->
 <section id="ex3-brief" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:84px 128px 88px;display:flex;flex-direction:column;gap:18px">
 <div style="display:flex;flex-direction:column;gap:10px">
-<p class="eyebrow ex">Bài tập 1.3 · Back-End · sau slide 24–30</p>
+<p class="eyebrow ex">Bài tập 1.3 · Back-End · sau slide 27–33</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:48px;font-weight:600;line-height:1.1">Thiết kế back-end FastAPI phía sau các trang MT-01</h2>
 </div>
 <div style="flex:1;display:flex;gap:24px;align-items:stretch">
@@ -2580,7 +2783,7 @@ Nhắc lại ranh giới: chỉ quan sát những gì trình duyệt của mình
 <div class="card" style="border-left-color:#E8B34A">
 <p class="lb" style="color:#6B4A0C">② Input &amp; công cụ</p>
 <div class="inp" style="font-size:16px">
-<b>Kiến thức</b><span>Python, HTTP / REST, FastAPI cơ bản (tự học cùng Claude) · API bốn thành phần (slide 26, 28)</span>
+<b>Kiến thức</b><span>Python, HTTP / REST, FastAPI cơ bản (tự học cùng Claude) · API bốn thành phần (slide 29, 28)</span>
 <b>Công cụ</b><span>Claude Code · FastAPI · Pydantic · Uvicorn · Swagger <code>/docs</code></span>
 <b>File</b><span><code class="path">de-bai.md</code> · <code class="path">ARCHITECTURE_5BLOCK.md</code> · danh sách API trong <code class="path">SPEC.md</code> (BT 1.2)</span>
 </div>
@@ -2675,9 +2878,9 @@ Nhắc lại ranh giới: chỉ quan sát những gì trình duyệt của mình
 </table>
 </div>
 </div>
-<aside>Bài tập 1.3 áp dụng slide 24 đến 30. Input là mọi thứ đã làm ra đến giờ: de-bai.md, bản đồ 5 khối, và danh sách trang cùng API từ bài tập 1.2. Từ đó nhóm đề xuất các thành phần back-end: các endpoint với HTTP method, contract của từng endpoint, authentication cho server biết ai đang gọi, các layer, và cách back-end kết nối với front-end và agent.
+<aside>Bài tập 1.3 áp dụng slide 27 đến 30. Input là mọi thứ đã làm ra đến giờ: de-bai.md, bản đồ 5 khối, và danh sách trang cùng API từ bài tập 1.2. Từ đó nhóm đề xuất các thành phần back-end: các endpoint với HTTP method, contract của từng endpoint, authentication cho server biết ai đang gọi, các layer, và cách back-end kết nối với front-end và agent.
 
-Người học mới làm quen với Python web server học FastAPI với Claude làm gia sư, bắt đầu từ bốn thành phần của API — endpoint, request packet, response packet, prototype — ở slide 26 và 28.
+Người học mới làm quen với Python web server học FastAPI với Claude làm gia sư, bắt đầu từ bốn thành phần của API — endpoint, request packet, response packet, prototype — ở slide 29 và 28.
 
 Hình là bức tranh mong đợi, đọc từ trái sang phải. Các trang từ bài tập 1.2; mỗi chức năng của trang trở thành một lời gọi trong api.ts và một endpoint, kèm vai được phép gọi. Endpoint approve được đánh dấu đỏ "chỉ giảng viên" vì đây là quyền mà de-bai.md kiểm tra. Mọi request đi qua cùng các layer: routers kiểm tra hình dạng JSON và người gọi — 422, 401, 403 — services áp dụng quy tắc MT-01, và bên dưới là kho dữ liệu cùng agent từ bài tập 1.4.
 
@@ -2733,7 +2936,7 @@ Các nhãn đỏ đánh dấu chỗ con người phải tự làm. Secret do ng�
 <!-- ============ 14z · FE ↔ BE ↔ DB BRIDGE ============ -->
 <section id="db-bridge" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:80px 128px 76px;display:flex;flex-direction:column;gap:20px">
 <div style="display:flex;flex-direction:column;gap:12px">
-<p class="eyebrow">Phần 4 · Database · nối tiếp slide 24 và 29</p>
+<p class="eyebrow">Phần 4 · Database · nối tiếp slide 27 và 29</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:50px;font-weight:600;line-height:1.1">Front-end → back-end → database: phóng to khối cuối cùng</h2>
 </div>
 <svg width="1664" height="430" viewBox="0 0 1664 430">
@@ -2773,19 +2976,19 @@ Các nhãn đỏ đánh dấu chỗ con người phải tự làm. Secret do ng�
     <rect x="744" y="104" width="214" height="148" rx="10" fill="#FFFFFF" stroke="#1C6B72" stroke-width="2"/>
     <text x="760" y="134" font-size="19" font-weight="700" fill="#16202E">Relational (SQL)</text>
     <text x="760" y="162">users · môn học · PLO</text><text x="760" y="184">bài nộp · điểm</text>
-    <text x="760" y="234" font-size="14" font-weight="700" fill="#1C6B72">→ slide 34, 35</text>
+    <text x="760" y="234" font-size="14" font-weight="700" fill="#1C6B72">→ slide 37, 35</text>
     <rect x="970" y="104" width="214" height="148" rx="10" fill="#FFFFFF" stroke="#6B4A0C" stroke-width="2"/>
     <text x="986" y="134" font-size="19" font-weight="700" fill="#16202E">JSON / document</text>
     <text x="986" y="162">kết quả agent,</text><text x="986" y="184">metadata linh hoạt</text>
-    <text x="986" y="234" font-size="14" font-weight="700" fill="#6B4A0C">→ slide 34</text>
+    <text x="986" y="234" font-size="14" font-weight="700" fill="#6B4A0C">→ slide 37</text>
     <rect x="1196" y="104" width="214" height="148" rx="10" fill="#FFFFFF" stroke="#A3302A" stroke-width="2"/>
     <text x="1212" y="134" font-size="19" font-weight="700" fill="#16202E">File / object</text>
     <text x="1212" y="162">đề cương PDF,</text><text x="1212" y="184">file bài nộp</text>
-    <text x="1212" y="234" font-size="14" font-weight="700" fill="#A3302A">→ slide 34</text>
+    <text x="1212" y="234" font-size="14" font-weight="700" fill="#A3302A">→ slide 37</text>
     <rect x="1422" y="104" width="220" height="148" rx="10" fill="#16202E"/>
     <text x="1438" y="134" font-size="19" font-weight="700" fill="#F6F6F2">Vector store</text>
     <text x="1438" y="162" fill="#BFD0D8">embedding của đề</text><text x="1438" y="184" fill="#BFD0D8">cương → agent tìm</text>
-    <text x="1438" y="234" font-size="14" font-weight="700" fill="#E8B34A">→ slide 36, 37</text>
+    <text x="1438" y="234" font-size="14" font-weight="700" fill="#E8B34A">→ slide 39, 37</text>
   </g>
   <!-- one request through to DB -->
   <text x="744" y="290" font-size="15" font-weight="700" letter-spacing="2" fill="#6B4A0C">MỘT REQUEST ĐI TỚI DATABASE</text>
@@ -2804,7 +3007,7 @@ Các nhãn đỏ đánh dấu chỗ con người phải tự làm. Secret do ng�
 <div class="card"><p class="lb">Dùng chung</p><p class="tx" style="font-size:17px">nhiều user, nhiều server đọc ghi cùng lúc mà không giẫm lên nhau</p></div>
 <div class="card" style="border-left-color:#A3302A"><p class="lb" style="color:#A3302A">Bảo vệ</p><p class="tx" style="font-size:17px">chỉ back-end có mật khẩu DB; backup định kỳ</p></div>
 </div>
-<aside>Slide này nối phần 3 sang phần 4, theo đúng cách slide 24 nối phần 2 sang phần 3. Front-end và back-end đã học nên được làm mờ; database được phóng to và tô vàng.
+<aside>Slide này nối phần 3 sang phần 4, theo đúng cách slide 27 nối phần 2 sang phần 3. Front-end và back-end đã học nên được làm mờ; database được phóng to và tô vàng.
 
 Đọc mũi tên từ trái sang phải. Front-end nói chuyện với back-end bằng HTTPS và JSON. Back-end nói chuyện với database bằng SQL và nhận về các hàng (rows). Front-end không bao giờ nối thẳng vào database: mật khẩu database — connection string — chỉ nằm trong .env của back-end. Nếu AI sinh code để trình duyệt gọi thẳng database, đó là lỗ hổng bảo mật.
 
@@ -3099,7 +3302,7 @@ Chọn công cụ theo chương 3: ChromaDB cho development local, pgvector nế
 <!-- ============ 17a · DB: TOKENIZER, MODEL SIZE, PRICE ============ -->
 <section id="db-tokens" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:70px 128px 64px;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;flex-direction:column;gap:10px">
-<p class="eyebrow">Phần 4 · Database · mở rộng slide 36</p>
+<p class="eyebrow">Phần 4 · Database · mở rộng slide 39</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:46px;font-weight:600;line-height:1.1">Token: đơn vị mà LLM đọc, học, đo kích thước — và tính tiền</h2>
 </div>
 <div style="display:flex;gap:22px;align-items:stretch">
@@ -3179,7 +3382,7 @@ Dải tối là phần tiền. Công thức đơn giản: token vào nhân giá 
 <!-- ============ 17b · DB: QUICK EXERCISE — FIND TEST DATA ============ -->
 <section id="db-exercise" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:76px 128px 72px;display:flex;flex-direction:column;gap:18px">
 <div style="display:flex;flex-direction:column;gap:10px">
-<p class="eyebrow ex">Bài tập nhanh · Database · sau slide 33–37 · 20 phút</p>
+<p class="eyebrow ex">Bài tập nhanh · Database · sau slide 36–40 · 20 phút</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:48px;font-weight:600;line-height:1.1">Tìm bộ dữ liệu mô phỏng trên internet để test MT-01</h2>
 </div>
 <div style="display:flex;gap:24px;align-items:stretch">
@@ -3207,7 +3410,7 @@ Dải tối là phần tiền. Công thức đơn giản: token vào nhân giá 
 <div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;border:1px solid #D9DBD4;border-radius:12px;padding:16px 22px">
 <p class="lb" style="color:#48515E">Năm bước · lọc trước khi dùng</p>
 <ol class="tx" style="font-size:17.5px;line-height:1.42;padding-left:26px;display:flex;flex-direction:column;gap:6px">
-<li><b>Cần gì?</b> Nhìn ERD (slide 35): bảng nào cần dữ liệu — sinh viên, câu hỏi, bài nộp, điểm, PLO?</li>
+<li><b>Cần gì?</b> Nhìn ERD (slide 38): bảng nào cần dữ liệu — sinh viên, câu hỏi, bài nộp, điểm, PLO?</li>
 <li><b>Tìm</b> theo từ khoá ở ②; mỗi nhu cầu giữ 2–3 ứng viên.</li>
 <li><b>Lọc</b>: <span class="tag must">license</span> cho phép dùng (CC0, CC BY, MIT; không rõ → bỏ) · <span class="tag must">không có dữ liệu cá nhân thật</span> · nhỏ (&lt; 10 MB) · CSV / JSON</li>
 <li><b>Ghép cột</b>: cột nào của bộ dữ liệu → cột nào trong bảng của MT-01; thiếu gì thì ghi lại.</li>
@@ -3236,7 +3439,7 @@ print(db.execute(<span class="k">"SELECT COUNT(*) FROM scores"</span>).fetchone(
 
 Cột trái là nhiệm vụ, nơi tìm và output. Bốn nguồn là những chỗ phổ biến nhất có dữ liệu công khai: Kaggle, Hugging Face, kho UCI và Google Dataset Search. Bộ "Student Performance" của UCI là một ví dụ có điểm của học sinh theo nhiều đợt — gần với bảng điểm của MT-01. Từ khoá viết bằng tiếng Anh vì phần lớn bộ dữ liệu được mô tả bằng tiếng Anh.
 
-Cột phải là năm bước. Bước quan trọng nhất là bước 3, lọc: license phải cho phép dùng — không ghi license thì coi như không được dùng; không có thông tin cá nhân thật; đủ nhỏ để thử nhanh. Bước 4 bắt nhóm đối chiếu với ERD ở slide 35: bộ dữ liệu hiếm khi khớp hoàn toàn, và những cột còn thiếu chính là thứ cần sinh thêm.
+Cột phải là năm bước. Bước quan trọng nhất là bước 3, lọc: license phải cho phép dùng — không ghi license thì coi như không được dùng; không có thông tin cá nhân thật; đủ nhỏ để thử nhanh. Bước 4 bắt nhóm đối chiếu với ERD ở slide 38: bộ dữ liệu hiếm khi khớp hoàn toàn, và những cột còn thiếu chính là thứ cần sinh thêm.
 
 Nếu không tìm được bộ phù hợp, tự sinh dữ liệu mô phỏng theo ERD bằng Faker là cách hợp lệ — miễn là cố định seed để mọi người chạy lại ra cùng dữ liệu.
 
@@ -3246,7 +3449,7 @@ Phép kiểm ở ô tối là một script mười dòng, chỉ dùng thư việ
 <!-- ============ 17z · FE ↔ BE ↔ DB ↔ AGENT BRIDGE ============ -->
 <section id="ag-bridge" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:76px 128px 70px;display:flex;flex-direction:column;gap:18px">
 <div style="display:flex;flex-direction:column;gap:12px">
-<p class="eyebrow">Phần 5 · AI Agent · nối tiếp slide 24, 29 và 33</p>
+<p class="eyebrow">Phần 5 · AI Agent · nối tiếp slide 27, 29 và 33</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:50px;font-weight:600;line-height:1.1">Front-end → back-end → database → AI agent: khối ra quyết định</h2>
 </div>
 <svg width="1664" height="540" viewBox="0 0 1664 540">
@@ -3289,7 +3492,7 @@ Phép kiểm ở ô tối là một script mười dòng, chỉ dùng thư việ
     <rect x="594" y="104" width="250" height="160" rx="10" fill="#16202E"/>
     <text x="612" y="136" font-size="20" font-weight="700" fill="#E8B34A">LLM</text><text x="672" y="136" font-size="16" fill="#BFD0D8">· bộ não</text>
     <text x="612" y="168" fill="#F6F6F2">đọc nhiệm vụ, suy luận,</text><text x="612" y="192" fill="#F6F6F2">chọn bước tiếp theo,</text><text x="612" y="216" fill="#F6F6F2">viết câu trả lời</text>
-    <text x="612" y="248" font-size="14" fill="#7FC4C9">tính tiền theo token (slide 37)</text>
+    <text x="612" y="248" font-size="14" fill="#7FC4C9">tính tiền theo token (slide 40)</text>
     <rect x="860" y="104" width="250" height="160" rx="10" fill="#FFFFFF" stroke="#1C6B72" stroke-width="2"/>
     <text x="878" y="136" font-size="20" font-weight="700" fill="#16202E">Tools</text><text x="944" y="136" font-size="16">· đôi tay</text>
     <text x="878" y="168">tìm trong đề cương,</text><text x="878" y="192">truy vấn PLO / CLO,</text><text x="878" y="216">gọi API ngoài</text>
@@ -3301,7 +3504,7 @@ Phép kiểm ở ô tối là một script mười dòng, chỉ dùng thư việ
     <rect x="1392" y="104" width="250" height="160" rx="10" fill="#FFFFFF" stroke="#16202E" stroke-width="2"/>
     <text x="1410" y="136" font-size="20" font-weight="700" fill="#16202E">Graph</text><text x="1478" y="136" font-size="16">· quy trình</text>
     <text x="1410" y="168">node = bước, edge =</text><text x="1410" y="192">đường đi, có rẽ nhánh</text><text x="1410" y="216">và vòng lặp</text>
-    <text x="1410" y="248" font-size="14" fill="#16202E">LangGraph (slide 41, 42)</text>
+    <text x="1410" y="248" font-size="14" fill="#16202E">LangGraph (slide 44, 42)</text>
   </g>
   <!-- loop -->
   <text x="594" y="304" font-size="15" font-weight="700" letter-spacing="2" fill="#1C6B72">VÒNG LÀM VIỆC CỦA AGENT</text>
@@ -3327,7 +3530,7 @@ Phép kiểm ở ô tối là một script mười dòng, chỉ dùng thư việ
 <div class="card" style="border-left-color:#A3302A"><p class="lb" style="color:#A3302A">Có thể sai</p><p class="tx" style="font-size:17px">kết quả ở trạng thái <b>PENDING</b> tới khi có người duyệt — không tự ghi điểm thật</p></div>
 <div class="card" style="border-left-color:#A3302A"><p class="lb" style="color:#A3302A">Quyền hạn hẹp</p><p class="tx" style="font-size:17px">agent chỉ dùng tool back-end giao, ưu tiên quyền đọc; không bao giờ cầm mật khẩu DB</p></div>
 </div>
-<aside>Slide này là cây cầu cuối, theo cùng cách các slide 24 và 33: ba khối đã học được làm mờ bên trái, khối mới — AI agent — được phóng to bên phải.
+<aside>Slide này là cây cầu cuối, theo cùng cách các slide 27 và 33: ba khối đã học được làm mờ bên trái, khối mới — AI agent — được phóng to bên phải.
 
 Đọc mũi tên. Front-end vẫn chỉ nói chuyện với back-end. Back-end giao cho agent một nhiệm vụ và chờ kết quả. Agent không nối thẳng database bằng mật khẩu của nó; nó dùng các tool mà back-end cung cấp, tốt nhất chỉ có quyền đọc — đó là mũi tên nét đứt.
 
@@ -3595,7 +3798,7 @@ Bước 3, edges: START tới router; sau router là conditional edge — lambda
 
 Bước 4, compile: LangGraph kiểm tra graph hợp lệ và gắn checkpointer để lưu state sau mỗi bước.
 
-Bước 5, invoke: truyền input ban đầu và một thread_id; mỗi người dùng hoặc mỗi phiên một thread để trí nhớ không trộn vào nhau. Trong FastAPI, dùng ainvoke như slide 28.
+Bước 5, invoke: truyền input ban đầu và một thread_id; mỗi người dùng hoặc mỗi phiên một thread để trí nhớ không trộn vào nhau. Trong FastAPI, dùng ainvoke như slide 31.
 
 Bước 6, observe: stream với stream_mode updates in ra từng node đã chạy và phần nó thay đổi. Output trên slide là output thật khi chạy code này với LLM và tool giả lập — thay bằng model và tool thật là chạy được. Muốn biến nó thành vòng lặp như slide trước, thêm một edge quay về router, luôn kèm giới hạn số vòng.</aside>
 </section>
@@ -3603,7 +3806,7 @@ Bước 6, observe: stream với stream_mode updates in ra từng node đã ch�
 <!-- ============ 20a · EXERCISE 4: BRIEF ============ -->
 <section id="ex4-brief" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:80px 128px 84px;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;flex-direction:column;gap:10px">
-<p class="eyebrow ex">Bài tập 1.4 · AI Agent · sau slide 39–42</p>
+<p class="eyebrow ex">Bài tập 1.4 · AI Agent · sau slide 42–45</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:46px;font-weight:600;line-height:1.1">Quyết định agent trước khi xây: năm câu hỏi</h2>
 </div>
 <div style="flex:1;display:flex;gap:24px;align-items:stretch">
@@ -3617,7 +3820,7 @@ Bước 6, observe: stream với stream_mode updates in ra từng node đã ch�
 <div class="card" style="border-left-color:#E8B34A;margin-top:6px;padding:12px 20px">
 <p class="lb" style="color:#6B4A0C">② Input &amp; công cụ</p>
 <div class="inp" style="font-size:16px;gap:6px 12px">
-<b>Kiến thức</b><span>ML / DL / LLM cơ bản · AI agent là gì: tool, memory, vòng lặp · LangGraph (slide 39–42) — tự học cùng Claude</span>
+<b>Kiến thức</b><span>ML / DL / LLM cơ bản · AI agent là gì: tool, memory, vòng lặp · LangGraph (slide 42–45) — tự học cùng Claude</span>
 <b>Công cụ</b><span>Claude Code · LangGraph · một LLM API</span>
 <b>File</b><span><code class="path">de-bai.md</code> · bản đồ BT 1.1 · <code class="path">SPEC.md</code> (BT 1.2) · <code class="path">API.md</code> (BT 1.3) · <code class="path">data/plo.md</code></span>
 </div>
@@ -3641,7 +3844,7 @@ Bước 6, observe: stream với stream_mode updates in ra từng node đã ch�
 <tr><td><span class="tag opt">giới hạn</span></td><td>không có đoạn phù hợp → không gợi ý · assignment 10 câu · tối đa N bước mỗi request</td></tr>
 <tr><td><span class="tag must">cấm</span></td><td>câu <code>PENDING</code> trong assignment · xem kết quả sinh viên khác · chấm tự luận · multi-agent · vector DB trả phí · dữ liệu thật</td></tr>
 </table>
-<p class="os">③ Flow — flowchart mà chương trình đi theo (slide 41)</p>
+<p class="os">③ Flow — flowchart mà chương trình đi theo (slide 44)</p>
 <svg width="1020" height="176" viewBox="0 0 1020 176">
   <g font-size="14" font-weight="700" fill="#7E8A96"><text x="0" y="34">C · cá nhân hoá</text><text x="0" y="151">A · test bank</text></g>
   <!-- row A -->
@@ -3688,18 +3891,18 @@ Bước 6, observe: stream với stream_mode updates in ra từng node đã ch�
 <div class="oh"><p class="of">docs/systems/LANGGRAPH_NOTES.md</p><p class="ol" style="color:#7FC4C9">Nếu dùng LangGraph · ghi chú chung</p></div>
 <ul style="font-size:16px;line-height:1.4;color:#48515E;padding:10px 20px 12px 40px;display:grid;grid-template-columns:1fr 1fr;gap:2px 28px">
 <li><b style="color:#16202E">Version</b> đã cài + được pin · link tài liệu chính thức</li>
-<li><b style="color:#16202E">Graph</b> = state + nodes + edges (slide 41)</li>
+<li><b style="color:#16202E">Graph</b> = state + nodes + edges (slide 44)</li>
 <li><b style="color:#16202E">Checkpointer</b> = state được lưu giữa các bước</li>
 <li><b style="color:#16202E">Interrupt</b> = tạm dừng chờ con người · chi tiết ở chương sau</li>
 </ul>
 </div>
 </div>
 </div>
-<aside>Bài tập 1.4 áp dụng slide 39 đến 42. Nhiệm vụ không đổi: trước khi vẽ một node nào, nhóm trả lời năm câu hỏi đơn giản — agent gì, vì sao lại cần agent, áp dụng ở đâu, được và không được làm gì, và LangGraph có đáng dùng không.
+<aside>Bài tập 1.4 áp dụng slide 42 đến 42. Nhiệm vụ không đổi: trước khi vẽ một node nào, nhóm trả lời năm câu hỏi đơn giản — agent gì, vì sao lại cần agent, áp dụng ở đâu, được và không được làm gì, và LangGraph có đáng dùng không.
 
-Input là mọi thứ từ bài tập 1.1 đến 1.3 cộng de-bai.md và data/plo.md. Người học mới làm quen với machine learning, LLM và agent học cơ bản với Claude làm gia sư: yêu cầu một giải thích ngắn kèm một ví dụ nhỏ, rồi đối chiếu với slide 39 đến 42 và tài liệu chính thức.
+Input là mọi thứ từ bài tập 1.1 đến 1.3 cộng de-bai.md và data/plo.md. Người học mới làm quen với machine learning, LLM và agent học cơ bản với Claude làm gia sư: yêu cầu một giải thích ngắn kèm một ví dụ nhỏ, rồi đối chiếu với slide 42 đến 42 và tài liệu chính thức.
 
-Output mong đợi là AGENT.md gồm ba phần. Bảng Job nói agent làm gì theo từng năng lực và làm sao biết là xong — lưu ý năng lực B, tính mức đạt theo PLO, chỉ là phép tính trên trọng số đã duyệt: code thường, không cần LLM, và đó chính là câu trả lời cho câu hỏi 2. Bảng Rules phân loại mọi hành vi thành được phép, cần duyệt, giới hạn và cấm — mỗi mục truy được về de-bai.md. Phần mới là phần ba, flow: directed graph mức khái quát từ slide 41, mỗi năng lực một hàng. Hàng trên là năng lực C: lấy các PLO còn thiếu từ B, tìm đoạn tương ứng trong nội dung môn, rồi hoặc gợi ý đọc kèm assignment mới hoặc nói rõ không có nguồn. Hàng dưới là năng lực A: đọc tài liệu môn, soạn câu hỏi kèm trọng số PLO, lưu ở trạng thái PENDING rồi tạm dừng: ô nét đứt là interrupt human-in-the-loop, nơi giảng viên duyệt. Chỉ có ô và mũi tên — state, node và code để sang chương sau.
+Output mong đợi là AGENT.md gồm ba phần. Bảng Job nói agent làm gì theo từng năng lực và làm sao biết là xong — lưu ý năng lực B, tính mức đạt theo PLO, chỉ là phép tính trên trọng số đã duyệt: code thường, không cần LLM, và đó chính là câu trả lời cho câu hỏi 2. Bảng Rules phân loại mọi hành vi thành được phép, cần duyệt, giới hạn và cấm — mỗi mục truy được về de-bai.md. Phần mới là phần ba, flow: directed graph mức khái quát từ slide 44, mỗi năng lực một hàng. Hàng trên là năng lực C: lấy các PLO còn thiếu từ B, tìm đoạn tương ứng trong nội dung môn, rồi hoặc gợi ý đọc kèm assignment mới hoặc nói rõ không có nguồn. Hàng dưới là năng lực A: đọc tài liệu môn, soạn câu hỏi kèm trọng số PLO, lưu ở trạng thái PENDING rồi tạm dừng: ô nét đứt là interrupt human-in-the-loop, nơi giảng viên duyệt. Chỉ có ô và mũi tên — state, node và code để sang chương sau.
 
 Nếu nhóm chọn LangGraph, LANGGRAPH_NOTES.md chứa ghi chú chung ngắn gọn kèm version đã cài và các link chính thức.</aside>
 </section>
@@ -3712,7 +3915,7 @@ Nếu nhóm chọn LangGraph, LANGGRAPH_NOTES.md chứa ghi chú chung ngắn g�
 </div>
 <table class="steps v3 roomy" style="font-size:17px">
 <tr><th style="width:21%">Bước</th><th style="width:21%">Làm gì</th><th style="width:31%">AI hỗ trợ — Claude Code <span style="font-weight:400;color:#8E9CAA">(· làm tay)</span></th><th style="width:27%">Output → nội dung chính</th></tr>
-<tr><td class="n">1 · Job, rules, flow <span class="tag today">hôm nay</span> <span class="tag man">làm tay</span></td><td>Trả lời năm câu hỏi; phác flow</td><td><span class="pr">“Từ de-bai, SPEC.md và API.md liệt kê các job và rule ứng viên kèm dòng nguồn; vẽ flow cho từng năng lực bằng ô và mũi tên. Sau đó phỏng vấn tôi.”</span><i>· làm tay: <b>nhóm điền và chốt bảng Rules</b></i></td><td><b>AGENT.md</b> → bảng Job, bảng Rules, Flow (slide 41)</td></tr>
+<tr><td class="n">1 · Job, rules, flow <span class="tag today">hôm nay</span> <span class="tag man">làm tay</span></td><td>Trả lời năm câu hỏi; phác flow</td><td><span class="pr">“Từ de-bai, SPEC.md và API.md liệt kê các job và rule ứng viên kèm dòng nguồn; vẽ flow cho từng năng lực bằng ô và mũi tên. Sau đó phỏng vấn tôi.”</span><i>· làm tay: <b>nhóm điền và chốt bảng Rules</b></i></td><td><b>AGENT.md</b> → bảng Job, bảng Rules, Flow (slide 44)</td></tr>
 <tr><td class="n">2 · Cài đặt + tài liệu <span class="tag today">hôm nay</span></td><td>LangGraph + tài liệu chính thức hiện hành</td><td><span class="pr">“Kiểm tra version tôi đã cài, lấy tài liệu chính thức, tóm tắt kèm URL.”</span><i>· làm tay: <code>pip install langgraph</code>, đọc quickstart</i></td><td><b>requirements.txt</b> → version đã pin<br><b>LANGGRAPH_NOTES.md</b> · <b>src/agent/CLAUDE.md</b></td></tr>
 <tr><td class="n">3 · Thiết kế graph <span class="tag later">chương sau</span></td><td>Flow → state, node, edge, tool</td><td><kbd>Shift+Tab</kbd> plan mode, bắt đầu từ flow trong AGENT.md</td><td><b>AGENT_GRAPH.md</b> → state schema, Mermaid graph</td></tr>
 <tr><td class="n">4 · Tool + node <span class="tag later">chương sau</span></td><td>Mỗi lần một tool hoặc node</td><td>Skill <code>add-node</code> · mỗi prompt một cái</td><td><b>src/agent/tools/ · nodes/</b> + unit tests</td></tr>
