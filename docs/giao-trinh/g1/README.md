@@ -1,0 +1,56 @@
+# Gate 1 — bài mẫu cho MT-01
+
+Bộ bài mẫu cho ba deliverable đầu của Gate 1, soạn từ [`docs/de-bai.md`](../../de-bai.md) theo [`docs_sp/gate-1-chot-de-tai.md`](../docs_sp/gate-1-chot-de-tai.md).
+
+| Deliverable | File |
+|---|---|
+| 1-page brief | [`brief.md`](brief.md) |
+| PRD | [`prd.md`](prd.md) |
+| API contract FE ↔ BE | [`api-contract.md`](api-contract.md) |
+| Wireframe / UI flow | [`ui-flow.md`](ui-flow.md) · ảnh trong `img/` |
+| Bản nháp chạy được | [`web/`](web/) — React 18 + Vite + TypeScript |
+
+> **Cho mentor:** đây là bài mẫu, chỉ đưa ra **sau khi** đội đã tự làm bản của mình. Những điểm đề bài để ngỏ không được chốt hộ ở đây: xem PRD §9.
+
+## Chạy bản nháp
+
+Cần Node.js 20 trở lên.
+
+```bash
+cd docs/giao-trinh/g1/web
+npm install
+npm run dev          # mở http://localhost:5173
+```
+
+| Tài khoản demo | Mật khẩu | Vai |
+|---|---|---|
+| `gv.demo` | `demo` | Giảng viên |
+| `sv.demo` | `demo` | Sinh viên |
+
+Dữ liệu là giả lập, nằm trong bộ nhớ: tải lại trang là về trạng thái ban đầu.
+
+## Thử trọn vòng lặp (theo "Acceptance demo" của đề bài)
+
+1. Đăng nhập `sv.demo` → **Assignment**: Session 3 đang "Chờ giảng viên duyệt".
+2. Đăng xuất, đăng nhập `gv.demo` → **Test bank** → lọc *Session 3* → tick "Chọn 10 câu đang chờ duyệt" → *Duyệt 10 câu* → xác nhận.
+3. Đăng nhập lại `sv.demo` → Session 3 đã có nút *Bắt đầu · 10 câu*.
+4. **Kết quả PLO** → mở *Vì sao 26%?* → đọc phần gợi ý → tick đã đọc → *Làm assignment mới* → nộp → mức đạt mới hiện kèm chênh lệch so với lần trước.
+5. Vẫn ở vai sinh viên, mở `/lecturer/test-bank` → bị chuyển tới trang 403 → *Thử gọi API duyệt bằng vai sinh viên* → `403`.
+
+## Xem từng trạng thái
+
+Bảng "Bản nháp" ở góc phải dưới chuyển trang sang `loading · empty · error · confirm` qua `?state=`. Thêm `&clean=1` để ẩn bảng này khi chụp ảnh; `?as=gv.demo` hoặc `?as=sv.demo` đăng nhập sẵn. Cả ba chỉ có ở bản nháp.
+
+## Cấu trúc `web/src`
+
+```
+lib/api.ts       mọi lời gọi "server" đi qua đây; kiểm quyền bằng need(role); tính mức đạt PLO
+lib/mock.ts      dữ liệu giả lập: 5 PLO, 3 session, 9 mục nội dung, 32 câu hỏi
+lib/types.ts     kiểu dữ liệu dùng chung
+lib/hooks.tsx    đăng nhập, tải dữ liệu, trạng thái ép qua ?state=
+components/      Shell (thanh bên, điều hướng mobile) · ui (badge, modal, trạng thái)
+pages/           Login · Upload · TestBank · ClassResults · Assignment · MyPlo · Forbidden
+styles/          tokens.css (màu, chữ, khoảng cách) · app.css
+```
+
+Khi có back-end thật, chỉ thay phần thân các hàm trong `lib/api.ts`; bảng API ở PRD §7.

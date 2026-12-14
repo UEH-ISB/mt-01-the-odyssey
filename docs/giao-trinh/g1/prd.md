@@ -1,0 +1,200 @@
+# PRD — PLO Loop *(tên tạm)*
+
+> Nguồn: [`docs/de-bai.md`](../../de-bai.md) · [brief](brief.md) · [wireframe và UI flow](ui-flow.md) · bản nháp chạy được: [`web/`](web/). PRD là tài liệu sống: đổi hướng thì sửa PRD **trong cùng PR với code**. Dòng không có trong đề bài được ghi *(giả định)* và nhắc lại ở §9.
+
+## 1. Bối cảnh & Mục tiêu
+
+Hướng nghiên cứu gốc là "hệ thống AI agent chuẩn hóa nâng cao chất lượng đào tạo đại học", case Trường Tài năng – UEH. MT-01 hạ nó xuống một vòng lặp đo được: **learning outcome đo theo từng PLO** từ bài trắc nghiệm, thay cho một tổng điểm.
+
+```
+Syllabus + nội dung môn → AI sinh câu hỏi, gắn PLO, gợi ý trọng số → GIẢNG VIÊN DUYỆT
+        → assignment 10 câu mỗi session → mức đạt theo từng PLO
+        → PLO còn thiếu → đoạn cần đọc (có nguồn) → assignment bù → mức đạt mới
+```
+
+| Mục tiêu | Thấy được ở đâu |
+|---|---|
+| G1. Mọi câu hỏi qua tay giảng viên trước khi tới sinh viên | Không câu `PENDING` nào xuất hiện trong assignment; API duyệt từ vai khác trả 403 |
+| G2. Sinh viên biết mức đạt từng PLO và vì sao | Mỗi con số mở ra được bảng câu hỏi × trọng số đã tạo ra nó |
+| G3. Sinh viên được chỉ đúng chỗ cần đọc | Mỗi gợi ý kèm vị trí trong nội dung môn; không có đoạn khớp thì nói rõ, không đoán |
+| G4. Giảng viên thấy lỗ hổng của chính bộ đề | Bảng độ phủ: PLO nào chưa có câu đã duyệt |
+
+## 2. User personas
+
+| Vai trò | Mô tả | Mục tiêu chính | Quyền hạn |
+|---|---|---|---|
+| **Giảng viên** | Phụ trách một hoặc vài môn; có syllabus và bài giảng; ít thời gian soạn đề | Có test bank gắn PLO đáng tin; biết lớp yếu PLO nào | Nộp syllabus và nội dung; sửa trọng số, duyệt câu hỏi **của môn mình**; xem kết quả **lớp mình** |
+| **Sinh viên** | Học môn, làm assignment sau mỗi session; muốn biết nên ôn gì | Biết mình thiếu PLO nào và bù bằng cách nào | Làm assignment; xem kết quả PLO và gợi ý đọc **của mình** |
+
+**Ma trận quyền** — kiểm ở handler phía server; ẩn nút trên giao diện không phải kiểm quyền.
+
+| Hành động | Giảng viên của môn | Giảng viên khác | Sinh viên |
+|---|:-:|:-:|:-:|
+| Nộp syllabus, nội dung | ✓ | 403 | 403 |
+| Xem test bank (kể cả `PENDING`, đáp án) | ✓ | 403 | 403 |
+| Sửa trọng số, duyệt câu hỏi | ✓ | 403 | 403 |
+| Xem kết quả lớp | ✓ | 403 | 403 |
+| Làm assignment, xem kết quả của mình | 403 | 403 | ✓ (chỉ của mình) |
+| Xem kết quả của sinh viên khác | chỉ lớp mình | 403 | 403 |
+
+## 3. User stories
+
+Tiêu chí chấp nhận viết để **test được**. P0 = cần cho "Acceptance demo" của đề bài.
+
+| # | Story | Tiêu chí chấp nhận | Ưu tiên | Trang |
+|---|---|---|---|---|
+| US1 | Là giảng viên, tôi muốn tải syllabus và nội dung môn lên, để hệ thống sinh test bank | Gửi 2 file → thấy tiến trình → thấy "N câu đang `PENDING`"; lỗi thì file đã chọn vẫn còn và có **Thử lại** | P0 | Nộp môn học |
+| US2 | Là giảng viên, tôi muốn thấy mỗi câu kèm PLO, trọng số gợi ý và nguồn, để biết câu đó đo gì | Mỗi câu hiện: nội dung, đáp án đúng, PLO × trọng số, mục nội dung đã sinh ra nó | P0 | Test bank |
+| US3 | Là giảng viên, tôi muốn sửa trọng số PLO của câu đang `PENDING` | Sửa được khi `PENDING`; câu `APPROVED` → server trả 409 | P0 | Test bank |
+| US4 | Là giảng viên, tôi muốn duyệt một hoặc nhiều câu, để chỉ câu đã duyệt mới vào assignment | Luôn qua hộp xác nhận; sau khi duyệt câu chuyển `APPROVED`; vai khác gọi API → 403 | P0 | Test bank |
+| US5 | Là giảng viên, tôi muốn biết PLO nào chưa có câu đã duyệt | Bảng độ phủ đếm câu đã duyệt theo từng PLO; PLO bằng 0 được đánh dấu | P0 | Test bank |
+| US6 | Là sinh viên, tôi muốn làm assignment 10 câu của session | Chỉ gồm câu `APPROVED`; phản hồi không chứa đáp án; session chưa đủ câu đã duyệt thì thấy trạng thái chờ | P0 | Assignment |
+| US7 | Là sinh viên, tôi muốn xác nhận trước khi nộp | Hộp xác nhận nêu số câu và các câu chưa trả lời | P0 | Assignment |
+| US8 | Là sinh viên, tôi muốn thấy mức đạt từng PLO và PLO còn thiếu | Mỗi PLO: phần trăm, thanh, nhãn chữ "Đạt" / "Đang thiếu" (không chỉ dựa vào màu) | P0 | Kết quả PLO |
+| US9 | Là sinh viên, tôi muốn biết con số đó đến từ đâu | "Vì sao?" mở bảng: câu, đúng/sai, trọng số, phép tính | P0 | Kết quả PLO |
+| US10 | Là sinh viên, tôi muốn được chỉ đúng đoạn cần đọc cho PLO còn thiếu | Mỗi gợi ý có vị trí trong nội dung môn và các câu đã làm sai dẫn tới nó; không có đoạn khớp → thông báo, không gợi ý | P0 | Kết quả PLO |
+| US11 | Là sinh viên, tôi muốn làm assignment mới tập trung vào PLO còn thiếu | Chỉ câu `APPROVED` có PLO đang thiếu; nộp xong thấy mức đạt mới và chênh lệch so với lần trước | P0 | Kết quả PLO → Assignment |
+| US12 | Là người dùng, khi mở trang ngoài quyền tôi muốn biết lý do | Trang 403 nói vai nào được làm việc đó; không có gì bị thay đổi | P0 | 403 |
+| US13 | Là giảng viên, tôi muốn xem mức đạt PLO của lớp mình | Trung bình lớp theo PLO và bảng từng sinh viên; chỉ lớp mình | P1 | Kết quả lớp |
+| US14 | Là giảng viên, tôi muốn từ chối hoặc sửa nội dung một câu AI sinh | — | P2 | Test bank |
+
+## 4. Luồng chính (happy path)
+
+Theo "Acceptance demo" của đề bài. Mỗi bước là một màn hình trong [`ui-flow.md`](ui-flow.md).
+
+1. Giảng viên đăng nhập → **Nộp môn học**: chọn syllabus và nội dung → *Gửi và sinh test bank*.
+2. Màn hình **đang xử lý** hiện 4 bước → xong: "Đã sinh 10 câu… đang `PENDING`" → *Mở test bank để duyệt*.
+3. **Test bank** mở sẵn tab *Chờ duyệt*: xem câu, nguồn, PLO × trọng số → sửa một trọng số.
+4. Bấm *Duyệt* → **hộp xác nhận** (câu, đáp án, PLO, trọng số, hệ quả) → *Duyệt* → câu thành `APPROVED`, bảng độ phủ PLO cập nhật.
+5. Đăng xuất, đăng nhập vai sinh viên → **Assignment**: session vừa duyệt chuyển từ "Chờ giảng viên duyệt" sang *Bắt đầu · 10 câu*.
+6. Làm 10 câu → *Nộp bài* → **xác nhận nộp** → "Đang tính mức đạt theo từng PLO…".
+7. **Kết quả PLO của tôi**: 2/4 PLO đã đạt, còn thiếu PLO2 và PLO3; mở *Vì sao 26%?* thấy từng câu và trọng số.
+8. **Đọc gì để bù**: hai mục của bài giảng tuần 1 cho PLO2; PLO3 báo "chưa có bài đọc để gợi ý".
+9. Tick *đã đọc xong* → *Làm assignment mới* → 10 câu đã duyệt nhắm vào PLO2, PLO3 → nộp → mức đạt mới kèm chênh lệch so với lần trước.
+10. Mở trang 403 bằng vai sinh viên → *Thử gọi API duyệt* → `POST /questions/2.11/approve → 403`.
+
+## 5. Human-in-the-loop
+
+Agent **không bao giờ tự duyệt**: mọi câu AI sinh ra bắt đầu ở `PENDING`. *(de-bai.md năng lực A)*
+
+```mermaid
+stateDiagram-v2
+    [*] --> PENDING: AI sinh câu + gợi ý PLO, trọng số
+    PENDING --> PENDING: giảng viên sửa trọng số
+    PENDING --> APPROVED: giảng viên của môn xác nhận duyệt
+    APPROVED --> [*]: được đưa vào assignment
+    note right of APPROVED: Khoá trọng số. Vai khác gọi duyệt → 403
+```
+
+| Hành động rủi ro | Vì sao rủi ro | Xác nhận ở đâu | Thấy gì trước khi bấm | Phía server |
+|---|---|---|---|---|
+| **Duyệt câu hỏi** | Câu sai hoặc trọng số sai sẽ tới sinh viên và làm sai mức đạt PLO | Hộp thoại trên Test bank | Nội dung câu, đáp án đúng, PLO × trọng số, số câu, "sinh viên sẽ nhận các câu này", "câu đã duyệt không sửa được trọng số" | Chỉ giảng viên của môn; vai khác → **403**. `APPROVED` chỉ đạt được qua endpoint này |
+| **Sửa trọng số** | Đổi cách tính mức đạt | Ngay trên thẻ câu hỏi, chỉ khi `PENDING` | Trọng số từng PLO và tổng | Chỉ giảng viên của môn; câu `APPROVED` → **409** *(giả định)* |
+| **Nộp assignment** | Bài đã nộp không sửa được *(giả định)* | Hộp thoại trên Assignment | Số câu chưa trả lời và là câu nào | Chỉ chính sinh viên đó; chỉ nhận câu `APPROVED` |
+| **Nộp môn học** | Tốn lượt gọi LLM; sinh thêm câu vào test bank | Nút gửi trên trang Nộp môn học | Tên 2 file, ghi chú "câu sinh ra ở `PENDING`" | Chỉ giảng viên của môn; câu mới không ghi đè câu cũ *(giả định)* |
+
+## 6. Xử lý lỗi & giới hạn
+
+Câu chữ dưới đây là câu người dùng đọc trên màn hình.
+
+| Tình huống | Người dùng thấy |
+|---|---|
+| Đang sinh test bank | "Đang sinh test bank… Thường mất 5–20 giây. Bạn có thể ở lại trang này; chưa có gì được gửi tới sinh viên." + 4 bước tiến trình |
+| Sinh test bank thất bại, LLM trả sai định dạng | "Không sinh được test bank. Mô hình trả về 3 câu sai định dạng (thiếu đáp án đúng) nên hệ thống không lưu câu nào. Hai file bạn chọn vẫn còn bên dưới." + *Thử lại* |
+| Chưa có môn (giảng viên) | "Chưa có môn học nào. Tải syllabus và nội dung môn lên…" + *Nộp môn học* |
+| Chưa đủ câu đã duyệt (sinh viên) | "Giảng viên chưa duyệt đủ câu hỏi cho session này. Khi duyệt xong, assignment sẽ hiện ở đây. Bạn chưa cần làm gì." — **hành vi đúng**, không phải lỗi *(de-bai.md "Vòng lặp theo từng sinh viên")* |
+| Chưa nộp bài nào | "Bạn chưa nộp assignment nào. Kết quả PLO xuất hiện sau khi bạn nộp assignment đầu tiên." |
+| Đang chấm | "Đang tính mức đạt theo từng PLO… Hệ thống đang chấm bài và tìm phần cần đọc cho PLO còn thiếu." |
+| Không có đoạn đọc khớp | "Chưa có bài đọc để gợi ý cho câu 1.8. Nội dung môn chưa có đoạn nào khớp với câu này, nên hệ thống không gợi ý gì thay vì đoán. Hãy hỏi giảng viên phần này." |
+| Lưu trọng số thất bại | "Không lưu được trọng số của câu 2.11. Mất kết nối tới server. Giá trị bạn nhập vẫn còn trên trang." + *Lưu lại* |
+| Nộp bài thất bại | "Chưa nộp được bài. Mất kết nối tới server. Câu trả lời của bạn vẫn còn trên trang." + *Nộp lại* |
+| Sai mật khẩu | "Sai tên đăng nhập hoặc mật khẩu. Tên đăng nhập vẫn được giữ, bạn chỉ cần nhập lại mật khẩu." |
+| Ngoài quyền | Trang 403 nói rõ vai nào được làm việc đó và "Không có dữ liệu nào bị thay đổi." |
+
+**Hệ thống KHÔNG làm được, và nói thẳng với người dùng:** chấm tự luận · trả lời ngoài nội dung môn đã tải lên · tự duyệt câu hỏi · bảo đảm trọng số AI gợi ý là đúng (chỉ có hiệu lực sau khi giảng viên duyệt) · đo PLO chưa có câu nào đo (hiện "0 câu", không hiện 0%).
+
+## 7. Dữ liệu
+
+| Dữ liệu | Nguồn | Định dạng |
+|---|---|---|
+| PLO | `data/plo.md` (mẫu, 5 PLO) | Markdown |
+| Syllabus | `data/de-cuong/BUS2051-phan-tich-du-lieu.md` (mẫu) | Markdown |
+| Nội dung môn | tự soạn giả lập, 9 mục cho 3 session | Markdown / PDF |
+| Bài nộp | **mô phỏng**, tên giả | JSON |
+
+Chỉ dùng dữ liệu công khai, mô phỏng hoặc đã ẩn danh. Không dùng dữ liệu sinh viên thật.
+
+**Thực thể:** `Course` · `Session` · `Section` (mục nội dung: vị trí, trích đoạn) · `Question` (4 lựa chọn, đáp án, `status`, `source` → Section) · `QuestionPLO` (câu × PLO × trọng số) · `Submission` (sinh viên × câu → lựa chọn) · `PLOResult` (tính ra, không lưu tay).
+
+**Cách tính mức đạt** — phải truy ngược được *(de-bai.md năng lực B)*:
+
+> mức đạt(PLO) = Σ trọng số các câu **đúng** có PLO đó ÷ Σ trọng số **mọi câu đã nộp** có PLO đó (mỗi câu lấy lần trả lời mới nhất)
+
+Ví dụ với dữ liệu mẫu, PLO2 của sinh viên Nguyễn An sau Session 1:
+
+| Câu | Trọng số PLO2 | Kết quả |
+|---|---|---|
+| 1.3 | 0,4 | đúng |
+| 1.4 | 1,0 | sai |
+| 1.5 | 1,0 | sai |
+| 1.9 | 0,6 | sai |
+| 1.10 | 0,5 | đúng |
+
+→ (0,4 + 0,5) ÷ (0,4 + 1,0 + 1,0 + 0,6 + 0,5) = 0,9 ÷ 3,5 = **26%**.
+
+**Hợp đồng trích nguồn:** mỗi câu hỏi giữ `source` là mục nội dung đã sinh ra nó. Gợi ý đọc cho một PLO = các mục `source` của những câu sinh viên **làm sai** có PLO đó. Câu không có `source` thì không sinh gợi ý; giao diện nói rõ là không có.
+
+**API** — front-end chỉ gọi qua [`web/src/lib/api.ts`](web/src/lib/api.ts). Bảng dưới là tóm tắt; request, response, mã lỗi và ma trận quyền đầy đủ ở [`api-contract.md`](api-contract.md):
+
+| Method · route | Hàm `api.ts` | Vai | Ghi chú |
+|---|---|---|---|
+| `POST /auth/login` | `login` | mọi người | Vai do server cấp theo tài khoản |
+| `POST /courses` | `uploadCourse` | giảng viên | Sinh câu ở `PENDING` |
+| `GET /courses/{id}/questions` | `getQuestions` | giảng viên | Có đáp án và câu `PENDING` |
+| `PATCH /questions/{id}` | `updateWeight` | giảng viên | 409 nếu đã `APPROVED` |
+| `POST /questions/{id}/approve` | `approveQuestions` | giảng viên | Vai khác → 403 |
+| `GET /courses/{id}/results` | `getClassResults` | giảng viên | P1 |
+| `GET /me/sessions` | `getSessions` | sinh viên | Trạng thái: đã nộp · sẵn sàng · chờ duyệt |
+| `GET /sessions/{id}/assignment` · `POST /me/assignments/next` | `getAssignment` | sinh viên | **Không** trả đáp án, trạng thái; 404 nếu chưa đủ câu đã duyệt |
+| `POST /assignments/{id}/submit` | `submitAssignment` | sinh viên | |
+| `GET /me/results` | `getMyResults` | sinh viên | Kèm bảng truy vết |
+| `GET /me/recommendations` | `getRecommendations` | sinh viên | Kèm nguồn |
+
+## 8. Tech stack (dự kiến)
+
+| Khối | Lựa chọn | Nguồn / lý do |
+|---|---|---|
+| Front-end | **React 18 + Vite + TypeScript**, React Router; CSS thuần với design tokens | **ADR-001** bên dưới |
+| Back-end | Python, FastAPI | khung repo `src/main.py`, `src/api/routes.py` |
+| Agent | LangGraph | `src/agents/graph.py` |
+| LLM | OpenAI qua `langchain_openai` (`gpt-4o-mini`) | `src/config.py`, `src/services/llm.py` |
+| Lưu trữ | SQLite; Chroma cho tìm đoạn nội dung | `src/config.py` |
+| Deploy | Docker | `Dockerfile`, `docker-compose.yml` |
+
+**ADR-001 · Front-end dùng React, không dùng Streamlit**
+- *Bối cảnh:* đề bài ghi "Streamlit trước, đẹp sau" và "Không Next.js ở bản cơ bản".
+- *Phương án:* Streamlit · React + Vite · Next.js.
+- *Quyết định:* React + Vite. Next.js vẫn nằm ngoài phạm vi, đúng như đề bài.
+- *Vì sao:* hai vai với ranh giới quyền, hộp xác nhận, 4 trạng thái mỗi trang và yêu cầu 360 px là thứ Streamlit làm khó; bài tập buổi 03 (Ex 1.2) cũng dạy React + Vite.
+- *Cái giá:* thêm một bước build và một tầng API tách riêng; đội phải biết React cơ bản.
+- ⚠ **Lệch với `de-bai.md`** ("Streamlit trước"): cần sửa đề bài cho khớp, xem §9 câu 7.
+
+## 9. Known Ambiguities
+
+Cột "Bản nháp đang tạm làm" nói thật hành vi hiện tại của [`web/`](web/) để không ai nhầm đó là quyết định đã chốt.
+
+| # | Chưa chốt | Bản nháp đang tạm làm | Ảnh hưởng | Chốt trước |
+|---|---|---|---|---|
+| 1 | Mức đạt dưới bao nhiêu thì PLO "đang thiếu"? | Hằng số `DRAFT_MISSING_BELOW` trong `mock.ts`; giao diện **không hiện con số**, chỉ hiện nhãn *chưa chốt* | Nhãn Đạt / Đang thiếu, gợi ý đọc | Ex 1.3 |
+| 2 | Trọng số PLO trong một câu có buộc cộng bằng 1? | Không ép; hiện "Tổng 1.0" để giảng viên tự thấy | Validate ở server | Ex 1.3 |
+| 3 | Assignment bù có đúng 10 câu không; vòng lặp dừng khi nào? | Tối đa 10 câu đã duyệt, ưu tiên câu làm sai; không giới hạn số vòng | Assignment bù | Ex 1.4 |
+| 4 | "Đã đọc xong": tự xác nhận hay cần kiểm tra? | Một ô tick tự xác nhận | Nút mở assignment bù | Ex 1.4 |
+| 5 | Giữ yêu cầu ESL của đề cũ? | Không làm | Phạm vi | G1 |
+| 6 | Giữ vai quản lý chương trình và dashboard? | Không làm; chỉ 2 vai | Số vai, phân quyền | G1 |
+| 7 | `de-bai.md` ghi "Streamlit trước" nhưng front-end là React (ADR-001) | React + Vite | Đề bài và PRD lệch nhau | G1 |
+| 8 | Session mở assignment khi nào? | Khi có **đủ 10** câu đã duyệt | Trạng thái "chờ giảng viên duyệt" | Ex 1.3 |
+| 9 | Câu bỏ trống tính thế nào? | Tính như sai | Mức đạt | Ex 1.3 |
+| 10 | Có cho sửa trọng số sau khi duyệt, hoặc bỏ duyệt? | Không; server trả 409 | §5 | Ex 1.3 |
+| 11 | Sinh viên có được thấy đáp án đúng sau khi nộp? | Chỉ thấy đúng / sai, không thấy đáp án | Bảng truy vết | Ex 1.3 |
+
+Câu 1–6 lấy nguyên từ `de-bai.md` "Cần chốt"; câu 7–11 phát sinh khi dựng màn hình.
