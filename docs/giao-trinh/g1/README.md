@@ -1,6 +1,6 @@
 # Gate 1 — bài mẫu cho MT-01
 
-Bộ bài mẫu cho ba deliverable đầu của Gate 1, soạn từ [`docs/de-bai.md`](../../de-bai.md) theo [`docs_sp/gate-1-chot-de-tai.md`](../docs_sp/gate-1-chot-de-tai.md).
+Bộ bài mẫu cho các deliverable của Gate 1 và các tài liệu thiết kế đi kèm, soạn từ [`docs/de-bai.md`](../../de-bai.md) theo [`docs_sp/gate-1-chot-de-tai.md`](../docs_sp/gate-1-chot-de-tai.md).
 
 | Deliverable | File |
 |---|---|
@@ -8,6 +8,11 @@ Bộ bài mẫu cho ba deliverable đầu của Gate 1, soạn từ [`docs/de-ba
 | PRD | [`prd.md`](prd.md) |
 | API contract FE ↔ BE | [`api-contract.md`](api-contract.md) |
 | Wireframe / UI flow | [`ui-flow.md`](ui-flow.md) · ảnh trong `img/` |
+| Kiến trúc 5 khối (bài tập 1.1) | [`architecture-5block.md`](architecture-5block.md) |
+| Kế hoạch back-end (bài tập 1.3) | [`backend-plan.md`](backend-plan.md) · [`tasks.json`](tasks.json) |
+| AI agent: nhiệm vụ và quy tắc (bài tập 1.4) | [`agent.md`](agent.md) |
+| AI agent: thiết kế graph (bài tập 4.1) | [`agent-graph.md`](agent-graph.md) |
+| ADR mức orchestration (bài tập 4.3) | [`adr-orchestration.md`](adr-orchestration.md) |
 | Bản nháp chạy được | [`web/`](web/) — React 18 + Vite + TypeScript |
 
 > **Cho mentor:** đây là bài mẫu, chỉ đưa ra **sau khi** đội đã tự làm bản của mình. Những điểm đề bài để ngỏ không được chốt hộ ở đây: xem PRD §9.
