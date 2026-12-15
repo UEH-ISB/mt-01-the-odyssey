@@ -16,12 +16,12 @@ Vì sao B không cần AI: đó là một phép chia có công thức cố đị
 
 ## 2. Sáu thứ phải thiết kế — cho năng lực A
 
-Theo slide 45 của `slide/buoi-03_vi.html`.
+Theo slide 44 của `slide/buoi-03_vi.html`.
 
 | Thứ | Thiết kế cho MT-01 | Nguồn / ghi chú |
 |---|---|---|
 | Trigger | Giảng viên gửi form Nộp môn học → `POST /courses` → service `create_course` gọi `agent.ainvoke(...)`. Không có lịch chạy, không có sự kiện nào khác | api-contract §4.2 |
-| Instruction | Vai: người soạn câu hỏi trắc nghiệm cho một môn đại học. Quy tắc: chỉ dùng nội dung trong các mục được đưa; mỗi câu 4 lựa chọn, một đáp án đúng; mỗi câu gắn ít nhất một PLO của môn kèm trọng số 0–1; ghi mục nội dung đã dùng. Định dạng: JSON theo schema ở dòng Output | de-bai.md "A"; câu chữ prompt cụ thể để tới bài tập 4.2 |
+| Instruction | Vai: người soạn câu hỏi trắc nghiệm cho một môn đại học. Quy tắc: chỉ dùng nội dung trong các mục được đưa; mỗi câu 4 lựa chọn, một đáp án đúng; mỗi câu gắn ít nhất một PLO của môn kèm trọng số 0–1; ghi mục nội dung đã dùng. Định dạng: JSON theo schema ở dòng Output | de-bai.md "A"; câu chữ prompt cụ thể viết khi nối LLM vào khung của bài tập 4.1 |
 | Context | Danh sách PLO của môn + các mục nội dung của **một session mỗi lần gọi LLM** + (khi thử lại) các câu bị loại kèm lý do. Không đưa dữ liệu sinh viên, không đưa câu hỏi của môn khác | Chia theo session để vừa context window *(đề xuất)* |
 | Tools | **Không có tool nào** trong bản nháp: mọi dữ liệu vào qua state, kết quả ra qua state. Agent không đọc, không ghi database | Quyền hẹp nhất có thể; xem §5 câu 2 |
 | Output | `drafts`: danh sách `{session, text, options[4], answer, plos: {plo_id: weight}, source}`. Back-end kiểm lại schema rồi lưu ở `PENDING` | Khớp kiểu `Question` ở api-contract §5 |
@@ -69,3 +69,21 @@ flowchart LR
 | 5 | Trọng số trong một câu có buộc cộng bằng 1 không? | Không ép (prd.md §9 câu 2) | Bước kiểm định dạng |
 | 6 | Model nào, temperature bao nhiêu? | Chưa chọn; `src/config.py` mặc định `gpt-4o-mini` | Chi phí, độ ổn định |
 | 7 | Sáu câu trong de-bai.md "Cần chốt" | Xem prd.md §9 câu 1–6 | Toàn bộ vòng lặp B → C |
+
+## 6. Harness — gom lại
+
+Harness là mọi thứ bao quanh lời gọi LLM (định nghĩa ở `slide/buoi-04_vi.html`, mục 4.1). Tài liệu này và các tài liệu bên cạnh đã thiết kế từng phần của nó; bảng dưới chỉ gom lại để thấy đủ hay thiếu. Không có thư viện hay file nào tên là "harness": một phần nằm trong graph, một phần nằm ở back-end.
+
+| Phần của harness | Trong MT-01 là gì | Thiết kế ở đâu | Nằm ở khối nào |
+|---|---|---|---|
+| Vòng agent | `parse_course → draft_questions → validate`, có vòng soạn lại | `agent-graph.md` §3 | AI agent |
+| Tool | Không có tool nào *(đề xuất)* | §2 dòng Tools | — |
+| Vòng phản hồi | Node `validate` kiểm từng câu bằng code, ghi `invalid` kèm lý do để lần soạn lại biết sai ở đâu | `agent-graph.md` §2 | AI agent |
+| Giới hạn | `MAX_ATTEMPTS` lần soạn lại *(chưa chốt)*; trần token hoặc chi phí *(chưa có)* | §3 dòng Giới hạn, §5 câu 3 | AI agent |
+| Guardrail đầu ra | Back-end kiểm lại schema; sai thì không lưu câu nào, trả 502 | `backend-plan.md` §3, §5 | Back-end |
+| Guardrail quyền | Agent không ghi database; chỉ giảng viên của môn duyệt được, vai khác nhận 403 | §3 dòng Cần duyệt, Cấm; `backend-plan.md` §3 | Back-end |
+| Con người duyệt | Mọi câu ở `PENDING` tới khi giảng viên duyệt | `prd.md` §5 | Back-end + front-end |
+| Quản lý context | Mỗi lần gọi LLM chỉ đưa PLO và các mục của một session | §2 dòng Context | AI agent |
+| Quan sát | Log prompt, token, chi phí mỗi lần gọi — *chưa thiết kế* | `backend-plan.md` §7 câu 4 | Back-end |
+
+Hai ô còn trống thật sự là **trần chi phí** và **quan sát**. Cả hai đều chưa chốt.

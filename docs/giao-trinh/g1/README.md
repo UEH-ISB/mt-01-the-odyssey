@@ -12,7 +12,7 @@ Bộ bài mẫu cho các deliverable của Gate 1 và các tài liệu thiết k
 | Kế hoạch back-end (bài tập 1.3) | [`backend-plan.md`](backend-plan.md) · [`tasks.json`](tasks.json) |
 | AI agent: nhiệm vụ và quy tắc (bài tập 1.4) | [`agent.md`](agent.md) |
 | AI agent: thiết kế graph (bài tập 4.1) | [`agent-graph.md`](agent-graph.md) |
-| ADR mức orchestration (bài tập 4.3) | [`adr-orchestration.md`](adr-orchestration.md) |
+| ADR mức orchestration (buổi 4, mục 3.3) | [`adr-orchestration.md`](adr-orchestration.md) |
 | Bản nháp chạy được | [`web/`](web/) — React 18 + Vite + TypeScript |
 
 > **Cho mentor:** đây là bài mẫu, chỉ đưa ra **sau khi** đội đã tự làm bản của mình. Những điểm đề bài để ngỏ không được chốt hộ ở đây: xem PRD §9.

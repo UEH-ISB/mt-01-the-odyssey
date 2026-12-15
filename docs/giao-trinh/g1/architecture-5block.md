@@ -59,5 +59,5 @@ Người phụ trách chốt ngày 2026-12-15.
 | # | Câu hỏi | Bản nháp đang tạm làm | Chốt trước |
 |---|---|---|---|
 | 4 | Deploy ở đâu? | Chưa chọn; mới có `Dockerfile` | Buổi DevOps |
-| 5 | LLM provider và model nào? | Chưa chọn. `src/config.py` có giá trị mặc định `gpt-4o-mini`, chỉ để khung chạy được | Bài tập 4.2 |
-| 6 | Chroma phục vụ bước nào: tìm đoạn đọc cho năng lực C, lấy ngữ cảnh cho năng lực A, hay cả hai? | Chưa thiết kế | Bài tập 4.2 |
+| 5 | LLM provider và model nào? | Chưa chọn. `src/config.py` có giá trị mặc định `gpt-4o-mini`, chỉ để khung chạy được | Khi nối LLM vào khung của bài tập 4.1 |
+| 6 | Chroma phục vụ bước nào: tìm đoạn đọc cho năng lực C, lấy ngữ cảnh cho năng lực A, hay cả hai? | Chưa thiết kế; bài tập 4.2 đo RAG so với tra `source` cho năng lực C | Sau bài tập 4.2 |
