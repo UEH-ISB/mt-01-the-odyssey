@@ -120,7 +120,7 @@ Nói rõ từ buổi 01, nhắc lại mỗi khi có người muốn thêm:
 - Không tích hợp LMS thật (Canvas/Moodle). Nhập file là đủ.
 - Chỉ xử lý bài trắc nghiệm. Không chấm bài tự luận.
 - Không multi-agent, không fine-tune, không vector DB có phí.
-- Không Next.js ở bản cơ bản. Streamlit trước, đẹp sau.
+- Không Next.js ở bản cơ bản. Front-end dùng React + Vite (chốt 2026-12-15, thay cho "Streamlit trước, đẹp sau").
 
 **Từ chối quan trọng ngang lựa chọn** — và đây cũng là câu mentor phải nói với đội ở tuần 3.
 

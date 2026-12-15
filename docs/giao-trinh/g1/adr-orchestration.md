@@ -1,6 +1,6 @@
 # ADR-002 · Mức orchestration cho AI agent của MT-01
 
-**Trạng thái: ĐỀ XUẤT — chưa được đội chốt** · Dựa trên: [`agent.md`](agent.md) · [`agent-graph.md`](agent-graph.md) · [`docs/de-bai.md`](../../de-bai.md) · mục 5.1 của `slide/buoi-04_vi.html` · Tương ứng bài tập 4.3 (`docs/ADR-orchestration.md`)
+**Trạng thái: ĐỀ XUẤT — chưa được đội chốt; phần về năng lực C cần xem lại** vì Chroma đã được chốt dùng ngày 2026-12-15 (`architecture-5block.md` §4, điều kiện mở lại ở §6) · Dựa trên: [`agent.md`](agent.md) · [`agent-graph.md`](agent-graph.md) · [`docs/de-bai.md`](../../de-bai.md) · mục 5.1 của `slide/buoi-04_vi.html` · Tương ứng bài tập 4.3 (`docs/ADR-orchestration.md`)
 
 ADR-001 (front-end dùng React) nằm trong [`prd.md`](prd.md) §8.
 

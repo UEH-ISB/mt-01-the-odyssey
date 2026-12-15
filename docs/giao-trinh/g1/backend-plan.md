@@ -144,7 +144,7 @@ Các câu hỏi về hợp đồng nằm ở api-contract §8; không lặp lạ
 
 | # | Câu hỏi | Bản nháp đang tạm làm |
 |---|---|---|
-| 1 | Dùng ORM nào, có migration không? | Chưa chọn |
+| 1 | Dùng ORM nào, có migration không? Database đã chốt là PostgreSQL (`architecture-5block.md` §4) | Chưa chọn |
 | 2 | Lưu file syllabus và nội dung gốc ở đâu, giữ bao lâu? | Chỉ lưu kết quả đã tách (`Section`), không lưu file gốc |
 | 3 | Nộp lại cùng một môn: thêm câu mới hay thay câu cũ? | Thêm, không ghi đè (`prd.md` §5 *giả định*) |
 | 4 | Ghi log những gì cho mỗi lần gọi agent (prompt, token, chi phí)? | Chưa ghi |

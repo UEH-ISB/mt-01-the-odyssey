@@ -62,10 +62,10 @@ flowchart LR
 
 | # | Câu hỏi | Bản nháp đang tạm làm | Ảnh hưởng |
 |---|---|---|---|
-| 1 | Gợi ý đọc (C) có cần AI tìm đoạn trong nội dung môn không, hay tra `source` là đủ? | Tra `source`. Hạn chế: chỉ gợi ý được mục đã sinh ra câu hỏi; câu không có `source` thì không có gợi ý | Có cần tool tìm kiếm và vector store không |
+| 1 | Gợi ý đọc (C) có cần AI tìm đoạn trong nội dung môn không, hay tra `source` là đủ? **Chroma đã được chốt dùng** (`architecture-5block.md` §4), nên câu này phải trả lời lại | Vẫn tra `source` — chưa thiết kế lại. Hạn chế: chỉ gợi ý được mục đã sinh ra câu hỏi; câu không có `source` thì không có gợi ý | Có cần tool tìm kiếm và vector store không |
 | 2 | Agent có được cấp tool đọc (ví dụ tìm trong nội dung môn) không? | Không tool | Quyền của agent, bảng Rules |
 | 3 | `MAX_ATTEMPTS` là bao nhiêu? Có trần token hoặc chi phí mỗi request không? | Chưa đặt | Guardrail, chi phí |
 | 4 | Mỗi session sinh bao nhiêu câu? Có yêu cầu phủ đủ mọi PLO không? | Chưa đặt | Instruction, kiểm định dạng |
 | 5 | Trọng số trong một câu có buộc cộng bằng 1 không? | Không ép (prd.md §9 câu 2) | Bước kiểm định dạng |
-| 6 | Model nào, temperature bao nhiêu? | `gpt-4o-mini` theo `src/config.py` | Chi phí, độ ổn định |
+| 6 | Model nào, temperature bao nhiêu? | Chưa chọn; `src/config.py` mặc định `gpt-4o-mini` | Chi phí, độ ổn định |
 | 7 | Sáu câu trong de-bai.md "Cần chốt" | Xem prd.md §9 câu 1–6 | Toàn bộ vòng lặp B → C |

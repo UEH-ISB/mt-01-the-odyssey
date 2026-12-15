@@ -164,20 +164,20 @@ Ví dụ với dữ liệu mẫu, PLO2 của sinh viên Nguyễn An sau Session 
 
 | Khối | Lựa chọn | Nguồn / lý do |
 |---|---|---|
-| Front-end | **React 18 + Vite + TypeScript**, React Router; CSS thuần với design tokens | **ADR-001** bên dưới |
+| Front-end | **React 18 + Vite + TypeScript**, React Router; CSS thuần với design tokens | **đã chốt** 2026-12-15 · ADR-001 bên dưới |
 | Back-end | Python, FastAPI | khung repo `src/main.py`, `src/api/routes.py` |
 | Agent | LangGraph | `src/agents/graph.py` |
-| LLM | OpenAI qua `langchain_openai` (`gpt-4o-mini`) | `src/config.py`, `src/services/llm.py` |
-| Lưu trữ | SQLite; Chroma cho tìm đoạn nội dung | `src/config.py` |
-| Deploy | Docker | `Dockerfile`, `docker-compose.yml` |
+| LLM | *chưa chốt* — khung repo mặc định OpenAI `gpt-4o-mini` | `src/config.py`, `src/services/llm.py` |
+| Lưu trữ | **PostgreSQL**; **Chroma** cho tìm đoạn nội dung | **đã chốt** 2026-12-15 · `src/config.py` đang mặc định SQLite, cần đổi |
+| Deploy | Docker; nơi deploy *chưa chốt* | `Dockerfile`, `docker-compose.yml` |
 
 **ADR-001 · Front-end dùng React, không dùng Streamlit**
-- *Bối cảnh:* đề bài ghi "Streamlit trước, đẹp sau" và "Không Next.js ở bản cơ bản".
+- *Bối cảnh:* đề bài bản trước ghi "Streamlit trước, đẹp sau" và "Không Next.js ở bản cơ bản".
 - *Phương án:* Streamlit · React + Vite · Next.js.
-- *Quyết định:* React + Vite. Next.js vẫn nằm ngoài phạm vi, đúng như đề bài.
+- *Quyết định:* React + Vite — **đã chốt 2026-12-15**. Next.js vẫn nằm ngoài phạm vi, đúng như đề bài.
 - *Vì sao:* hai vai với ranh giới quyền, hộp xác nhận, 4 trạng thái mỗi trang và yêu cầu 360 px là thứ Streamlit làm khó; bài tập buổi 03 (Ex 1.2) cũng dạy React + Vite.
 - *Cái giá:* thêm một bước build và một tầng API tách riêng; đội phải biết React cơ bản.
-- ⚠ **Lệch với `de-bai.md`** ("Streamlit trước"): cần sửa đề bài cho khớp, xem §9 câu 7.
+- `de-bai.md` "Phạm vi cố tình loại khỏi đề" đã được sửa theo quyết định này (2026-12-15).
 
 ## 9. Known Ambiguities
 
@@ -191,7 +191,7 @@ Cột "Bản nháp đang tạm làm" nói thật hành vi hiện tại của [`w
 | 4 | "Đã đọc xong": tự xác nhận hay cần kiểm tra? | Một ô tick tự xác nhận | Nút mở assignment bù | Ex 1.4 |
 | 5 | Giữ yêu cầu ESL của đề cũ? | Không làm | Phạm vi | G1 |
 | 6 | Giữ vai quản lý chương trình và dashboard? | Không làm; chỉ 2 vai | Số vai, phân quyền | G1 |
-| 7 | `de-bai.md` ghi "Streamlit trước" nhưng front-end là React (ADR-001) | React + Vite | Đề bài và PRD lệch nhau | G1 |
+| 7 | ~~`de-bai.md` ghi "Streamlit trước" nhưng front-end là React~~ — **đã chốt React** (2026-12-15) | React + Vite | `de-bai.md` đã sửa cho khớp | xong |
 | 8 | Session mở assignment khi nào? | Khi có **đủ 10** câu đã duyệt | Trạng thái "chờ giảng viên duyệt" | Ex 1.3 |
 | 9 | Câu bỏ trống tính thế nào? | Tính như sai | Mức đạt | Ex 1.3 |
 | 10 | Có cho sửa trọng số sau khi duyệt, hoặc bỏ duyệt? | Không; server trả 409 | §5 | Ex 1.3 |
