@@ -3705,7 +3705,7 @@ Tài liệu tham khảo đầy đủ: LeCun, Bengio và Hinton (2015) "Deep lear
 <svg width="66" height="36" viewBox="0 0 66 40"><line x1="4" y1="20" x2="56" y2="20" stroke="#48515E" stroke-width="3" marker-end="url(#ah)"/></svg>
 <p><b style="color:#16202E">Edge</b> <i>(đường đi cố định)</i>: xong A thì luôn sang B</p>
 <svg width="66" height="36" viewBox="0 0 66 40"><polygon points="33,3 62,20 33,37 4,20" fill="#FFFFFF" stroke="#A3302A" stroke-width="2.5"/></svg>
-<p><b style="color:#A3302A">Conditional edge</b> <i>(rẽ nhánh)</i>: hàm đọc state rồi <b style="color:#16202E">chọn node kế tiếp</b>. Hình thoi <b style="color:#16202E">không phải node</b>, nó không làm việc gì ngoài chọn đường</p>
+<p><b style="color:#A3302A">Conditional edge</b> <i>(rẽ nhánh)</i>: hàm đọc state rồi <b style="color:#16202E">chọn node kế tiếp</b>. Hình thoi <b style="color:#16202E">không phải node</b>, nó không làm việc gì ngoài chọn đường. Trong code là một <b style="color:#16202E">routing function</b> (buổi 4, slide 6)</p>
 <svg width="66" height="36" viewBox="0 0 66 40"><rect x="2" y="8" width="62" height="24" rx="5" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="1.5"/></svg>
 <p><b style="color:#16202E">State</b> <i>(bộ nhớ chung)</i>: một <code>TypedDict</code> mọi node đọc và ghi</p>
 <svg width="66" height="36" viewBox="0 0 66 40"><rect x="2" y="9" width="62" height="22" rx="11" fill="#EDEDE7" stroke="#7E8A96"/></svg>
@@ -3736,9 +3736,10 @@ Tài liệu tham khảo đầy đủ: LeCun, Bengio và Hinton (2015) "Deep lear
   <rect x="20" y="30" width="140" height="52" rx="26" fill="#EDEDE7" stroke="#7E8A96"/><text x="90" y="63" text-anchor="middle" font-size="20" font-weight="700">START</text>
   <rect x="260" y="20" width="300" height="92" rx="12" fill="#16202E"/>
   <text x="410" y="56" text-anchor="middle" font-size="18" font-weight="700" letter-spacing="3" fill="#E8B34A">REASON</text>
-  <text x="410" y="88" text-anchor="middle" font-size="20" fill="#F6F6F2">LLM chọn bước tiếp theo</text>
+  <text x="410" y="88" text-anchor="middle" font-size="20" fill="#F6F6F2">LLM đề nghị bước tiếp theo</text>
   <polygon points="410,150 525,200 410,250 295,200" fill="#FFFFFF" stroke="#A3302A" stroke-width="2.5"/>
   <text x="410" y="207" text-anchor="middle" font-size="20" font-weight="600">gọi tool?</text>
+  <text x="398" y="278" text-anchor="end" font-size="14.5" fill="#A3302A">route: đọc <tspan class="mono">tool_calls</tspan></text>
   <rect x="660" y="153" width="290" height="94" rx="12" fill="#FFFFFF" stroke="#1C6B72" stroke-width="2.5"/>
   <text x="805" y="189" text-anchor="middle" font-size="18" font-weight="700" letter-spacing="3" fill="#1C6B72">ACT</text>
   <text x="805" y="221" text-anchor="middle" font-size="20" fill="#48515E">chạy tool: tìm kiếm, truy vấn</text>
@@ -3750,6 +3751,7 @@ Tài liệu tham khảo đầy đủ: LeCun, Bengio và Hinton (2015) "Deep lear
   <text x="410" y="374" text-anchor="middle" font-size="19" fill="#48515E">chạy tiêu chí → ghi <tspan class="mono" fill="#16202E">verdict</tspan></text>
   <polygon points="410,432 525,478 410,524 295,478" fill="#FFFFFF" stroke="#A3302A" stroke-width="2.5"/>
   <text x="410" y="485" text-anchor="middle" font-size="20" font-weight="600">đạt?</text>
+  <text x="540" y="528" font-size="14.5" fill="#A3302A">route: đọc <tspan class="mono">verdict</tspan>, <tspan class="mono">attempts</tspan></text>
   <rect x="660" y="452" width="150" height="52" rx="26" fill="#1C6B72"/><text x="735" y="485" text-anchor="middle" font-size="20" font-weight="700" fill="#FFFFFF">END</text>
   <text x="826" y="472" font-size="15" fill="#A3302A">hết lượt cũng về END,</text>
   <text x="826" y="492" font-size="15" fill="#A3302A">gắn cờ “cần người</text>
@@ -3812,6 +3814,8 @@ Có ba cách kiểm, dùng theo thứ tự từ rẻ tới đắt. Một, code k
 Nhấn hai điều. Thứ nhất, vòng thử lại luôn có trần: bộ đếm attempts nằm trong state, hết lượt thì đi về END với cờ "cần người xem" chứ không lặp mãi. Thứ hai, khi quay lại REASON phải mang theo lý do chưa đạt; thử lại mà không nói sai ở đâu thì chỉ tốn token. Nếu nhóm không viết được tiêu chí kiểm được, lời khuyên là chưa làm vòng lặp: chạy một lượt rồi đưa người xem.
 
 ③ Đi một lượt. Đọc sáu bước của ví dụ và chỉ tay theo sơ đồ: hai lần qua REASON, một lần qua vòng tool, một lần EVALUATE chưa đạt, rồi đạt. Hỏi lớp: nếu lần hai vẫn chưa đạt và hết lượt thì chuyện gì xảy ra? Đáp: về END với cờ cần người xem.
+
+Hai hình thoi không gọi LLM. LLM quyết định bên trong node REASON: nó ghi vào state một đề nghị, hoặc tool_calls, hoặc bản nháp. Hình thoi "gọi tool?" chỉ đọc message cuối có tool_calls hay không; hình thoi "đạt?" chỉ đọc verdict và attempts. Trong code, mỗi hình thoi là một routing function ngắn, chỉ đọc state; buổi 4, slide 6 mở code của chính hai hình thoi này. Nhãn đỏ cạnh mỗi hình thoi nhắc điều đó.
 
 Dòng cuối cột trái nối sơ đồ với tool: hình thoi "gọi tool?" chính là tools_condition, node ACT chính là ToolNode. LLM không tự chạy code, nó chỉ trả về một đề nghị gọi tool; graph mới là thứ chạy hàm. Cách viết tool, bind_tools và ToolNode được giảng kỹ ở buổi 4, mục 3.1, nên slide này không lặp lại.</aside>
 </section>

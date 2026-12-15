@@ -338,77 +338,43 @@ Khung tối nối sang mục 2.1. Gợi ý đáp án: B tính bằng code; A c�
 </section>
 
 <!-- ============ 4 · lg-basics ============ -->
-<section id="lg-basics" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:96px 128px 100px;display:flex;flex-direction:column;gap:22px">
-<div style="display:flex;flex-direction:column;gap:14px">
+<section id="lg-basics" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;display:flex;flex-direction:column;padding:60px 128px 56px;gap:20px">
+<div style="display:flex;flex-direction:column;gap:10px">
 <p class="eyebrow">Phần 1 · Nền LangGraph · 1.2 Đọc code</p>
-<h2 style="font-family:'Lora', Georgia, serif;font-size:54px;font-weight:600;line-height:1.1">Đọc code LangGraph: năm ý Python, năm lệnh gọi, một lần chạy</h2>
+<h2 style="font-family:'Lora', Georgia, serif;font-size:50px;font-weight:600;line-height:1.1">Đọc một graph: code bên trái, hình bên phải</h2>
 </div>
-<div style="display:flex;gap:24px;align-items:stretch">
-<div style="width:520px;display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:18px 22px;border:1px solid #D9DBD4;border-top:5px solid #6B4A0C;border-radius:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6B4A0C">① Năm ý Python bạn sẽ gặp</p>
-<table class="tt" style="font-size:17px">
-<tr><th style="width:36%">Ý</th><th>Một dòng giải thích</th></tr>
-<tr><td><code>dict</code></td><td>các giá trị có tên: <code>{"query": "CLO?"}</code> — state chính là một dict</td></tr>
-<tr><td><code>TypedDict</code></td><td>một dict mà key và kiểu được khai báo trước</td></tr>
-<tr><td>hàm → <code>dict</code></td><td>một node: đọc state, chỉ trả về phần đã thay đổi</td></tr>
-<tr><td><code>@tool</code> <span class="aka">decorator</span></td><td>một dòng đặt trên hàm để biến hàm đó thành tool mà LLM gọi được</td></tr>
-<tr><td><code>async</code> / <code>await</code></td><td>chờ một lệnh gọi chậm (LLM, tìm kiếm) mà không chặn người khác</td></tr>
-</table>
-<p style="font-size:16px;line-height:1.4;color:#7E8A96">Mới học Python? Nhờ Claude cho một ví dụ 5 dòng cho từng ý, rồi chạy thử.</p>
-</div>
-<div style="width:560px;display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:18px 22px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1C6B72">② Năm lệnh gọi dựng nên mọi graph</p>
-<pre class="code" style="font-size:16px;line-height:1.42;padding:12px 16px;margin:0"><span class="c"># src/agents/graph.py (template của repo)</span>
-graph = <span class="h">StateGraph</span>(AgentState)      <span class="c"># 1 state</span>
-graph.<span class="h">add_node</span>(<span class="k">"analyze"</span>, analyze_node) <span class="c"># 2</span>
+<p style="font-size:23px;line-height:1.42;color:#48515E">Đây là graph có sẵn trong repo. Đọc theo thứ tự: <b style="color:#16202E">state</b> (nhớ gì) → <b style="color:#16202E">node</b> (làm gì) → <b style="color:#16202E">edge</b> (đi đâu tiếp) → <b style="color:#16202E">dừng ở đâu</b>.</p>
+<div style="display:flex;gap:24px;align-items:stretch;">
+<pre class="code" style="width:700px;flex:none;font-size:19px;line-height:1.42;padding:20px 24px"><span class="c"># src/agents/graph.py  (rút gọn)</span>
+<span class="k">def</span> <span class="h">should_continue</span>(state):            <span class="c"># hình thoi</span>
+    <span class="k">if</span> state.get(<span class="k">"error"</span>):
+        <span class="k">return</span> END
+    <span class="k">return</span> <span class="k">"respond"</span>
+
+graph = <span class="h">StateGraph</span>(AgentState)          <span class="c"># ① state</span>
+graph.<span class="h">add_node</span>(<span class="k">"analyze"</span>, analyze_node)  <span class="c"># ② node</span>
 graph.<span class="h">add_node</span>(<span class="k">"respond"</span>, respond_node)
-graph.set_entry_point(<span class="k">"analyze"</span>)
-graph.<span class="h">add_conditional_edges</span>(        <span class="c"># 3 edges</span>
-    <span class="k">"analyze"</span>, should_continue)
+graph.set_entry_point(<span class="k">"analyze"</span>)         <span class="c"># ③ edge</span>
+graph.<span class="h">add_conditional_edges</span>(<span class="k">"analyze"</span>,
+                            should_continue)
 graph.<span class="h">add_edge</span>(<span class="k">"respond"</span>, END)
-agent = graph.<span class="h">compile</span>()              <span class="c"># 4 kiểm tra</span>
-<span class="k">await</span> agent.<span class="h">ainvoke</span>({<span class="k">"query"</span>: <span class="k">"CLO?"</span>}) <span class="c"># 5</span></pre>
-<p style="font-size:17px;line-height:1.4;color:#48515E"><b style="color:#16202E">Khai báo</b> state → <b style="color:#16202E">thêm</b> node → <b style="color:#16202E">nối</b> edge → <b style="color:#16202E">compile</b> (kiểm tra dây nối) → <b style="color:#16202E">invoke</b> với một state đầu vào <span class="aka">(<code>ainvoke</code> cho node async)</span>.</p>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:18px 22px;border:1px solid #D9DBD4;border-top:5px solid #E8B34A;border-radius:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6B4A0C">③ Một lần chạy, từng bước</p>
-<svg width="500" height="384" viewBox="0 0 500 384">
-  <g font-size="14" class="mono">
-    <rect x="0" y="0" width="500" height="50" rx="8" fill="#F3ECE2" stroke="#6B4A0C"/>
-    <text x="12" y="20" font-family="Be Vietnam Pro, Arial" font-size="12" font-weight="700" fill="#6B4A0C">STATE ĐẦU VÀO</text>
-    <text x="12" y="40">{query: "CLO?"}</text>
-    <rect x="0" y="80" width="200" height="44" rx="8" fill="#16202E"/><text x="100" y="108" text-anchor="middle" fill="#F6F6F2" font-family="Be Vietnam Pro, Arial" font-size="16" font-weight="600">analyze</text>
-    <text x="214" y="98" fill="#1C6B72">trả về</text><text x="214" y="116" fill="#1C6B72">{analysis: "…"}</text>
-    <rect x="0" y="152" width="500" height="50" rx="8" fill="#F3ECE2" stroke="#6B4A0C"/>
-    <text x="12" y="172" font-family="Be Vietnam Pro, Arial" font-size="12" font-weight="700" fill="#6B4A0C">STATE · ĐÃ GỘP</text>
-    <text x="12" y="192">{query, analysis}</text>
-    <polygon points="100,222 168,250 100,278 32,250" fill="#FFFFFF" stroke="#16202E" stroke-width="2"/><text x="100" y="255" text-anchor="middle" font-family="Be Vietnam Pro, Arial" font-size="13" font-weight="700">lỗi?</text>
-    <text x="180" y="244" fill="#6B4A0C">không → "respond"</text><text x="180" y="264" fill="#A3302A">có → END</text>
-    <rect x="0" y="296" width="200" height="40" rx="8" fill="#16202E"/><text x="100" y="322" text-anchor="middle" fill="#F6F6F2" font-family="Be Vietnam Pro, Arial" font-size="16" font-weight="600">respond</text>
-    <rect x="0" y="346" width="500" height="38" rx="8" fill="#1C6B72"/>
-    <text x="12" y="370" fill="#FFFFFF">OUTPUT {query, analysis, response}</text>
-  </g>
-  <g stroke="#7E8A96" stroke-width="2.5" fill="none">
-    <line x1="100" y1="52" x2="100" y2="74" marker-end="url(#ah)"/>
-    <line x1="100" y1="126" x2="100" y2="146" marker-end="url(#ah)"/>
-    <line x1="100" y1="204" x2="100" y2="216" marker-end="url(#ah)"/>
-    <line x1="100" y1="280" x2="100" y2="290" marker-end="url(#ah)"/>
-  </g>
-</svg>
-</div>
-</div>
-<div style="display:flex;gap:24px;align-items:center;background:#16202E;padding:14px 28px;border-left:5px solid #E8B34A;border-radius:12px">
-<p style="font-size:19px;line-height:1.4;color:#BFD0D8"><b style="color:#E8B34A">Đọc mọi graph theo thứ tự:</b> <span style="color:#F6F6F2">state</span> (nó biết gì) → <span style="color:#F6F6F2">nodes</span> (nó làm gì) → <span style="color:#F6F6F2">edges</span> (gì tiếp theo) → <span style="color:#F6F6F2">dừng ở đâu</span>. Chạy <code style="color:#E8B34A">pytest tests/test_agents</code> để xem graph template chạy.</p>
-</div>
-<aside>Slide này biến phần giải phẫu state, node, edge của buổi 3 (slide 46) thành code mà người mới cũng đọc được. Nó dùng chính graph nhỏ đã có sẵn trong repo này, ở src/agents/graph.py, để người học mở file thật ngay cạnh slide.
+agent = graph.<span class="h">compile</span>()                 <span class="c"># ④ compile</span>
 
-Thẻ bên trái liệt kê năm ý Python mà cả chương dựa vào. Dict chứa các giá trị có tên, và state chính là một dict. TypedDict là một dict có key và kiểu được khai báo trước — đó là cách viết schema của state. Node đơn giản là một hàm nhận state và trả về một dict chỉ gồm các field nó đã thay đổi. Dòng @tool đặt trên một hàm là decorator; nó biến hàm đó thành tool mà model có thể yêu cầu gọi. Còn async cùng await cho phép một node chờ một lệnh gọi chậm như LLM mà không chặn người dùng khác. Người mới học Python nên nhờ Claude cho một ví dụ năm dòng cho từng ý rồi chạy thử — mười phút rất đáng.
+<span class="k">await</span> agent.<span class="h">ainvoke</span>({<span class="k">"query"</span>: <span class="k">"CLO là gì?"</span>})  <span class="c"># ⑤ chạy</span></pre>
+<div style="flex:1;background:#FFFFFF;border:1px solid #D9DBD4;border-radius:12px;padding:18px 22px"><svg width="870" height="520" viewBox="0 0 870 520"><rect x="210" y="0" width="120" height="40" rx="20" fill="#7E8A96"/><text x="270.0" y="27" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">START</text><rect x="150" y="76" width="240" height="70" rx="12" fill="#16202E" stroke="#16202E" stroke-width="2"/><text x="270.0" y="104" text-anchor="middle" font-size="22" font-weight="700" fill="#F6F6F2">analyze</text><text x="270.0" y="128" text-anchor="middle" font-size="16" fill="#BFD0D8">đọc query, viết analysis</text><polygon points="270,184 380,228 270,272 160,228" fill="#FFFFFF" stroke="#A3302A" stroke-width="2.5"/><text x="270" y="224" text-anchor="middle" font-size="17" font-weight="700">state có</text><text x="270" y="244" text-anchor="middle" font-size="17" font-weight="700">error?</text><rect x="150" y="318" width="240" height="70" rx="12" fill="#16202E" stroke="#16202E" stroke-width="2"/><text x="270.0" y="346" text-anchor="middle" font-size="22" font-weight="700" fill="#F6F6F2">respond</text><text x="270.0" y="370" text-anchor="middle" font-size="16" fill="#BFD0D8">viết response</text><rect x="210" y="430" width="120" height="40" rx="20" fill="#1C6B72"/><text x="270.0" y="457" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">END</text><rect x="0" y="208" width="110" height="40" rx="20" fill="#1C6B72"/><text x="55.0" y="235" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">END</text><path d="M270 42 V70" fill="none" stroke="#48515E" stroke-width="2.6" marker-end="url(#ah)"/><path d="M270 148 V178" fill="none" stroke="#48515E" stroke-width="2.6" marker-end="url(#ah)"/><path d="M270 274 V312" fill="none" stroke="#48515E" stroke-width="2.6" marker-end="url(#ah)"/><path d="M270 390 V424" fill="none" stroke="#48515E" stroke-width="2.6" marker-end="url(#ah)"/><path d="M158 228 H116" fill="none" stroke="#A3302A" stroke-width="2.6" marker-end="url(#ah-r)"/><text x="284" y="300" font-size="17" font-weight="700" fill="#1C6B72">không</text><text x="128" y="214" font-size="17" font-weight="700" fill="#A3302A">có</text><rect x="500" y="0" width="370" height="70" rx="10" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="1.5"/><text x="516" y="24" font-size="14" font-weight="700" letter-spacing="1.5" fill="#6B4A0C">STATE LÚC ĐẦU</text><text x="516" y="52" font-size="18" font-family="Courier New, monospace" font-weight="700" fill="#B07A12">{query: "CLO là gì?"}</text><rect x="500" y="84" width="370" height="96" rx="10" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="1.5"/><text x="516" y="108" font-size="14" font-weight="700" letter-spacing="1.5" fill="#6B4A0C">SAU analyze</text><text x="516" y="136" font-size="18" font-family="Courier New, monospace" font-weight="400" fill="#16202E">{query: …,</text><text x="516" y="162" font-size="18" font-family="Courier New, monospace" font-weight="700" fill="#B07A12"> analysis: "Phân tích: …"}</text><rect x="500" y="318" width="370" height="96" rx="10" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="1.5"/><text x="516" y="342" font-size="14" font-weight="700" letter-spacing="1.5" fill="#6B4A0C">SAU respond · KẾT QUẢ</text><text x="516" y="370" font-size="18" font-family="Courier New, monospace" font-weight="400" fill="#16202E">{query: …, analysis: …,</text><text x="516" y="396" font-size="18" font-family="Courier New, monospace" font-weight="700" fill="#B07A12"> response: "Kết quả …"}</text><path d="M332 20 H500" fill="none" stroke="#B9A07A" stroke-width="1.8" stroke-dasharray="5 5"/><path d="M392 112 H500" fill="none" stroke="#B9A07A" stroke-width="1.8" stroke-dasharray="5 5"/><path d="M392 352 H500" fill="none" stroke="#B9A07A" stroke-width="1.8" stroke-dasharray="5 5"/><text x="500" y="460" font-size="18" fill="#48515E">Chữ vàng: field node vừa trả về.</text><text x="500" y="486" font-size="18" fill="#48515E">LangGraph gộp nó vào state.</text><text x="180" y="300" font-size="15" fill="#7E8A96" text-anchor="end" font-style="italic">should_continue</text></svg></div>
+</div>
+<div style="display:flex;gap:14px;align-items:stretch"><div style="width:150px;flex:none;display:flex;align-items:center"><p style="font-size:17px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#6B4A0C;line-height:1.3">5 ý Python cần biết</p></div><div style="flex:1;background:#FFFFFF;border:1px solid #D9DBD4;border-top:4px solid #E8B34A;border-radius:10px;padding:10px 16px"><p style="font-size:20px;font-weight:700;font-family:'Courier New',monospace;color:#16202E">dict</p><p style="font-size:18px;line-height:1.35;color:#48515E">giá trị có tên; state là một dict</p></div><div style="flex:1;background:#FFFFFF;border:1px solid #D9DBD4;border-top:4px solid #E8B34A;border-radius:10px;padding:10px 16px"><p style="font-size:20px;font-weight:700;font-family:'Courier New',monospace;color:#16202E">TypedDict</p><p style="font-size:18px;line-height:1.35;color:#48515E">dict khai báo trước key và kiểu</p></div><div style="flex:1;background:#FFFFFF;border:1px solid #D9DBD4;border-top:4px solid #E8B34A;border-radius:10px;padding:10px 16px"><p style="font-size:20px;font-weight:700;font-family:'Courier New',monospace;color:#16202E">hàm → dict</p><p style="font-size:18px;line-height:1.35;color:#48515E">một node: chỉ trả phần thay đổi</p></div><div style="flex:1;background:#FFFFFF;border:1px solid #D9DBD4;border-top:4px solid #E8B34A;border-radius:10px;padding:10px 16px"><p style="font-size:20px;font-weight:700;font-family:'Courier New',monospace;color:#16202E">async / await</p><p style="font-size:18px;line-height:1.35;color:#48515E">chờ LLM mà không chặn ai</p></div><div style="flex:1;background:#FFFFFF;border:1px solid #D9DBD4;border-top:4px solid #E8B34A;border-radius:10px;padding:10px 16px"><p style="font-size:20px;font-weight:700;font-family:'Courier New',monospace;color:#16202E">@tool</p><p style="font-size:18px;line-height:1.35;color:#48515E">biến một hàm thành tool</p></div></div>
+<aside>Slide này đặt code và hình cạnh nhau để người học nối được từng dòng với từng ô. Code là file src/agents/graph.py của repo, chỉ bỏ dòng import; mở file thật bên cạnh slide.
 
-Thẻ ở giữa là công thức mà mọi chương trình LangGraph đều theo: năm lệnh gọi. Khai báo graph với kiểu state của nó. Thêm các node. Nối các edge — ở đây là một conditional edge và một edge trực tiếp tới END. Compile, bước kiểm tra dây nối và báo lỗi sớm nếu một edge trỏ tới node không tồn tại. Invoke, với một state đầu vào — ở đây là ainvoke với await, vì các node trong template là async.
+Đọc code theo năm số. Một: khai báo graph với kiểu state. Hai: thêm hai node, analyze và respond. Ba: nối edge; set_entry_point là cách viết cũ của edge từ START. Bốn: compile, bước kiểm tra dây nối. Năm: chạy với một state đầu vào; dùng ainvoke vì hai node là hàm async.
 
-Thẻ bên phải theo dõi một lần chạy của template đó. State đầu vào chỉ có query. Node analyze trả về analysis, và LangGraph gộp nó vào state. Routing function kiểm tra có lỗi không: nếu không, nó trả về "respond"; nếu có, lượt chạy kết thúc. Node respond thêm response, và output là toàn bộ state.
+Rồi chỉ sang hình. Hình thoi chính là hàm should_continue ở đầu code: state có error thì về END, không thì sang respond. Trong template, analyze chưa bao giờ ghi error, nên lần chạy bình thường luôn đi đường "không". Slide 6 nói kỹ về loại hàm này.
 
-Dải tối là thứ tự đọc nên dùng cho mọi graph trong chương này, và trong các bài tập: state, node, edge, và dừng ở đâu. Bài tập 4.1 dùng đúng thứ tự đó.</aside>
+Cột thẻ màu be là state sau từng bước. Đây là ý quan trọng nhất của slide: node không sửa cả state, nó chỉ trả về field mới, chữ vàng trên hình, và LangGraph gộp field đó vào state. Kết quả cuối cùng là toàn bộ state. Ba thẻ là output thật khi chạy graph với câu "CLO là gì?".
+
+Dải dưới là năm ý Python mà cả buổi dựa vào. Người mới học Python nên nhờ Claude cho một ví dụ năm dòng cho từng ý rồi chạy thử.
+
+Phép kiểm cho người học: chạy pytest tests/test_agents để thấy graph này chạy.</aside>
 </section>
 
 <!-- ============ 5 · state-reducer ============ -->
@@ -472,66 +438,59 @@ Thẻ đỏ là cảnh báo của chương 4, và cũng là lỗi state hay gặ
 </section>
 
 <!-- ============ 6 · routing ============ -->
-<section id="routing" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;flex-direction:column;gap:14px">
+<section id="routing" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;display:flex;flex-direction:column;padding:56px 128px 52px;gap:18px">
+<div style="display:flex;flex-direction:column;gap:10px">
 <p class="eyebrow">Phần 1 · Nền LangGraph · 1.4 Edge</p>
-<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Routing function: quyết định bên trong conditional edge</h2>
+<h2 style="font-family:'Lora', Georgia, serif;font-size:48px;font-weight:600;line-height:1.1">Routing function: code bên trong hai hình thoi của buổi 3</h2>
 </div>
-<div style="display:flex;gap:28px;align-items:stretch">
-<div style="width:800px;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;flex-direction:column;gap:10px;background:#16202E;padding:20px 26px;border-left:5px solid #E8B34A;border-radius:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B34A">Định nghĩa · routing function <span style="text-transform:none;letter-spacing:0;font-weight:400;font-style:italic;color:#8E9CAA">(router, path function)</span></p>
-<p style="font-size:23px;line-height:1.45;color:#F6F6F2">Một hàm <b>đọc state</b>  <b>trả về tên của node tiếp theo</b>. Nó là trái tim của conditional edge.</p>
-</div>
-<div style="background:#FFFFFF;padding:16px 20px;border:1px solid #D9DBD4;border-radius:12px">
-<svg width="756" height="214" viewBox="0 0 756 214">
-  <rect x="0" y="70" width="120" height="70" rx="10" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="1.5"/>
-  <text x="60" y="100" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="2" fill="#6B4A0C">STATE</text><text x="60" y="124" text-anchor="middle" font-size="15" class="mono">query: "tìm…"</text>
-  <rect x="160" y="62" width="180" height="86" rx="12" fill="#16202E"/>
-  <text x="250" y="96" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="2" fill="#E8B34A">ROUTING FN</text><text x="250" y="124" text-anchor="middle" font-size="16" fill="#F6F6F2">if / elif / else</text>
-  <rect x="378" y="84" width="100" height="42" rx="21" fill="#E8B34A"/><text x="428" y="111" text-anchor="middle" font-size="17" font-weight="700" class="mono">"search"</text>
-  <rect x="518" y="0" width="238" height="214" rx="10" fill="#FFFFFF" stroke="#D9DBD4" stroke-width="1.5"/>
-  <text x="637" y="26" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="2" fill="#48515E">BẢNG ÁNH XẠ: GIÁ TRỊ → NODE</text>
-  <g font-size="15" class="mono"><text x="530" y="66" fill="#7E8A96">"calculate" → calc.</text>
-  <rect x="526" y="92" width="222" height="36" rx="6" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2"/><text x="530" y="116" font-weight="700">"search"    → search</text>
-  <text x="530" y="166" fill="#7E8A96">"answer"    → answer</text><text x="530" y="198" fill="#A3302A">giá trị khác → lỗi</text></g>
-  <g stroke="#7E8A96" stroke-width="2.5"><line x1="122" y1="105" x2="155" y2="105" marker-end="url(#ah)"/><line x1="342" y1="105" x2="373" y2="105" marker-end="url(#ah)"/><line x1="480" y1="108" x2="521" y2="110" marker-end="url(#ah)"/></g>
-</svg>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 24px;border:1px solid #D9DBD4;border-left:6px solid #A3302A;border-radius:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#A3302A">Cảnh báo</p>
-<p style="font-size:21px;line-height:1.42;color:#48515E">Giá trị trả về <b style="color:#16202E">phải là một key trong bảng ánh xạ</b>; giá trị lạ sẽ gây lỗi. Luôn kết thúc bằng một <b style="color:#16202E">trường hợp mặc định</b>.</p>
-</div>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:12px">
-<p style="font-size:20px;font-weight:700;color:#1C6B72">Ví dụ 1 · định tuyến theo câu hỏi <span class="aka" style="font-size:17px">(dựa trên luật)</span></p>
-<pre class="code" style="font-size:19px;line-height:1.4;padding:14px 20px"><span class="k">def</span> route_after_analysis(state) -> str:
-    q = state.get(<span class="k">"query"</span>, <span class="k">""</span>).lower()
-    <span class="k">if</span> <span class="k">"tính"</span> <span class="k">in</span> q <span class="k">or</span> <span class="k">"bao nhiêu"</span> <span class="k">in</span> q:
-        <span class="k">return</span> <span class="k">"calculate"</span>
-    <span class="k">elif</span> <span class="k">"tìm"</span> <span class="k">in</span> q <span class="k">or</span> <span class="k">"search"</span> <span class="k">in</span> q:
-        <span class="k">return</span> <span class="k">"search"</span>
-    <span class="k">return</span> <span class="k">"answer"</span>              <span class="c"># mặc định</span></pre>
-<p style="font-size:20px;font-weight:700;color:#1C6B72">Ví dụ 2 · tiếp tục hay dừng? <span class="aka" style="font-size:17px">(kiểm tra ReAct)</span></p>
-<pre class="code" style="font-size:19px;line-height:1.4;padding:14px 20px"><span class="k">def</span> should_continue(state) -> str:
-    last = state[<span class="k">"messages"</span>][-1]
-    <span class="k">if</span> getattr(last, <span class="k">"tool_calls"</span>, None):
-        <span class="k">return</span> <span class="k">"tools"</span>               <span class="c"># chạy các tool</span>
-    <span class="k">return</span> END                       <span class="c"># đủ rồi: dừng</span>
+<p style="font-size:22px;line-height:1.42;color:#48515E">Hai hình thoi ở buổi 3, slide 46 là hai <b style="color:#16202E">routing function</b>: hàm <b style="color:#16202E">đọc state</b>, <b style="color:#16202E">trả về một nhãn</b>; LangGraph chạy node ứng với nhãn đó.</p>
+<svg width="1664" height="320" viewBox="0 0 1664 320"><text x="0" y="22" font-size="15" font-weight="700" letter-spacing="1.5" fill="#6B4A0C">STATE · NODE TRƯỚC VỪA GHI</text><text x="520" y="22" font-size="15" font-weight="700" letter-spacing="1.5" fill="#6B4A0C">① ROUTING FUNCTION</text><text x="830" y="22" font-size="15" font-weight="700" letter-spacing="1.5" fill="#6B4A0C">② NHÃN</text><text x="1040" y="22" font-size="15" font-weight="700" letter-spacing="1.5" fill="#6B4A0C">③ BẢNG ÁNH XẠ</text><text x="1370" y="22" font-size="15" font-weight="700" letter-spacing="1.5" fill="#6B4A0C">NODE CHẠY TIẾP</text><rect x="520" y="46" width="270" height="106" rx="12" fill="#16202E"/><text x="655" y="95.0" text-anchor="middle" font-size="20" font-weight="700" font-family="Courier New, monospace" fill="#E8B34A">sau_reason(state)</text><text x="655" y="121.0" text-anchor="middle" font-size="17" fill="#BFD0D8">hình thoi “gọi tool?”</text><rect x="1040" y="46" width="290" height="106" rx="10" fill="#FFFFFF" stroke="#1C6B72" stroke-width="2"/><rect x="520" y="180" width="270" height="106" rx="12" fill="#16202E"/><text x="655" y="229.0" text-anchor="middle" font-size="20" font-weight="700" font-family="Courier New, monospace" fill="#E8B34A">sau_evaluate(state)</text><text x="655" y="255.0" text-anchor="middle" font-size="17" fill="#BFD0D8">hình thoi “đạt?”</text><rect x="1040" y="180" width="290" height="106" rx="10" fill="#FFFFFF" stroke="#1C6B72" stroke-width="2"/><rect x="0" y="50" width="480" height="44" rx="10" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="1.5"/><text x="16" y="78" font-size="18" fill="#16202E">REASON ghi tool_calls: search_syllabus</text><path d="M482 72 H514" stroke="#48515E" stroke-width="2.5" marker-end="url(#ah)"/><path d="M792 72 H824" stroke="#1C6B72" stroke-width="2.5" marker-end="url(#ah)"/><rect x="830" y="52" width="180" height="40" rx="20" fill="#E8B34A"/><text x="920" y="79" text-anchor="middle" font-size="19" font-weight="700" font-family="Courier New, monospace" fill="#16202E">"act"</text><path d="M1012 72 H1034" stroke="#48515E" stroke-width="2.5" marker-end="url(#ah)"/><text x="1056" y="78" font-size="18" font-family="Courier New, monospace" fill="#16202E">"act" → "act"</text><path d="M1332 72 H1364" stroke="#48515E" stroke-width="2.5" marker-end="url(#ah)"/><rect x="1370" y="50" width="294" height="44" rx="10" fill="#16202E"/><text x="1517" y="79" text-anchor="middle" font-size="20" font-weight="700" fill="#F6F6F2">ACT</text><rect x="0" y="108" width="480" height="44" rx="10" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="1.5"/><text x="16" y="136" font-size="18" fill="#16202E">REASON ghi draft, không có tool_calls</text><path d="M482 130 H514" stroke="#48515E" stroke-width="2.5" marker-end="url(#ah)"/><path d="M792 130 H824" stroke="#1C6B72" stroke-width="2.5" marker-end="url(#ah)"/><rect x="830" y="110" width="180" height="40" rx="20" fill="#E8B34A"/><text x="920" y="137" text-anchor="middle" font-size="19" font-weight="700" font-family="Courier New, monospace" fill="#16202E">"evaluate"</text><path d="M1012 130 H1034" stroke="#48515E" stroke-width="2.5" marker-end="url(#ah)"/><text x="1056" y="136" font-size="18" font-family="Courier New, monospace" fill="#16202E">"evaluate" → "evaluate"</text><path d="M1332 130 H1364" stroke="#48515E" stroke-width="2.5" marker-end="url(#ah)"/><rect x="1370" y="108" width="294" height="44" rx="10" fill="#16202E"/><text x="1517" y="137" text-anchor="middle" font-size="20" font-weight="700" fill="#F6F6F2">EVALUATE</text><rect x="0" y="184" width="480" height="44" rx="10" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="1.5"/><text x="16" y="212" font-size="18" fill="#16202E">EVALUATE ghi verdict “chưa đạt”, lượt 1</text><path d="M482 206 H514" stroke="#48515E" stroke-width="2.5" marker-end="url(#ah)"/><path d="M792 206 H824" stroke="#1C6B72" stroke-width="2.5" marker-end="url(#ah)"/><rect x="830" y="186" width="180" height="40" rx="20" fill="#E8B34A"/><text x="920" y="213" text-anchor="middle" font-size="19" font-weight="700" font-family="Courier New, monospace" fill="#16202E">"reason"</text><path d="M1012 206 H1034" stroke="#48515E" stroke-width="2.5" marker-end="url(#ah)"/><text x="1056" y="212" font-size="18" font-family="Courier New, monospace" fill="#16202E">"reason" → "reason"</text><path d="M1332 206 H1364" stroke="#48515E" stroke-width="2.5" marker-end="url(#ah)"/><rect x="1370" y="184" width="294" height="44" rx="10" fill="#16202E"/><text x="1517" y="213" text-anchor="middle" font-size="20" font-weight="700" fill="#F6F6F2">REASON (viết lại)</text><rect x="0" y="242" width="480" height="44" rx="10" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="1.5"/><text x="16" y="270" font-size="18" fill="#16202E">verdict “đạt”, hoặc đã hết lượt</text><path d="M482 264 H514" stroke="#48515E" stroke-width="2.5" marker-end="url(#ah)"/><path d="M792 264 H824" stroke="#1C6B72" stroke-width="2.5" marker-end="url(#ah)"/><rect x="830" y="244" width="180" height="40" rx="20" fill="#E8B34A"/><text x="920" y="271" text-anchor="middle" font-size="19" font-weight="700" font-family="Courier New, monospace" fill="#16202E">"end"</text><path d="M1012 264 H1034" stroke="#48515E" stroke-width="2.5" marker-end="url(#ah)"/><text x="1056" y="270" font-size="18" font-family="Courier New, monospace" fill="#16202E">"end" → END</text><path d="M1332 264 H1364" stroke="#48515E" stroke-width="2.5" marker-end="url(#ah)"/><rect x="1370" y="242" width="294" height="44" rx="10" fill="#1C6B72"/><text x="1517" y="271" text-anchor="middle" font-size="20" font-weight="700" fill="#F6F6F2">END</text><text x="0" y="320" font-size="19" fill="#48515E">Không hình thoi nào gọi LLM: LLM đã quyết <tspan font-weight="700" fill="#16202E">trong node REASON</tspan> bằng cách ghi <tspan font-family="Courier New, monospace">tool_calls</tspan>; route chỉ đọc. Nhãn không có trong bảng → <tspan font-family="Courier New, monospace" font-weight="700" fill="#A3302A">KeyError</tspan>.</text></svg>
+<div style="display:flex;gap:24px;align-items:stretch;">
+<pre class="code" style="width:860px;flex:none;font-size:17.5px;line-height:1.36;padding:14px 22px"><span class="k">def</span> <span class="h">sau_reason</span>(state) -&gt; str:          <span class="c"># hình thoi “gọi tool?”</span>
+    <span class="k">if</span> state[<span class="k">"messages"</span>][-1].tool_calls:  <span class="c"># LLM vừa đề nghị</span>
+        <span class="k">return</span> <span class="k">"act"</span>
+    <span class="k">return</span> <span class="k">"evaluate"</span>
 
-graph.add_conditional_edges(<span class="k">"agent"</span>, should_continue,
-                            {<span class="k">"tools"</span>: <span class="k">"tools"</span>, END: END})</pre>
+<span class="k">def</span> <span class="h">sau_evaluate</span>(state) -&gt; str:        <span class="c"># hình thoi “đạt?”</span>
+    <span class="k">if</span> state[<span class="k">"verdict"</span>] == <span class="k">"đạt"</span>:
+        <span class="k">return</span> <span class="k">"end"</span>
+    <span class="k">if</span> state[<span class="k">"attempts"</span>] &lt; MAX_ATTEMPTS:
+        <span class="k">return</span> <span class="k">"reason"</span>               <span class="c"># thử lại, kèm lý do</span>
+    <span class="k">return</span> <span class="k">"end"</span>                      <span class="c"># hết lượt: cần người xem</span>
+
+graph.<span class="h">add_conditional_edges</span>(<span class="k">"reason"</span>, sau_reason,
+    {<span class="k">"act"</span>: <span class="k">"act"</span>, <span class="k">"evaluate"</span>: <span class="k">"evaluate"</span>})
+graph.<span class="h">add_conditional_edges</span>(<span class="k">"evaluate"</span>, sau_evaluate,
+    {<span class="k">"reason"</span>: <span class="k">"reason"</span>, <span class="k">"end"</span>: END})</pre>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:12px">
+<div class="card" style="flex:1;border-left-color:#1C6B72;">
+<p class="lb" style="color:#1C6B72">Ai quyết, ai chuyển hướng?</p>
+<table class="tt" style="font-size:17px">
+<tr><th style="width:27%">Ở đâu</th><th>Việc</th></tr>
+<tr><td><b>Node REASON</b> · LLM</td><td>hiểu câu hỏi, <b>đề nghị</b> gọi tool hay viết nháp → ghi vào state</td></tr>
+<tr><td><b>Node EVALUATE</b></td><td>code kiểm (LLM chấm khi code không đo được) → ghi <code>verdict</code></td></tr>
+<tr><td><b>Hai hình thoi</b> · route thuần</td><td>đọc state, <b>chuyển hướng</b>; không gọi LLM</td></tr>
+</table><p style="font-size:17px;line-height:1.42;color:#48515E">Phép thử: điều kiện viết được bằng <b style="color:#16202E">một phép so sánh trên state</b> → route thuần. Phải hiểu chữ → đặt LLM trong node trước.</p>
+</div>
+<div class="card" style="flex:1;border-left-color:#A3302A;">
+<p class="lb" style="color:#A3302A">Ba quy tắc</p>
+<p style="font-size:17px;line-height:1.42;color:#48515E">Luôn có <b style="color:#16202E">return mặc định</b> · chỉ <b style="color:#16202E">đọc state</b> · luật bắt buộc như <b style="color:#16202E">hết lượt thì dừng</b> nằm ở đây, trong code → dễ test (mục 4.4).</p>
 </div>
 </div>
-<aside>Conditional edge đã có ở buổi 3, slide 46 và 47. Slide này nhìn vào phần bên trong nó: routing function. Định nghĩa: một hàm đọc state và trả về tên của node tiếp theo. Chương 4 gọi nó là trái tim của conditional edge.
+</div>
+<aside>Slide này mở lại graph ở buổi 3, slide 46 — REASON, ACT, OBSERVE, EVALUATE và hai hình thoi — rồi cho thấy code nằm bên trong hai hình thoi. Mỗi hình thoi là một routing function: hàm đọc state và trả về một nhãn; LangGraph tra nhãn trong bảng ánh xạ rồi chạy node tương ứng.
 
-Hình cho thấy cơ chế trong bốn bước. State đi vào. Routing function — thường chỉ vài dòng if, elif và else — trả về một chuỗi thường, ở đây là "search". LangGraph tra chuỗi đó trong bảng ánh xạ truyền cho add_conditional_edges, và chạy node tương ứng. Dòng đỏ trong bảng ánh xạ là cảnh báo của chương 4: nếu hàm trả về một giá trị không phải key trong bảng, LangGraph báo lỗi. Đó là lý do mọi routing function nên kết thúc bằng một trường hợp mặc định.
+Đọc hình từ trái sang phải. Cột trái là state ngay lúc hình thoi chạy, tức là thứ node trước vừa ghi. Hai dòng trên đi qua sau_reason, chính là hình thoi "gọi tool?": nếu REASON vừa đề nghị gọi search_syllabus thì message cuối có tool_calls, nhãn là "act", graph sang ACT; nếu REASON đã viết draft và không đề nghị tool thì nhãn là "evaluate". Hai dòng dưới đi qua sau_evaluate, chính là hình thoi "đạt?": chưa đạt và còn lượt thì về REASON viết lại, kèm lý do; đạt, hoặc đã hết lượt, thì về END. Hết lượt mà chưa đạt thì về END với cờ cần người xem, như slide 46.
 
-Bên phải là hai ví dụ của chương 4. Ví dụ đầu định tuyến theo từ khoá trong câu hỏi tiếng Việt: "tính" hoặc "bao nhiêu" đi tới máy tính; "tìm" đi tới tìm kiếm; mọi thứ khác rơi xuống trả lời trực tiếp. Lệnh return cuối cùng đó là trường hợp mặc định.
+Câu hỏi lớp hay hỏi: buổi 3 nói LLM ở REASON chọn bước tiếp theo, vậy route ở đâu? Trả lời: LLM quyết định bên trong node REASON bằng cách ghi đề nghị vào state; hình thoi chỉ đọc đề nghị đó và chuyển hướng. Không hình thoi nào gọi LLM. Hàm sau_reason chính là tools_condition có sẵn của LangGraph. Hàm sau_evaluate đọc verdict do EVALUATE ghi, phần lớn bằng code kiểm.
 
-Ví dụ thứ hai là routing function quan trọng nhất của chương. Nó nhìn message cuối cùng của LLM. Nếu model yêu cầu gọi tool thì tới node tools; ngược lại model đã đủ thông tin, nên tới END. Đây là quyết định nằm ở trung tâm của pattern ReAct trong mục 3.2.
+Thẻ bên phải tách ba vai: node REASON hiểu và đề nghị, node EVALUATE chấm, hai hình thoi chuyển hướng. Phép thử: điều kiện viết được bằng một phép so sánh trên state thì dùng route thuần; phải hiểu nghĩa của chữ thì đặt LLM ở node trước và để nó ghi nhãn vào state.
 
-Routing function tốt thì ngắn, nhanh và deterministic: chúng đọc state, không gọi API, và cùng một state luôn cho cùng một đường. Điều đó cũng làm chúng thành phần dễ unit-test nhất của agent, như mục 4.4 sẽ cho thấy.</aside>
+Thẻ đỏ: luôn có return mặc định; chỉ đọc state; và luật bắt buộc như hết lượt thì dừng phải nằm ở đây, trong code, không để LLM tự quyết. Vì route thuần luôn cho cùng một đường với cùng một state, nó là phần dễ unit test nhất, như mục 4.4.
+
+Code trên slide đã chạy thật với LangGraph 1.3 và node giả: đường đi ra đúng sáu bước của ví dụ ở slide 46 — reason, act, reason, evaluate chưa đạt, reason, evaluate đạt, END.
+
+Phép kiểm cho người học: viết một test cho sau_evaluate với ba state — đạt; chưa đạt, attempts 1; chưa đạt, attempts bằng MAX_ATTEMPTS — và kiểm nhãn trả về.</aside>
 </section>
 
 <!-- ============ 7 · ex41-brief ============ -->
