@@ -458,7 +458,7 @@ Mục tiêu cuối buổi: ai cũng vẽ được năm khối, giải thích tr�
 <p style="font-size:44px;font-weight:700;color:#1C6B72;line-height:1">5</p>
 <h3 style="font-size:30px;font-weight:600;line-height:1.2">AI Agent</h3>
 <ul style="list-style:none;padding-left:0;font-size:21px;line-height:1.35;color:#48515E">
-<li>5.1 Nối FE, BE, DB và agent</li>
+<li>5.1 Agent: trigger, context, tools</li>
 <li>5.2 Deep learning → LangGraph</li>
 <li>5.3 Node, edge, state, công cụ</li>
 <li>5.4 Quy trình 6 bước và code</li>
@@ -3625,7 +3625,7 @@ Phép kiểm ở ô tối là một script mười dòng, chỉ dùng thư việ
     <rect x="1392" y="104" width="250" height="160" rx="10" fill="#FFFFFF" stroke="#16202E" stroke-width="2"/>
     <text x="1410" y="136" font-size="20" font-weight="700" fill="#16202E">Graph</text><text x="1478" y="136" font-size="16">· quy trình</text>
     <text x="1410" y="168">node = bước, edge =</text><text x="1410" y="192">đường đi, có rẽ nhánh</text><text x="1410" y="216">và vòng lặp</text>
-    <text x="1410" y="248" font-size="14" fill="#16202E">LangGraph (slide 46, 44)</text>
+    <text x="1410" y="248" font-size="14" fill="#16202E">LangGraph (slide 47, 48)</text>
   </g>
   <!-- loop -->
   <text x="594" y="304" font-size="15" font-weight="700" letter-spacing="2" fill="#1C6B72">VÒNG LÀM VIỆC CỦA AGENT</text>
@@ -3660,6 +3660,80 @@ Bên trong khối xanh là bốn thành phần của mọi agent, mỗi cái m�
 Dải tối là ví dụ MT-01. Điểm quan trọng nằm ở cuối: kết quả của agent được lưu với trạng thái PENDING và giảng viên duyệt — đúng quy tắc của repo này. Agent đề xuất, con người quyết định.
 
 Bốn thẻ dưới là bốn điều khiến agent khác code back-end thường, và mỗi điều kéo theo một quyết định thiết kế: cần eval, cần async và giới hạn chi phí, cần người duyệt, và cần quyền hạn hẹp. Đây là đầu vào trực tiếp cho bài tập 1.4.</aside>
+</section>
+
+<!-- ============ 17b · AGENT: TRIGGER, CONTEXT, TOOLS ============ -->
+<section id="ag-anatomy" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:60px 128px 52px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<p class="eyebrow">Phần 5 · AI Agent · sáu thứ phải thiết kế</p>
+<h2 style="font-family:'Lora', Georgia, serif;font-size:46px;font-weight:600;line-height:1.1">Trigger, instruction, context, tools, output, guardrail: sáu thứ bạn thiết kế cho một agent</h2>
+</div>
+<p style="font-size:20px;line-height:1.4;color:#48515E">Slide trước cho thấy <b style="color:#16202E">bên trong</b> agent có gì (LLM, tools, state, graph). Slide này là <b style="color:#16202E">sáu câu hỏi bạn phải trả lời</b> trước khi nhờ AI viết code agent — thiếu câu nào, AI sẽ tự đoán câu đó.</p>
+<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:14px">
+<div class="mtc" style="font-size:16.5px">
+<p class="mh">① Trigger <span>điểm kích hoạt — cái gì đánh thức agent?</span></p>
+<p>Agent không tự chạy; luôn có một sự kiện gọi nó: <b>người bấm nút</b> (FE → API) · <b>sự kiện</b> (file mới, webhook) · <b>lịch</b> (cron) · <b>agent khác</b>.</p>
+<p style="background:#E7F0F1;border-radius:8px;padding:7px 10px"><b style="color:#1C6B72">MT-01, ví dụ:</b> giảng viên bấm “Sinh câu hỏi” → back-end gọi <code>agent.ainvoke(task)</code></p>
+<p style="color:#A3302A"><b style="color:#A3302A">Không rõ thì:</b> agent chạy hai lần, hoặc chạy khi không ai chờ kết quả — vẫn tính tiền.</p>
+</div>
+<div class="mtc" style="font-size:16.5px">
+<p class="mh">② Instruction <span>system prompt — agent là ai, làm theo quy tắc nào?</span></p>
+<p>Viết một lần, lượt chạy nào cũng nạp: <b>vai trò</b> · <b>mục tiêu</b> · <b>quy tắc</b> · <b>định dạng trả lời</b>.</p>
+<p style="background:#E7F0F1;border-radius:8px;padding:7px 10px"><b style="color:#1C6B72">MT-01, ví dụ:</b> “Bạn soạn câu hỏi trắc nghiệm. Mỗi câu gắn ít nhất một PLO kèm trọng số. Chỉ dùng nội dung trong đề cương.”</p>
+<p style="color:#A3302A"><b style="color:#A3302A">Không rõ thì:</b> mỗi lần chạy ra một kiểu, không test được.</p>
+</div>
+<div class="mtc" style="font-size:16.5px">
+<p class="mh">③ Context <span>ngữ cảnh — lượt này agent được đọc gì?</span></p>
+<p>LLM <b>không biết gì ngoài context</b>: instruction + nhiệm vụ + tài liệu vừa truy xuất (RAG, slide 41) + kết quả tool + lịch sử. Giới hạn bởi context window (slide 42).</p>
+<p style="background:#E7F0F1;border-radius:8px;padding:7px 10px"><b style="color:#1C6B72">MT-01, ví dụ:</b> các đoạn đề cương liên quan PLO2 · danh sách CLO của môn</p>
+<p style="color:#A3302A"><b style="color:#A3302A">Thiếu:</b> LLM bịa. <b style="color:#A3302A">Thừa:</b> tốn token, câu trả lời loãng.</p>
+</div>
+<div class="mtc" style="font-size:16.5px;border-top-color:#6B4A0C">
+<p class="mh">④ Tools <span>công cụ — agent được làm gì ngoài việc viết chữ?</span></p>
+<p>Mỗi tool là một hàm: <b>tên + mô tả + input + output</b>. LLM chỉ <b>đề nghị</b> gọi tool (dựa vào phần mô tả); code của bạn mới thật sự chạy. Ghi rõ tool <b>đọc</b> hay <b>ghi</b>.</p>
+<p style="background:#FBF4E4;border-radius:8px;padding:7px 10px"><b style="color:#6B4A0C">MT-01, ví dụ:</b> <code>search_syllabus(query)</code> · <code>get_plo(course_id)</code> — đều chỉ đọc; không có tool ghi điểm</p>
+<p style="color:#A3302A"><b style="color:#A3302A">Không rõ thì:</b> agent có quyền nhiều hơn mức bạn định cho.</p>
+</div>
+<div class="mtc" style="font-size:16.5px;border-top-color:#6B4A0C">
+<p class="mh">⑤ Output <span>kết quả — trả về cái gì, cho ai dùng tiếp?</span></p>
+<p>Code đọc kết quả, nên cần <b>dạng có cấu trúc</b> (JSON theo schema), kèm <b>nguồn</b>. Back-end <b>validate</b> trước khi lưu; sai schema thì từ chối.</p>
+<p style="background:#FBF4E4;border-radius:8px;padding:7px 10px"><b style="color:#6B4A0C">MT-01, ví dụ:</b> <code>{question, options, answer, plos: {PLO2: 0.8}, source}</code> → lưu <code>PENDING</code></p>
+<p style="color:#A3302A"><b style="color:#A3302A">Không rõ thì:</b> front-end nhận một đoạn văn, không vẽ được bảng.</p>
+</div>
+<div class="mtc" style="font-size:16.5px;border-top-color:#A3302A">
+<p class="mh">⑥ Guardrail <span>giới hạn — khi nào dừng, việc gì cấm, việc gì cần người?</span></p>
+<p><b>Điểm dừng:</b> số vòng tối đa · timeout · ngân sách token. <b>Cấm:</b> việc agent không bao giờ làm. <b>Cần duyệt:</b> việc phải có người đồng ý (human-in-the-loop).</p>
+<p style="background:#F8E9E7;border-radius:8px;padding:7px 10px"><b style="color:#A3302A">MT-01, ví dụ:</b> câu hỏi chỉ đến sinh viên sau khi giảng viên duyệt · số vòng tối đa: <i>đội tự chốt</i></p>
+<p style="color:#A3302A"><b style="color:#A3302A">Không rõ thì:</b> vòng lặp không dừng, hoá đơn không trần.</p>
+</div>
+</div>
+<div style="display:flex;gap:14px;align-items:stretch">
+<div style="flex:1.25;background:#16202E;border-radius:12px;padding:14px 22px;display:flex;flex-direction:column;gap:6px">
+<p style="font-size:15px;font-weight:700;letter-spacing:2px;color:#E8B34A">MỘT LƯỢT CHẠY, ĐỌC TỪ TRÁI SANG</p>
+<p style="font-size:18px;line-height:1.45;color:#F6F6F2"><b style="color:#7FC4C9">① Trigger</b> → nạp <b style="color:#7FC4C9">② Instruction</b> + <b style="color:#7FC4C9">③ Context</b> → LLM suy luận ⇄ gọi <b style="color:#E8B34A">④ Tools</b> (kết quả tool quay lại thành context) → <b style="color:#E8B34A">⑤ Output</b> → người duyệt. <b style="color:#F0A39E">⑥ Guardrail</b> bao quanh mọi bước.</p>
+</div>
+<div class="card" style="flex:1;border-left-color:#E8B34A;padding:14px 22px;gap:6px">
+<p class="lb" style="color:#6B4A0C">Dùng ở bài tập 1.4 · <code style="text-transform:none;letter-spacing:0">AGENT.md</code></p>
+<p class="tx" style="font-size:17.5px">Bảng <b>Job</b> ← ① trigger, ⑤ output · Bảng <b>Rules</b> ← ④ tools, ⑥ guardrail · <b>Flow</b> ← thứ tự ① → ⑤ · ② và ③ thành prompt và state ở buổi sau.</p>
+</div>
+</div>
+<aside>Slide trước mô tả agent từ bên trong: LLM, tools, state, graph. Slide này đổi góc nhìn: đứng ở vị trí người thiết kế, bạn phải quyết định sáu thứ trước khi có dòng code nào. Nói rõ với lớp: đây là sáu câu hỏi, không phải sáu công nghệ.
+
+Một: trigger. Agent không phải là thứ tự thức dậy. Luôn có một sự kiện gọi nó — người dùng bấm nút, một file vừa được upload, một lịch chạy hằng đêm, hoặc một agent khác. Hỏi lớp: trong MT-01, ai bấm gì thì agent chạy? Nếu không trả lời được, agent sẽ chạy trùng hoặc chạy khi không ai cần — và lượt nào cũng tính tiền token.
+
+Hai: instruction, còn gọi là system prompt. Đây là phần cố định: vai trò, mục tiêu, quy tắc, định dạng trả lời. Nó giống bản mô tả công việc đưa cho nhân viên mới.
+
+Ba: context. Đây là điểm dễ hiểu sai nhất. LLM không có trí nhớ về dự án của bạn; trong mỗi lượt gọi, nó chỉ biết đúng những gì nằm trong context: instruction, nhiệm vụ, tài liệu được truy xuất bằng RAG ở slide 41, kết quả tool trả về, và lịch sử hội thoại. Context bị giới hạn bởi context window, đếm bằng token như slide 42. Thiếu context thì model bịa; nhồi quá nhiều thì tốn tiền và câu trả lời loãng. Chọn đưa gì vào context là công việc thiết kế, người ta gọi là context engineering.
+
+Bốn: tools. Một tool là một hàm bình thường do bạn viết, kèm tên, mô tả và kiểu input, output. LLM không tự chạy tool; nó chỉ trả về một đề nghị "hãy gọi hàm này với tham số này", và code của bạn thực thi. Vì thế quyền của agent chính là danh sách tool bạn đưa. Luôn ghi tool đọc hay ghi; tool ghi phải có dòng tương ứng ở mục cần duyệt.
+
+Năm: output. Kết quả của agent được code khác đọc, không phải con người, nên phải có cấu trúc. Back-end validate theo schema trước khi lưu. Trong MT-01, kết quả được lưu ở trạng thái PENDING.
+
+Sáu: guardrail. Ba loại: điểm dừng (số vòng, timeout, ngân sách), việc cấm, và việc cần người duyệt. Con số cụ thể là quyết định của từng đội — ví dụ trên slide cố ý để trống.
+
+Dải tối nối sáu thứ thành một lượt chạy. Chú ý mũi tên hai chiều giữa LLM và tools: kết quả tool quay lại thành context cho vòng suy luận kế tiếp — đó chính là vòng lặp ở slide trước.
+
+Thẻ vàng nối sang bài tập 1.4: bảng Job, bảng Rules và Flow trong AGENT.md lấy trực tiếp từ sáu câu trả lời này. Các ví dụ MT-01 trên slide chỉ là minh hoạ; mỗi đội tự chốt phần của mình.</aside>
 </section>
 
 <!-- ============ 18 · AGENT: FOUNDATIONS ============ -->
@@ -3927,7 +4001,7 @@ Bước 6, observe: stream với stream_mode updates in ra từng node đã ch�
 <!-- ============ 20a · EXERCISE 4: BRIEF ============ -->
 <section id="ex4-brief" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:80px 128px 84px;display:flex;flex-direction:column;gap:16px">
 <div style="display:flex;flex-direction:column;gap:10px">
-<p class="eyebrow ex">Bài tập 1.4 · AI Agent · sau slide 44–47</p>
+<p class="eyebrow ex">Bài tập 1.4 · AI Agent · sau slide 44–48</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:46px;font-weight:600;line-height:1.1">Quyết định agent trước khi xây: năm câu hỏi</h2>
 </div>
 <div style="flex:1;display:flex;gap:24px;align-items:stretch">
@@ -3941,7 +4015,7 @@ Bước 6, observe: stream với stream_mode updates in ra từng node đã ch�
 <div class="card" style="border-left-color:#E8B34A;margin-top:6px;padding:12px 20px">
 <p class="lb" style="color:#6B4A0C">② Input &amp; công cụ</p>
 <div class="inp" style="font-size:16px;gap:6px 12px">
-<b>Kiến thức</b><span>ML / DL / LLM cơ bản · AI agent là gì: tool, memory, vòng lặp · LangGraph (slide 44–47) — tự học cùng Claude</span>
+<b>Kiến thức</b><span>ML / DL / LLM cơ bản · AI agent là gì: trigger, context, tool, guardrail (slide 45) · LangGraph (slide 44–48) — tự học cùng Claude</span>
 <b>Công cụ</b><span>Claude Code · LangGraph · một LLM API</span>
 <b>File</b><span><code class="path">de-bai.md</code> · bản đồ BT 1.1 · <code class="path">SPEC.md</code> (BT 1.2) · <code class="path">API.md</code> (BT 1.3) · <code class="path">data/plo.md</code></span>
 </div>
@@ -3965,7 +4039,7 @@ Bước 6, observe: stream với stream_mode updates in ra từng node đã ch�
 <tr><td><span class="tag opt">giới hạn</span></td><td>không có đoạn phù hợp → không gợi ý · assignment 10 câu · tối đa N bước mỗi request</td></tr>
 <tr><td><span class="tag must">cấm</span></td><td>câu <code>PENDING</code> trong assignment · xem kết quả sinh viên khác · chấm tự luận · multi-agent · vector DB trả phí · dữ liệu thật</td></tr>
 </table>
-<p class="os">③ Flow — flowchart mà chương trình đi theo (slide 46)</p>
+<p class="os">③ Flow — flowchart mà chương trình đi theo (slide 47)</p>
 <svg width="1020" height="176" viewBox="0 0 1020 176">
   <g font-size="14" font-weight="700" fill="#7E8A96"><text x="0" y="34">C · cá nhân hoá</text><text x="0" y="151">A · test bank</text></g>
   <!-- row A -->
@@ -4012,18 +4086,18 @@ Bước 6, observe: stream với stream_mode updates in ra từng node đã ch�
 <div class="oh"><p class="of">docs/systems/LANGGRAPH_NOTES.md</p><p class="ol" style="color:#7FC4C9">Nếu dùng LangGraph · ghi chú chung</p></div>
 <ul style="font-size:16px;line-height:1.4;color:#48515E;padding:10px 20px 12px 40px;display:grid;grid-template-columns:1fr 1fr;gap:2px 28px">
 <li><b style="color:#16202E">Version</b> đã cài + được pin · link tài liệu chính thức</li>
-<li><b style="color:#16202E">Graph</b> = state + nodes + edges (slide 46)</li>
+<li><b style="color:#16202E">Graph</b> = state + nodes + edges (slide 47)</li>
 <li><b style="color:#16202E">Checkpointer</b> = state được lưu giữa các bước</li>
 <li><b style="color:#16202E">Interrupt</b> = tạm dừng chờ con người · chi tiết ở chương sau</li>
 </ul>
 </div>
 </div>
 </div>
-<aside>Bài tập 1.4 áp dụng slide 44 đến 47. Nhiệm vụ không đổi: trước khi vẽ một node nào, nhóm trả lời năm câu hỏi đơn giản — agent gì, vì sao lại cần agent, áp dụng ở đâu, được và không được làm gì, và LangGraph có đáng dùng không.
+<aside>Bài tập 1.4 áp dụng slide 44 đến 48. Nhiệm vụ không đổi: trước khi vẽ một node nào, nhóm trả lời năm câu hỏi đơn giản — agent gì, vì sao lại cần agent, áp dụng ở đâu, được và không được làm gì, và LangGraph có đáng dùng không.
 
-Input là mọi thứ từ bài tập 1.1 đến 1.3 cộng de-bai.md và data/plo.md. Người học mới làm quen với machine learning, LLM và agent học cơ bản với Claude làm gia sư: yêu cầu một giải thích ngắn kèm một ví dụ nhỏ, rồi đối chiếu với slide 44 đến 47 và tài liệu chính thức.
+Input là mọi thứ từ bài tập 1.1 đến 1.3 cộng de-bai.md và data/plo.md. Người học mới làm quen với machine learning, LLM và agent học cơ bản với Claude làm gia sư: yêu cầu một giải thích ngắn kèm một ví dụ nhỏ, rồi đối chiếu với slide 44 đến 48 và tài liệu chính thức.
 
-Output mong đợi là AGENT.md gồm ba phần. Bảng Job nói agent làm gì theo từng năng lực và làm sao biết là xong — lưu ý năng lực B, tính mức đạt theo PLO, chỉ là phép tính trên trọng số đã duyệt: code thường, không cần LLM, và đó chính là câu trả lời cho câu hỏi 2. Bảng Rules phân loại mọi hành vi thành được phép, cần duyệt, giới hạn và cấm — mỗi mục truy được về de-bai.md. Phần mới là phần ba, flow: directed graph mức khái quát từ slide 46, mỗi năng lực một hàng. Hàng trên là năng lực C: lấy các PLO còn thiếu từ B, tìm đoạn tương ứng trong nội dung môn, rồi hoặc gợi ý đọc kèm assignment mới hoặc nói rõ không có nguồn. Hàng dưới là năng lực A: đọc tài liệu môn, soạn câu hỏi kèm trọng số PLO, lưu ở trạng thái PENDING rồi tạm dừng: ô nét đứt là interrupt human-in-the-loop, nơi giảng viên duyệt. Chỉ có ô và mũi tên — state, node và code để sang chương sau.
+Output mong đợi là AGENT.md gồm ba phần. Bảng Job nói agent làm gì theo từng năng lực và làm sao biết là xong — lưu ý năng lực B, tính mức đạt theo PLO, chỉ là phép tính trên trọng số đã duyệt: code thường, không cần LLM, và đó chính là câu trả lời cho câu hỏi 2. Bảng Rules phân loại mọi hành vi thành được phép, cần duyệt, giới hạn và cấm — mỗi mục truy được về de-bai.md. Phần mới là phần ba, flow: directed graph mức khái quát từ slide 47, mỗi năng lực một hàng. Hàng trên là năng lực C: lấy các PLO còn thiếu từ B, tìm đoạn tương ứng trong nội dung môn, rồi hoặc gợi ý đọc kèm assignment mới hoặc nói rõ không có nguồn. Hàng dưới là năng lực A: đọc tài liệu môn, soạn câu hỏi kèm trọng số PLO, lưu ở trạng thái PENDING rồi tạm dừng: ô nét đứt là interrupt human-in-the-loop, nơi giảng viên duyệt. Chỉ có ô và mũi tên — state, node và code để sang chương sau.
 
 Nếu nhóm chọn LangGraph, LANGGRAPH_NOTES.md chứa ghi chú chung ngắn gọn kèm version đã cài và các link chính thức.</aside>
 </section>
@@ -4036,7 +4110,7 @@ Nếu nhóm chọn LangGraph, LANGGRAPH_NOTES.md chứa ghi chú chung ngắn g�
 </div>
 <table class="steps v3 roomy" style="font-size:17px">
 <tr><th style="width:21%">Bước</th><th style="width:21%">Làm gì</th><th style="width:31%">AI hỗ trợ — Claude Code <span style="font-weight:400;color:#8E9CAA">(· làm tay)</span></th><th style="width:27%">Output → nội dung chính</th></tr>
-<tr><td class="n">1 · Job, rules, flow <span class="tag today">hôm nay</span> <span class="tag man">làm tay</span></td><td>Trả lời năm câu hỏi; phác flow</td><td><span class="pr">“Từ de-bai, SPEC.md và API.md liệt kê các job và rule ứng viên kèm dòng nguồn; vẽ flow cho từng năng lực bằng ô và mũi tên. Sau đó phỏng vấn tôi.”</span><i>· làm tay: <b>nhóm điền và chốt bảng Rules</b></i></td><td><b>AGENT.md</b> → bảng Job, bảng Rules, Flow (slide 46)</td></tr>
+<tr><td class="n">1 · Job, rules, flow <span class="tag today">hôm nay</span> <span class="tag man">làm tay</span></td><td>Trả lời năm câu hỏi; phác flow</td><td><span class="pr">“Từ de-bai, SPEC.md và API.md liệt kê các job và rule ứng viên kèm dòng nguồn; vẽ flow cho từng năng lực bằng ô và mũi tên. Sau đó phỏng vấn tôi.”</span><i>· làm tay: <b>nhóm điền và chốt bảng Rules</b></i></td><td><b>AGENT.md</b> → bảng Job, bảng Rules, Flow (slide 47)</td></tr>
 <tr><td class="n">2 · Cài đặt + tài liệu <span class="tag today">hôm nay</span></td><td>LangGraph + tài liệu chính thức hiện hành</td><td><span class="pr">“Kiểm tra version tôi đã cài, lấy tài liệu chính thức, tóm tắt kèm URL.”</span><i>· làm tay: <code>pip install langgraph</code>, đọc quickstart</i></td><td><b>requirements.txt</b> → version đã pin<br><b>LANGGRAPH_NOTES.md</b> · <b>src/agent/CLAUDE.md</b></td></tr>
 <tr><td class="n">3 · Thiết kế graph <span class="tag later">chương sau</span></td><td>Flow → state, node, edge, tool</td><td><kbd>Shift+Tab</kbd> plan mode, bắt đầu từ flow trong AGENT.md</td><td><b>AGENT_GRAPH.md</b> → state schema, Mermaid graph</td></tr>
 <tr><td class="n">4 · Tool + node <span class="tag later">chương sau</span></td><td>Mỗi lần một tool hoặc node</td><td>Skill <code>add-node</code> · mỗi prompt một cái</td><td><b>src/agent/tools/ · nodes/</b> + unit tests</td></tr>

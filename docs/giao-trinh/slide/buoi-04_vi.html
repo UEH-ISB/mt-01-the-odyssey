@@ -289,485 +289,88 @@ Mục tiêu cuối buổi: ai cũng giải thích được khác biệt giữa c
 <!-- ============ 2 · AGENDA ============ -->
 <section id="agenda" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:72px 128px 80px;display:flex;flex-direction:column;gap:22px">
 <h2 style="font-family:'Lora', Georgia, serif;font-size:68px;font-weight:600;line-height:1.1">Các phần:</h2>
-<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:16px 20px">
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">1</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">Agent</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">1.1 Một lần gọi LLM làm được gì</li>
-<li style="margin:0 0 2px">1.2 Chatbot và agent</li>
-<li style="margin:0 0 2px">1.3 Chain và state machine</li>
-<li style="margin:0 0 2px">1.4 Khi nào dùng agent</li>
-<li style="margin:0 0 2px">1.5 Giải phẫu: state, node, edge</li>
-<li style="margin:0 0 2px">1.6 Đọc code LangGraph</li>
-</ul>
+<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:20px 22px">
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:22px 26px 24px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
+<div style="display:flex;gap:14px;align-items:baseline"><p style="font-size:40px;font-weight:700;color:#1C6B72;line-height:1">1</p><h3 style="font-size:29px;font-weight:600;line-height:1.2">Nền</h3></div>
+<p style="font-size:18px;font-style:italic;color:#7E8A96">bạn đã có gì trong tay</p>
+<ul style="list-style:none;padding-left:0;font-size:21px;line-height:1.36;color:#48515E"><li style="margin:0 0 3px">1.1 Nối từ buổi 3: chín ý đã học</li><li style="margin:0 0 3px">1.2 Đọc code LangGraph</li></ul>
 </div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">2</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">State</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">2.1 Định nghĩa và tính chất</li>
-<li style="margin:0 0 2px">2.2 Schema TypedDict, quy tắc thiết kế</li>
-<li style="margin:0 0 2px">2.3 Reducer, MessagesState</li>
-</ul>
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:22px 26px 24px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
+<div style="display:flex;gap:14px;align-items:baseline"><p style="font-size:40px;font-weight:700;color:#1C6B72;line-height:1">2</p><h3 style="font-size:29px;font-weight:600;line-height:1.2">Dựng graph</h3></div>
+<p style="font-size:18px;font-style:italic;color:#7E8A96">ba khối xây dựng</p>
+<ul style="list-style:none;padding-left:0;font-size:21px;line-height:1.36;color:#48515E"><li style="margin:0 0 3px">2.1 State: schema, reducer</li><li style="margin:0 0 3px">2.2 Node: hàm, async, lỗi</li><li style="margin:0 0 3px">2.3 Edge: trực tiếp, có điều kiện, routing</li><li style="margin:6px 0 0;color:#B07A12;font-weight:600">▸ Bài tập 4.1 · khung graph</li></ul>
 </div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">3</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">Nodes</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">3.1 Node là các hàm</li>
-<li style="margin:0 0 2px">3.2 Sync và async, xử lý lỗi</li>
-</ul>
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:22px 26px 24px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
+<div style="display:flex;gap:14px;align-items:baseline"><p style="font-size:40px;font-weight:700;color:#1C6B72;line-height:1">3</p><h3 style="font-size:29px;font-weight:600;line-height:1.2">Agent hành động</h3></div>
+<p style="font-size:18px;font-style:italic;color:#7E8A96">tay, cách nghĩ, và tài liệu</p>
+<ul style="list-style:none;padding-left:0;font-size:21px;line-height:1.36;color:#48515E"><li style="margin:0 0 3px">3.1 Tool và decorator @tool</li><li style="margin:0 0 3px">3.2 ReAct: nghĩ, làm, quan sát</li><li style="margin:0 0 3px">3.3 Thiết kế graph: planning agent</li><li style="margin:0 0 3px">3.4 RAG trong graph</li><li style="margin:6px 0 0;color:#B07A12;font-weight:600">▸ Bài tập 4.2 · câu trả lời có căn cứ</li></ul>
 </div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">4</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">Edges</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">4.1 Edge trực tiếp và có điều kiện</li>
-<li style="margin:0 0 2px">4.2 Routing function</li>
-<li style="margin:0 0 2px;color:#B07A12;font-weight:600">▸ Bài tập 4.1 · khung graph</li>
-</ul>
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:22px 26px 24px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
+<div style="display:flex;gap:14px;align-items:baseline"><p style="font-size:40px;font-weight:700;color:#1C6B72;line-height:1">4</p><h3 style="font-size:29px;font-weight:600;line-height:1.2">Vận hành an toàn</h3></div>
+<p style="font-size:18px;font-style:italic;color:#7E8A96">agent luôn dừng, không sập, test được</p>
+<ul style="list-style:none;padding-left:0;font-size:21px;line-height:1.36;color:#48515E"><li style="margin:0 0 3px">4.1 Harness engineering, pattern drift</li><li style="margin:0 0 3px">4.2 Loop engineering: bốn lớp dừng</li><li style="margin:0 0 3px">4.3 Xử lý lỗi: ba lớp bảo vệ</li><li style="margin:0 0 3px">4.4 Kiểm thử với LLM giả lập</li></ul>
 </div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">5</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">Tools</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">5.1 Tool và decorator @tool</li>
-<li style="margin:0 0 2px">5.2 Docstring, type hint, lỗi</li>
-</ul>
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:22px 26px 24px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
+<div style="display:flex;gap:14px;align-items:baseline"><p style="font-size:40px;font-weight:700;color:#1C6B72;line-height:1">5</p><h3 style="font-size:29px;font-weight:600;line-height:1.2">Chọn kiến trúc</h3></div>
+<p style="font-size:18px;font-style:italic;color:#7E8A96">dùng mức đơn giản nhất còn phù hợp</p>
+<ul style="list-style:none;padding-left:0;font-size:21px;line-height:1.36;color:#48515E"><li style="margin:0 0 3px">5.1 Orchestration: chain, router, graph?</li><li style="margin:0 0 3px">5.2 Multi-LLM: cascade, judge độc lập</li><li style="margin:0 0 3px">5.3 MCP: chuẩn truy cập tool</li><li style="margin:6px 0 0;color:#B07A12;font-weight:600">▸ Bài tập 4.3 · reviewer an toàn</li></ul>
 </div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">6</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">ReAct Pattern</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">6.1 Nghĩ, làm, quan sát</li>
-<li style="margin:0 0 2px">6.2 Graph ReAct</li>
-</ul>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">7</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">Thiết kế Graph</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">7.1 Kiến trúc planning agent</li>
-<li style="margin:0 0 2px">7.2 Planning agent trong code</li>
-</ul>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">8</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">RAG</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">8.1 Index, truy xuất, sinh câu trả lời</li>
-<li style="margin:0 0 2px">8.2 Embedding và RAG trong graph</li>
-<li style="margin:0 0 2px;color:#B07A12;font-weight:600">▸ Bài tập 4.2 · câu trả lời có căn cứ</li>
-</ul>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">9</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">Harness Engineering</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">9.1 Kiến trúc harness</li>
-<li style="margin:0 0 2px">9.2 Pattern drift</li>
-</ul>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">10</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">MCP</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">10.1 Kiến trúc giao thức</li>
-<li style="margin:0 0 2px">10.2 MCP server với FastMCP</li>
-</ul>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">11</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">Loop Engineering</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">11.1 Bốn lớp dừng</li>
-<li style="margin:0 0 2px">11.2 Một loop cho production</li>
-</ul>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">12</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">Graph Orchestration</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">12.1 Chain, router, graph hay multi-agent</li>
-</ul>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">13</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">Multi-LLM</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">13.1 Cascade routing, judge độc lập</li>
-</ul>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">14</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">Xử lý lỗi</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">14.1 Ba lớp bảo vệ</li>
-</ul>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 22px 18px;border:1px solid #D9DBD4;border-top:5px solid #1C6B72;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#1C6B72;line-height:1">15</p><h3 style="font-size:27px;font-weight:600;line-height:1.2">Kiểm thử Agent</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#48515E">
-<li style="margin:0 0 2px">15.1 Tháp kiểm thử và LLM giả lập</li>
-<li style="margin:0 0 2px;color:#B07A12;font-weight:600">▸ Bài tập 4.3 · reviewer an toàn</li>
-</ul>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#16202E;padding:16px 22px 18px;border-top:5px solid #E8B34A;border-radius:12px">
-<div style="display:flex;gap:12px;align-items:baseline"><p style="font-size:34px;font-weight:700;color:#E8B34A;line-height:1">+</p><h3 style="font-size:27px;font-weight:600;line-height:1.2;color:#F6F6F2">Tổng kết, Hỏi đáp, Tài liệu</h3></div>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.34;color:#BFD0D8"><li style="margin:0 0 2px">Ý chính cần nhớ</li><li style="margin:0 0 2px">Câu hỏi và thảo luận</li><li style="margin:0 0 2px">Tài liệu tham khảo</li></ul>
+<div style="display:flex;flex-direction:column;gap:10px;background:#16202E;padding:22px 26px 24px;border-top:5px solid #E8B34A;border-radius:12px">
+<div style="display:flex;gap:14px;align-items:baseline"><p style="font-size:40px;font-weight:700;color:#E8B34A;line-height:1">+</p><h3 style="font-size:29px;font-weight:600;line-height:1.2;color:#F6F6F2">Tổng kết, Hỏi đáp, Tài liệu</h3></div>
+<ul style="list-style:none;padding-left:0;font-size:21px;line-height:1.36;color:#BFD0D8"><li style="margin:0 0 3px">Mười lăm ý cần nhớ</li><li style="margin:0 0 3px">Câu hỏi và thảo luận</li><li style="margin:0 0 3px">Tài liệu tham khảo</li></ul>
 </div>
 </div>
-<aside>Đọc bản đồ một lượt, thật nhanh. Phần 1 đến 4 xây bộ từ vựng: agent là gì, và ba khối xây dựng của nó — state, node và edge. Phần 5 đến 7 cho agent đôi tay (tool), một cách suy nghĩ (vòng ReAct) và một thiết kế hoàn chỉnh có ví dụ.
+<aside>Đọc bản đồ một lượt, thật nhanh. Buổi này có năm phần, và ba phần kết thúc bằng một bài tập.
 
-Phần 8 đến 15 là phần kỹ thuật làm cho agent dùng được trong dự án thật: neo câu trả lời vào tài liệu của chính bạn (RAG), harness bao quanh model, chuẩn MCP cho tool, quy tắc dừng cho vòng lặp, chọn đúng mức orchestration, kết hợp nhiều model, xử lý lỗi và kiểm thử.
+Phần 1 nối từ buổi 3 và đọc graph mẫu trong repo. Phần 2 dựng ba khối xây dựng — state, node, edge — rồi bài tập 4.1 biến flow trong AGENT.md thành một khung chạy được. Phần 3 cho agent đôi tay (tool), một cách suy nghĩ (vòng ReAct), một thiết kế hoàn chỉnh và tài liệu của chính bạn (RAG); bài tập 4.2 làm câu trả lời có căn cứ.
 
-Các dòng đánh số trong mỗi thẻ là các slide của phần đó; dòng màu vàng là bài tập. Câu hỏi về từ vựng nên trả lời ngay, vì mọi slide sau đều xây trên các từ này; câu hỏi về thiết kế có thể để tới phần hỏi đáp.</aside>
+Phần 4 làm cho agent chạy an toàn: harness bao quanh model, quy tắc dừng cho vòng lặp, xử lý lỗi và kiểm thử. Phần 5 là ba quyết định kiến trúc: mức orchestration, dùng mấy model, và có dùng MCP không. Bài tập 4.3 dùng cả phần 4 và 5.
+
+Nếu thiếu thời gian, phần 5 là phần có thể rút ngắn: giữ mục 5.1, còn 5.2 và 5.3 giao đọc thêm. Câu hỏi về từ vựng nên trả lời ngay, vì mọi slide sau đều xây trên các từ này; câu hỏi về thiết kế có thể để tới phần hỏi đáp.</aside>
 </section>
 
-<!-- ============ 3a · BASICS: ONE LLM CALL ============ -->
-<section id="ag-basics" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:96px 128px 100px;display:flex;flex-direction:column;gap:22px">
-<div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 1 · Agent · cơ bản trước</p>
-<h2 style="font-family:'Lora', Georgia, serif;font-size:54px;font-weight:600;line-height:1.1">Bắt đầu từ LLM: một lần gọi model làm được — và không làm được — gì</h2>
+<!-- ============ 3 · RECAP: FROM SESSION 3 ============ -->
+<section id="b3-recap" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:72px 128px 64px;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<p class="eyebrow">Phần 1 · Nền · nối từ buổi 3</p>
+<h2 style="font-family:'Lora', Georgia, serif;font-size:50px;font-weight:600;line-height:1.1">Buổi 3 đã trả lời “agent là gì”. Hôm nay trả lời “viết nó thế nào”</h2>
 </div>
-<div style="display:flex;gap:26px;align-items:stretch">
-<div style="width:820px;display:flex;flex-direction:column;gap:14px;background:#FFFFFF;padding:20px 26px;border:1px solid #D9DBD4;border-top:5px solid #7E8A96;border-radius:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1C6B72">Một lần gọi LLM = một hàm: text vào → text ra</p>
-<svg width="768" height="232" viewBox="0 0 768 232">
-  <rect x="0" y="0" width="300" height="232" rx="12" fill="#F6F6F2" stroke="#D9DBD4" stroke-width="1.5"/>
-  <text x="16" y="28" font-size="14" font-weight="700" letter-spacing="2" fill="#7E8A96">MESSAGES · PROMPT</text>
-  <rect x="14" y="42" width="272" height="52" rx="8" fill="#16202E"/>
-  <text x="26" y="63" font-size="13" font-weight="700" fill="#E8B34A">system</text>
-  <text x="26" y="84" font-size="14" fill="#F6F6F2">Bạn là trợ lý của môn học…</text>
-  <rect x="14" y="104" width="272" height="52" rx="8" fill="#E7F0F1" stroke="#1C6B72"/>
-  <text x="26" y="125" font-size="13" font-weight="700" fill="#1C6B72">user</text>
-  <text x="26" y="146" font-size="14">CLO nghĩa là gì?</text>
-  <rect x="14" y="166" width="272" height="52" rx="8" fill="#FFFFFF" stroke="#C9CCC4" stroke-dasharray="5 4"/>
-  <text x="26" y="187" font-size="13" font-weight="700" fill="#7E8A96">+ mọi text bạn dán thêm vào</text>
-  <text x="26" y="208" font-size="14" fill="#7E8A96">tài liệu, các lượt chat trước…</text>
-  <line x1="304" y1="116" x2="352" y2="116" stroke="#7E8A96" stroke-width="3" marker-end="url(#ah)"/>
-  <rect x="358" y="46" width="170" height="140" rx="14" fill="#48515E"/>
-  <text x="443" y="100" text-anchor="middle" font-size="26" font-weight="700" fill="#F6F6F2">LLM</text>
-  <text x="443" y="128" text-anchor="middle" font-size="14" fill="#D9DBD4">đoán các từ tiếp theo,</text>
-  <text x="443" y="148" text-anchor="middle" font-size="14" fill="#D9DBD4">từng từ một</text>
-  <line x1="532" y1="116" x2="580" y2="116" stroke="#7E8A96" stroke-width="3" marker-end="url(#ah)"/>
-  <rect x="586" y="66" width="182" height="100" rx="12" fill="#FFFFFF" stroke="#7E8A96" stroke-width="2"/>
-  <text x="600" y="92" font-size="13" font-weight="700" fill="#7E8A96">assistant</text>
-  <text x="600" y="116" font-size="15">“CLO = Chuẩn đầu ra</text>
-  <text x="600" y="138" font-size="15">học phần (Course…)”</text>
-  <text x="768" y="222" text-anchor="end" font-size="15" font-style="italic" fill="#7E8A96">mọi thứ nó thấy phải vừa context window</text>
-</svg>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 20px">
-<p style="font-size:18px;line-height:1.38;color:#48515E"><b style="color:#16202E">Stateless</b> <span class="aka">(không có bộ nhớ)</span>: quên sạch sau mỗi lần gọi — một “cuộc chat” thực ra gửi lại lịch sử mỗi lần.</p>
-<p style="font-size:18px;line-height:1.38;color:#48515E"><b style="color:#16202E">Closed book</b> <span class="aka">(dữ liệu huấn luyện)</span>: chỉ biết những gì đã học, cộng với những gì bạn đưa vào prompt.</p>
-<p style="font-size:18px;line-height:1.38;color:#48515E"><b style="color:#16202E">Chỉ viết ra text</b>: nó không tự tìm kiếm, đọc database hay bấm nút được. Một <i>tool call</i> là đoạn text mà chương trình của bạn chạy.</p>
-<p style="font-size:18px;line-height:1.38;color:#48515E"><b style="color:#16202E">Xác suất</b> <span class="aka">(non-deterministic)</span>: cùng một câu hỏi có thể ra câu trả lời khác nhau — và câu sai vẫn có thể nghe rất chắc chắn (<i>hallucination</i>).</p>
-</div>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1C6B72">Mỗi giới hạn → một phần của agent</p>
-<table style="font-size:18px;line-height:1.34;background:#FFFFFF;border:1px solid #D9DBD4;border-radius:12px">
-<tr style="background:#16202E;color:#F6F6F2"><th style="padding:10px 16px;border-bottom:none;width:30%">Riêng LLM thì…</th><th style="padding:10px 16px;border-bottom:none;width:27%;color:#E8B34A">ta thêm</th><th style="padding:10px 16px;border-bottom:none">Trong phòng R&amp;D <span style="font-weight:400;color:#8E9CAA">(Chương 3)</span></th></tr>
-<tr><td style="padding:10px 16px;color:#48515E">quên giữa các lần gọi</td><td style="padding:10px 16px"><b>State</b> <span class="aka">bộ nhớ</span></td><td style="padding:10px 16px;color:#48515E">cuốn sổ trên bàn bếp: đã thử gì, kết quả ra sao</td></tr>
-<tr><td style="padding:10px 16px;color:#48515E">không chạm được dữ liệu của bạn, không hành động được</td><td style="padding:10px 16px"><b>Tools</b> <span class="aka">+ RAG</span></td><td style="padding:10px 16px;color:#48515E">kho nguyên liệu, cái cân, điện thoại gọi nhà cung cấp</td></tr>
-<tr><td style="padding:10px 16px;color:#48515E">trả lời một phát là xong</td><td style="padding:10px 16px"><b>Loop</b> <span class="aka">nodes + edges</span></td><td style="padding:10px 16px;color:#48515E">thử → nếm → chỉnh, tới khi món ăn đạt</td></tr>
-<tr><td style="padding:10px 16px;color:#48515E">có thể sai, tốn kém, không an toàn</td><td style="padding:10px 16px"><b>Harness</b> <span class="aka">quy tắc, giới hạn, test</span></td><td style="padding:10px 16px;color:#48515E">nội quy phòng lab: ngân sách, số lần thử tối đa, bếp trưởng duyệt</td></tr>
+<p style="font-size:21px;line-height:1.42;color:#48515E">Chín ý dưới đây <b style="color:#16202E">đã học ở buổi 3</b> và không giảng lại. Mỗi dòng là một câu nhắc, slide để xem lại, và phần của hôm nay đào sâu ý đó.</p>
+<table class="tt" style="font-size:19px;line-height:1.36">
+<tr><th style="width:21%">Ý đã học</th><th>Nhắc lại trong một câu</th><th style="width:11%">Buổi 3, slide</th><th style="width:23%">Hôm nay đào sâu ở</th></tr>
+<tr><td>Một lần gọi LLM</td><td>text vào → text ra; không có trí nhớ; chỉ biết những gì nằm trong context window</td><td class="te">42 · 45</td><td>nền cho mọi phần</td></tr>
+<tr><td>Agent</td><td>LLM + tools + state + graph; vòng suy luận → gọi tool → quan sát, có giới hạn số vòng</td><td class="te">44</td><td>Mục 3.2 · ReAct</td></tr>
+<tr><td>Sáu thứ phải thiết kế</td><td>trigger · instruction · context · tools · output · guardrail</td><td class="te">45</td><td>Mục 3.1 · Tool, Mục 4.1 · Harness, Mục 4.2 · Loop</td></tr>
+<tr><td>Chain và state machine</td><td>chain đi một đường cố định; graph rẽ nhánh, quay vòng, tạm dừng chờ người</td><td class="te">46</td><td>Mục 5.1 · Orchestration</td></tr>
+<tr><td>State, node, edge</td><td>state là bộ nhớ chung, node là một bước, edge quyết định bước kế tiếp</td><td class="te">47</td><td>Phần 2 · State, Node, Edge</td></tr>
+<tr><td>Sáu bước dựng graph</td><td>state → nodes → edges → compile → invoke → observe</td><td class="te">48</td><td>slide kế tiếp, Mục 3.3</td></tr>
+<tr><td>Embedding, vector store</td><td>index một lần; mỗi câu hỏi truy xuất top-k đoạn gần nghĩa nhất rồi đưa cho LLM</td><td class="te">41</td><td>Mục 3.4 · RAG trong graph</td></tr>
+<tr><td>Có cần agent không?</td><td>code thường hoặc một lần gọi LLM là đủ thì dùng cách đó (câu 2 và 5 của bài tập 1.4)</td><td class="te">49</td><td>Mục 5.1 · Orchestration</td></tr>
+<tr><td><code>AGENT.md</code></td><td>bảng Job, bảng Rules và Flow của đội bạn — đầu vào của hôm nay</td><td class="te">49 · 50</td><td>Bài tập 4.1</td></tr>
 </table>
-<div style="display:flex;gap:14px;align-items:center;background:#FFFFFF;padding:12px 18px;border:1px solid #D9DBD4;border-left:5px solid #E8B34A;border-radius:12px">
-<svg class="ic" style="color:#6B4A0C"><use href="#i-chef"/></svg>
-<p style="font-size:18px;line-height:1.38;color:#48515E">Ở đây, <b style="color:#16202E">LLM là tay nghề của đầu bếp</b> — giỏi, nhưng một mình thì không mở được kho, không nhớ mẻ hôm qua, cũng không tự kiểm tra món của mình.</p>
+<div style="display:flex;gap:16px;align-items:stretch">
+<div style="flex:1;background:#16202E;border-radius:12px;padding:16px 24px">
+<p style="font-size:15px;font-weight:700;letter-spacing:2px;color:#E8B34A">KIỂM TRA NHANH · 3 PHÚT</p>
+<p style="font-size:19px;line-height:1.42;color:#F6F6F2">Mở <code style="color:#7FC4C9">docs/systems/AGENT.md</code> của đội. Chỉ vào một dòng trong bảng Rules và nói: dòng đó sẽ thành <b>tool</b>, <b>edge</b>, hay <b>điểm dừng chờ duyệt</b>?</p>
+</div>
+<div style="flex:1;background:#FBF4E4;border:1px solid #E8B34A;border-radius:12px;padding:16px 24px">
+<p style="font-size:15px;font-weight:700;letter-spacing:2px;color:#6B4A0C">CHƯA CHẮC Ý NÀO?</p>
+<p style="font-size:19px;line-height:1.42;color:#48515E">Mở lại đúng slide ở cột thứ ba trong <code>buoi-03_vi.html</code> — hoặc hỏi ngay bây giờ, trước khi vào code.</p>
 </div>
 </div>
-</div>
-<div style="display:flex;gap:24px;align-items:center;background:#16202E;padding:16px 28px;border-left:5px solid #E8B34A;border-radius:12px">
-<p style="font-size:24px;font-weight:600;color:#F6F6F2;white-space:nowrap">Agent = <span style="color:#7FC4C9">LLM</span> + <span style="color:#E8B34A">tools</span> + <span style="color:#C9A46A">state</span> + <span style="color:#E8B34A">loop</span></p>
-<p style="font-size:19px;line-height:1.4;color:#BFD0D8">+ harness bao quanh. Phần 1–7 xây từng phần một; phần 8–15 là harness.</p>
-</div>
-<aside>Trước khi định nghĩa agent, hãy chắc rằng cả lớp có chung một hình dung về thứ nằm ở trung tâm của nó: một lần gọi tới mô hình ngôn ngữ lớn.
+<aside>Slide này thay cho năm slide định nghĩa của bản trước (một lần gọi LLM, chatbot và agent, chain và state machine, khi nào dùng agent, giải phẫu state–node–edge). Toàn bộ nội dung đó đã được giảng ở buổi 3, phần 5, nên hôm nay chỉ nhắc lại trong ba đến năm phút rồi đi thẳng vào code.
 
-Thẻ bên trái là một lần gọi. Bạn gửi một danh sách messages — một system message đặt vai trò, câu hỏi của người dùng, và bất kỳ text nào khác bạn chọn dán vào, như tài liệu hay các lượt chat trước. Model đoán câu trả lời từng từ một và trả về dưới dạng assistant message. Mọi thứ nó thấy phải vừa trong context window. Toàn bộ giao diện chỉ có vậy: text vào, text ra.
+Cách dùng: đừng đọc cả bảng. Hỏi lớp ý nào còn mơ hồ, và chỉ dừng ở những dòng đó. Cột thứ ba là số slide trong deck buổi 3 bản tiếng Việt để người học tự xem lại; cột thứ tư cho biết hôm nay ý đó được đào sâu ở phần nào.
 
-Từ đó suy ra bốn tính chất, và tính chất nào cũng quan trọng cho chương này. Nó stateless: sau lần gọi là quên sạch, nên một ứng dụng chat trông như có trí nhớ chỉ vì nó gửi lại lịch sử mỗi lần. Nó là closed book: nó biết những gì đã học lúc huấn luyện cộng với những gì có trong prompt — không biết tài liệu đã duyệt của môn học, trừ khi bạn đưa vào. Nó chỉ viết ra text: nó không tìm kiếm, không truy vấn database, không bấm nút được; khi ta nói nó "gọi tool", thực ra nó viết một yêu cầu bằng text và chương trình của ta chạy yêu cầu đó. Và nó mang tính xác suất: cùng một câu hỏi có thể ra câu trả lời khác nhau, và một câu sai vẫn có thể nghe hoàn toàn tự tin — đó là hallucination.
+Ba dòng đáng nhấn. Dòng "một lần gọi LLM": model không có trí nhớ và chỉ biết những gì trong context — đây là lý do tồn tại của state, tool và RAG. Dòng "sáu thứ phải thiết kế": hôm nay ba trong sáu thứ đó thành code — tools ở mục 3.1, guardrail ở mục 4.1 và 4.2. Dòng "có cần agent không": câu hỏi này không biến mất; nó quay lại ở mục 5.1 với bốn bậc orchestration.
 
-Bảng bên phải là kế hoạch của cả chương. Mỗi giới hạn được khắc phục bằng cách thêm một phần. Hay quên thì thêm state. Không chạm được dữ liệu thì thêm tool và truy xuất. Trả lời một phát là xong thì thêm loop xây từ node và edge. Có thể sai, tốn kém hay không an toàn thì có harness lo: quy tắc, giới hạn và test bao quanh model.
-
-Nối với nhà hàng ở Chương 3, nơi AI agent là phòng R&amp;D ẩm thực — thử, nếm và chỉnh từng món. LLM là tay nghề của đầu bếp. State là cuốn sổ trên bàn bếp. Tool là kho nguyên liệu, cái cân và điện thoại gọi nhà cung cấp. Loop là thử, nếm, chỉnh. Harness là nội quy phòng lab: một ngân sách, số lần thử tối đa, và một bếp trưởng duyệt món.
-
-Hỏi cả lớp một câu trước khi đi tiếp: nếu model quên hết sau mỗi lần gọi, thì trí nhớ của chatbot thực ra nằm ở đâu? Câu trả lời — nằm trong chương trình gửi lại lịch sử — là bước đầu tiên dẫn tới state.</aside>
-</section>
-
-<!-- ============ 3 · AGENT: DEFINITION ============ -->
-<section id="ag-definition" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 1 · Agent</p>
-<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Agent là gì? Chatbot đi theo kịch bản, agent tự quyết định</h2>
-</div>
-<div style="display:flex;gap:32px;align-items:center;background:#16202E;padding:22px 30px;border-left:5px solid #E8B34A;border-radius:12px">
-<div style="flex:1;display:flex;flex-direction:column;gap:8px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B34A">Định nghĩa · agent <span style="text-transform:none;letter-spacing:0;font-weight:400;font-style:italic;color:#8E9CAA">(AI agent, autonomous agent)</span></p>
-<p style="font-size:23px;line-height:1.45;color:#F6F6F2">Một <b>agent</b> là một hệ thống AI <b>tự quyết định cách hoàn thành nhiệm vụ</b>: nó quan sát tình huống, suy luận bước tiếp theo, dùng tool để thu thập thông tin, và điều chỉnh hành vi theo kết quả.</p>
-</div>
-<div style="display:flex;gap:8px;align-items:center;font-size:19px;color:#BFD0D8">
-<p style="background:#1E2B3C;padding:10px 14px;border-radius:10px;text-align:center"><b style="color:#F6F6F2">LLM</b><br><span style="font-size:15px">suy luận</span></p><p>+</p>
-<p style="background:#1E2B3C;padding:10px 14px;border-radius:10px;text-align:center"><b style="color:#F6F6F2">Tools</b><br><span style="font-size:15px">hành động</span></p><p>+</p>
-<p style="background:#1E2B3C;padding:10px 14px;border-radius:10px;text-align:center"><b style="color:#F6F6F2">State</b><br><span style="font-size:15px">bộ nhớ</span></p><p>+</p>
-<p style="background:#E8B34A;padding:10px 14px;border-radius:10px;text-align:center;color:#16202E"><b>Loop</b><br><span style="font-size:15px">điều khiển</span></p>
-</div>
-</div>
-<div style="display:flex;gap:18px;align-items:stretch">
-<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:20px 26px;border:1px solid #D9DBD4;border-top:5px solid #7E8A96;border-radius:12px">
-<div style="display:flex;gap:14px;align-items:center;color:#48515E"><svg class="ic"><use href="#i-headset"/></svg><h3 style="font-size:28px;font-weight:600;color:#16202E">Chatbot <span class="aka" style="font-size:19px">(chain cố định)</span></h3></div>
-<svg width="728" height="200" viewBox="0 0 728 200">
-  <circle cx="60" cy="90" r="40" fill="#EDEDE7"/><use href="#i-user" x="36" y="66" width="48" height="48" color="#48515E"/>
-  <text x="60" y="155" text-anchor="middle" font-size="18" fill="#48515E">câu hỏi</text>
-  <line x1="104" y1="90" x2="224" y2="90" stroke="#7E8A96" stroke-width="3" marker-end="url(#ah)"/>
-  <rect x="230" y="45" width="210" height="90" rx="12" fill="#48515E"/>
-  <text x="335" y="84" text-anchor="middle" font-size="24" font-weight="700" fill="#F6F6F2">LLM</text>
-  <text x="335" y="114" text-anchor="middle" font-size="16" fill="#D9DBD4">một prompt cố định</text>
-  <line x1="444" y1="90" x2="530" y2="90" stroke="#7E8A96" stroke-width="3" marker-end="url(#ah)"/>
-  <rect x="536" y="55" width="180" height="70" rx="35" fill="#FFFFFF" stroke="#7E8A96" stroke-width="2"/>
-  <text x="626" y="97" text-anchor="middle" font-size="20" font-weight="600">trả lời</text>
-  <line x1="20" y1="180" x2="708" y2="180" stroke="#D9DBD4" stroke-width="2"/>
-  <text x="364" y="174" text-anchor="middle" font-size="17" font-style="italic" fill="#7E8A96">một lượt, lần nào cũng cùng một đường</text>
-</svg>
-<p style="font-size:20px;line-height:1.4;color:#48515E;font-style:italic">Như tổng đài viên đọc kịch bản: hỏi A → trả lời B.</p>
-<ul style="font-size:20px;line-height:1.4;color:#48515E;padding-left:26px">
-<li>Luồng cố định: <b style="color:#16202E">Input → LLM → Output</b></li>
-<li>Không ra quyết định, không dùng tool bên ngoài</li>
-<li>Hợp với hội thoại đơn giản, FAQ</li>
-</ul>
-</div>
-<div style="width:52px;align-self:center;display:flex;align-items:center;justify-content:center;height:52px;border-radius:50%;background:#16202E;color:#E8B34A;font-size:20px;font-weight:700">VS</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:20px 26px;border:1px solid #D9DBD4;border-top:5px solid #E8B34A;border-radius:12px">
-<div style="display:flex;gap:14px;align-items:center;color:#1C6B72"><svg class="ic"><use href="#i-agent"/></svg><h3 style="font-size:28px;font-weight:600;color:#16202E">Agent <span class="aka" style="font-size:19px">(luồng linh hoạt)</span></h3></div>
-<svg width="728" height="200" viewBox="0 0 728 200">
-  <circle cx="46" cy="80" r="36" fill="#EDEDE7"/><use href="#i-user" x="24" y="58" width="44" height="44" color="#48515E"/>
-  <text x="46" y="140" text-anchor="middle" font-size="18" fill="#48515E">mục tiêu</text>
-  <line x1="86" y1="80" x2="164" y2="80" stroke="#7E8A96" stroke-width="3" marker-end="url(#ah)"/>
-  <rect x="170" y="30" width="200" height="100" rx="12" fill="#16202E"/>
-  <text x="270" y="66" text-anchor="middle" font-size="15" font-weight="700" letter-spacing="3" fill="#E8B34A">NGHĨ</text>
-  <text x="270" y="96" text-anchor="middle" font-size="18" fill="#F6F6F2">LLM quyết định</text>
-  <text x="270" y="118" text-anchor="middle" font-size="18" fill="#F6F6F2">bước tiếp theo</text>
-  <line x1="374" y1="60" x2="484" y2="60" stroke="#1C6B72" stroke-width="3" marker-end="url(#ah-t)"/>
-  <text x="429" y="50" text-anchor="middle" font-size="16" font-weight="700" fill="#1C6B72">làm</text>
-  <line x1="488" y1="104" x2="378" y2="104" stroke="#E8B34A" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#ah-a)"/>
-  <text x="433" y="128" text-anchor="middle" font-size="16" font-weight="700" fill="#6B4A0C">quan sát</text>
-  <rect x="490" y="22" width="228" height="112" rx="12" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2"/>
-  <use href="#i-search" x="506" y="40" width="40" height="40" color="#1C6B72"/>
-  <use href="#i-db" x="584" y="40" width="40" height="40" color="#1C6B72"/>
-  <use href="#i-calc" x="662" y="40" width="40" height="40" color="#1C6B72"/>
-  <text x="604" y="112" text-anchor="middle" font-size="16" fill="#48515E">tìm kiếm, database, máy tính</text>
-  <line x1="270" y1="134" x2="270" y2="152" stroke="#7E8A96" stroke-width="3" marker-end="url(#ah)"/>
-  <rect x="200" y="156" width="140" height="40" rx="20" fill="#1C6B72"/>
-  <text x="270" y="182" text-anchor="middle" font-size="18" font-weight="600" fill="#FFFFFF">trả lời</text>
-  <text x="604" y="178" text-anchor="middle" font-size="17" font-style="italic" fill="#1C6B72">lặp tới khi đủ thông tin</text>
-</svg>
-<p style="font-size:20px;line-height:1.4;color:#48515E;font-style:italic">Như một trợ lý giỏi: “Mình cần làm gì để trả lời được câu này?”</p>
-<ul style="font-size:20px;line-height:1.4;color:#48515E;padding-left:26px">
-<li>Luồng <b style="color:#16202E">quyết định lúc chạy</b></li>
-<li>Gọi tool: tìm kiếm, tính toán, API</li>
-<li>Vòng lặp: <b style="color:#16202E">nghĩ → làm → quan sát</b>; hợp với tác vụ nhiều bước</li>
-</ul>
-</div>
-</div>
-<aside>Bắt đầu với định nghĩa trong dải tối. Agent là một hệ thống AI tự quyết định cách hoàn thành nhiệm vụ, thay vì đi theo một kịch bản cố định. Nó quan sát, suy luận bước tiếp theo, dùng tool, và điều chỉnh theo những gì tìm được. Bốn chip bên phải là một công thức dễ nhớ: agent là LLM để suy luận, cộng tool để hành động, cộng state để ghi nhớ, cộng loop để điều khiển. Bỏ bất kỳ phần nào là ta quay về một thứ đơn giản hơn.
-
-Rồi so sánh hai hình. Chatbot chỉ có một lượt: câu hỏi đi vào một prompt cố định và câu trả lời đi ra — lần nào cũng cùng một đường. Hình ảnh của chương 4 là tổng đài viên đọc kịch bản: người dùng hỏi A thì bot trả lời B.
-
-Agent là một vòng lặp. LLM nghĩ xem mình cần gì, hành động bằng cách gọi tool — tìm kiếm, database, máy tính — quan sát kết quả, rồi nghĩ tiếp. Chỉ khi đủ thông tin nó mới rời vòng lặp và trả lời. Hình ảnh của chương 4 là một trợ lý giỏi luôn hỏi trước: mình cần làm gì để trả lời được câu này?
-
-Hỏi cả lớp: trong dự án của chính bạn, yêu cầu nào là yêu cầu kiểu chatbot, và yêu cầu nào thật sự cần vòng lặp? Hai slide tiếp theo cho công cụ để trả lời.</aside>
-</section>
-
-<!-- ============ 4 · AGENT: CHAIN VS STATE MACHINE ============ -->
-<section id="ag-chain-graph" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 1 · Agent</p>
-<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Vì sao LangGraph: từ chain tới state machine</h2>
-</div>
-<div style="display:flex;gap:24px;align-items:stretch">
-<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:20px 26px;border:1px solid #D9DBD4;border-top:5px solid #7E8A96;border-radius:12px">
-<h3 style="font-size:28px;font-weight:600">Chain <span class="aka" style="font-size:19px">(LangChain, pipeline tuyến tính)</span></h3>
-<p style="font-size:20px;line-height:1.4;color:#48515E">Một <b style="color:#16202E">chuỗi cố định</b> các bước: output của bước này là input của bước sau.</p>
-<svg width="760" height="210" viewBox="0 0 760 210">
-  <g font-size="19" font-weight="600" text-anchor="middle">
-    <rect x="0" y="40" width="150" height="72" rx="10" fill="#EDEDE7" stroke="#7E8A96"/><text x="75" y="72">A</text><text x="75" y="96" font-size="15" font-weight="400" fill="#48515E">retrieve</text>
-    <rect x="203" y="40" width="150" height="72" rx="10" fill="#EDEDE7" stroke="#7E8A96"/><text x="278" y="72">B</text><text x="278" y="96" font-size="15" font-weight="400" fill="#48515E">dựng prompt</text>
-    <rect x="406" y="40" width="150" height="72" rx="10" fill="#EDEDE7" stroke="#7E8A96"/><text x="481" y="72">C</text><text x="481" y="96" font-size="15" font-weight="400" fill="#48515E">gọi LLM</text>
-    <rect x="609" y="40" width="150" height="72" rx="10" fill="#48515E"/><text x="684" y="72" fill="#F6F6F2">D</text><text x="684" y="96" font-size="15" font-weight="400" fill="#D9DBD4">định dạng output</text>
-  </g>
-  <g stroke="#7E8A96" stroke-width="3"><line x1="152" y1="76" x2="198" y2="76" marker-end="url(#ah)"/><line x1="355" y1="76" x2="401" y2="76" marker-end="url(#ah)"/><line x1="558" y1="76" x2="604" y2="76" marker-end="url(#ah)"/></g>
-  <path d="M684 116 V160 H278 V122" fill="none" stroke="#A3302A" stroke-width="2.5" stroke-dasharray="7 6" opacity=".7"/>
-  <circle cx="481" cy="160" r="15" fill="#FFFFFF" stroke="#A3302A" stroke-width="2.5"/><path d="M474 153l14 14M488 153l-14 14" stroke="#A3302A" stroke-width="2.5"/>
-  <text x="380" y="200" text-anchor="middle" font-size="18" font-style="italic" fill="#A3302A">không quay lui, không rẽ nhánh, không nhớ giữa các lần chạy</text>
-  <text x="380" y="22" text-anchor="middle" font-size="17" fill="#7E8A96">luôn A → B → C → D</text>
-</svg>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:20px 26px;border:1px solid #D9DBD4;border-top:5px solid #E8B34A;border-radius:12px">
-<h3 style="font-size:28px;font-weight:600">State machine <span class="aka" style="font-size:19px">(LangGraph, stateful graph)</span></h3>
-<p style="font-size:20px;line-height:1.4;color:#48515E">Các bước (<b style="color:#16202E">nodes</b>) nối bằng <b style="color:#16202E">edges</b> có thể rẽ nhánh và lặp, trên một <b style="color:#16202E">shared state</b>.</p>
-<svg width="760" height="210" viewBox="0 0 760 210">
-  <rect x="0" y="0" width="760" height="30" rx="8" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="1.5"/>
-  <text x="14" y="21" font-size="15" font-weight="700" letter-spacing="2" fill="#6B4A0C">SHARED STATE</text><text x="166" y="21" font-size="16" class="mono" fill="#16202E">{ messages, results, draft }</text>
-  <g stroke="#B08A3E" stroke-width="1.5" stroke-dasharray="3 4"><line x1="200" y1="32" x2="200" y2="58"/><line x1="540" y1="32" x2="540" y2="58"/><line x1="380" y1="32" x2="380" y2="62"/></g>
-  <rect x="0" y="68" width="96" height="40" rx="20" fill="#EDEDE7"/><text x="48" y="94" text-anchor="middle" font-size="16" font-weight="700">START</text>
-  <rect x="130" y="58" width="140" height="60" rx="10" fill="#16202E"/><text x="200" y="94" text-anchor="middle" font-size="19" font-weight="600" fill="#F6F6F2">suy luận</text>
-  <polygon points="380,48 440,88 380,128 320,88" fill="#FFFFFF" stroke="#16202E" stroke-width="2"/><text x="380" y="94" text-anchor="middle" font-size="16" font-weight="600">đủ chưa?</text>
-  <rect x="490" y="58" width="130" height="60" rx="10" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2"/><text x="555" y="94" text-anchor="middle" font-size="19" font-weight="600">trả lời</text>
-  <rect x="660" y="68" width="100" height="40" rx="20" fill="#1C6B72"/><text x="710" y="94" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">END</text>
-  <rect x="310" y="152" width="140" height="50" rx="10" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2"/><text x="380" y="183" text-anchor="middle" font-size="19" font-weight="600">tìm kiếm</text>
-  <g stroke="#48515E" stroke-width="3" fill="none"><line x1="98" y1="88" x2="125" y2="88" marker-end="url(#ah)"/><line x1="272" y1="88" x2="314" y2="88" marker-end="url(#ah)"/><line x1="442" y1="88" x2="485" y2="88" marker-end="url(#ah)"/><line x1="622" y1="88" x2="655" y2="88" marker-end="url(#ah)"/><line x1="380" y1="130" x2="380" y2="147" marker-end="url(#ah)"/></g>
-  <path d="M308 177 H200 V124" fill="none" stroke="#1C6B72" stroke-width="3" marker-end="url(#ah-t)"/>
-  <g font-size="16" font-weight="700"><text x="452" y="80" fill="#1C6B72">có</text><text x="390" y="145" fill="#48515E">không</text><text x="210" y="168" fill="#1C6B72">quay lại</text></g>
-</svg>
-</div>
-</div>
-<table style="font-size:20px;line-height:1.35;background:#FFFFFF;border:1px solid #D9DBD4;border-radius:12px">
-<tr style="background:#16202E;color:#F6F6F2"><th style="padding:12px 22px;width:300px;border-bottom:none">Khía cạnh</th><th style="padding:12px 22px;border-bottom:none">Chain (LangChain)</th><th style="padding:12px 22px;border-bottom:none;color:#E8B34A">State machine (LangGraph)</th></tr>
-<tr><td style="padding:11px 22px;font-weight:600">Luồng <span class="aka">(control flow)</span></td><td style="padding:11px 22px;color:#48515E">Cố định A → B → C → D</td><td style="padding:11px 22px">Chọn lúc chạy bởi edge và điều kiện</td></tr>
-<tr><td style="padding:11px 22px;font-weight:600">Rẽ nhánh và lặp</td><td style="padding:11px 22px;color:#48515E">Khó: không nhảy, không quay lui</td><td style="padding:11px 22px"><b>Quay lại</b> một bước trước đó, <b>nhảy</b> theo điều kiện</td></tr>
-<tr><td style="padding:11px 22px;font-weight:600">State <span class="aka">(bộ nhớ)</span></td><td style="padding:11px 22px;color:#48515E">Chỉ được truyền từ bước này sang bước kia</td><td style="padding:11px 22px"><b>Được giữ</b> qua mọi bước, có thể lưu và chạy tiếp</td></tr>
-<tr><td style="padding:11px 22px;font-weight:600">Phù hợp cho</td><td style="padding:11px 22px;color:#48515E">Dịch, tóm tắt, trích xuất</td><td style="padding:11px 22px">Tác vụ nhiều bước có quyết định và tool</td></tr>
-</table>
-<aside>Chương 4 giải thích vì sao khoá học dùng LangGraph bằng một phép so sánh: chain đối với state machine.
-
-Chain — ý tưởng cơ bản của LangChain — là một chuỗi bước cố định: A, rồi B, rồi C, rồi D, trong đó output của bước này thành input của bước sau. Cách này lý tưởng khi công việc luôn diễn ra theo cùng một thứ tự. Mũi tên đứt nét màu đỏ cho thấy điều chain không làm được: nó không quay lại bước trước, không rẽ nhánh, và không nhớ gì giữa các bước ngoài những gì được truyền theo.
-
-LangGraph được xây trên LangChain, nhưng mô hình hoá ứng dụng thành một state machine. Các bước là node, nối với nhau bằng edge. Một edge có thể có điều kiện — hình thoi — và một edge có thể trỏ ngược lại, tạo thành vòng lặp. Mọi node đọc và ghi vào một shared state duy nhất, là dải ở trên cùng.
-
-Bảng tóm lại ba khả năng mà chương 4 nêu: agent có thể quay lại một bước trước, nhảy sang bước khác tuỳ điều kiện, và giữ state qua nhiều bước. Đây chính là những khả năng agent cần, và cũng chính là thứ chain thiếu.
-
-Đừng trình bày theo kiểu "graph thì tốt hơn". Dòng cuối mới quan trọng: với việc dịch hay tóm tắt, chain đơn giản hơn nên tốt hơn. Slide tiếp theo nói rõ quy tắc đó.</aside>
-</section>
-
-<!-- ============ 5 · AGENT: WHEN TO USE ============ -->
-<section id="ag-when" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 1 · Agent</p>
-<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Khi nào nên dùng agent?</h2>
-</div>
-<div style="display:flex;gap:34px;align-items:center;background:#E8B34A;padding:26px 34px;border-radius:14px;box-shadow:0 8px 0 #C9963A">
-<div style="width:110px;height:110px;flex:none;border-radius:50%;background:#16202E;display:flex;align-items:center;justify-content:center;color:#E8B34A"><svg style="width:66px;height:66px"><use href="#i-bulb"/></svg></div>
-<div style="flex:1;display:flex;flex-direction:column;gap:12px">
-<p style="font-size:18px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#16202E">Mẹo · quy tắc cần nhớ của chương này</p>
-<p style="font-family:'Lora', Georgia, serif;font-size:40px;font-weight:600;line-height:1.15;color:#16202E">Không phải ứng dụng AI nào cũng cần agent.</p>
-<p style="font-size:22px;line-height:1.4;color:#16202E">Với tác vụ đơn giản — dịch một đoạn văn, tóm tắt một bài báo — một <b>chain, hoặc chỉ một lần gọi LLM</b>là đủ. Chỉ cần agent khi:</p>
-<div style="display:flex;gap:14px">
-<p style="flex:1;background:#16202E;color:#F6F6F2;padding:12px 18px;border-radius:10px;font-size:21px;font-weight:600"><span style="color:#E8B34A">1 ·</span> tác vụ có <u>nhiều bước</u></p>
-<p style="flex:1;background:#16202E;color:#F6F6F2;padding:12px 18px;border-radius:10px;font-size:21px;font-weight:600"><span style="color:#E8B34A">2 ·</span> quyết định được đưa ra <u>lúc chạy</u></p>
-<p style="flex:1;background:#16202E;color:#F6F6F2;padding:12px 18px;border-radius:10px;font-size:21px;font-weight:600"><span style="color:#E8B34A">3 ·</span> <u>tool bên ngoài</u> là cần thiết</p>
-</div>
-</div>
-</div>
-<div style="display:flex;gap:24px;align-items:stretch">
-<div style="flex:46;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:20px 26px;border:1px solid #D9DBD4;border-radius:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1C6B72">Chọn mức đơn giản nhất mà vẫn chạy được</p>
-<svg width="700" height="196" viewBox="0 0 700 196">
-  <defs><linearGradient id="g-cost" x1="0" x2="1"><stop offset="0" stop-color="#E7F0F1"/><stop offset="1" stop-color="#E8B34A"/></linearGradient></defs>
-  <rect x="0" y="150" width="680" height="16" rx="8" fill="url(#g-cost)"/>
-  <path d="M680 146 L700 158 L680 170 z" fill="#E8B34A"/>
-  <text x="0" y="190" font-size="16" fill="#7E8A96">đơn giản hơn, rẻ hơn, dễ đoán</text>
-  <text x="700" y="190" text-anchor="end" font-size="16" fill="#6B4A0C">linh hoạt, tốn hơn, khó test hơn</text>
-  <g text-anchor="middle">
-    <rect x="0" y="0" width="200" height="126" rx="12" fill="#E7F0F1" stroke="#1C6B72"/>
-    <text x="100" y="34" font-size="21" font-weight="700">Gọi LLM trực tiếp</text><text x="100" y="66" font-size="16" fill="#48515E">một prompt, một câu trả lời</text><text x="100" y="100" font-size="16" font-style="italic" fill="#1C6B72">“Dịch đoạn này”</text>
-    <rect x="240" y="0" width="200" height="126" rx="12" fill="#FFFFFF" stroke="#7E8A96"/>
-    <text x="340" y="34" font-size="21" font-weight="700">Chain</text><text x="340" y="66" font-size="16" fill="#48515E">các bước cố định theo thứ tự</text><text x="340" y="100" font-size="16" font-style="italic" fill="#1C6B72">“Truy xuất, rồi trả lời”</text>
-    <rect x="480" y="0" width="200" height="126" rx="12" fill="#16202E"/>
-    <text x="580" y="34" font-size="21" font-weight="700" fill="#E8B34A">Agent</text><text x="580" y="66" font-size="16" fill="#BFD0D8">tự quyết, lặp, dùng tool</text><text x="580" y="100" font-size="16" font-style="italic" fill="#F6F6F2">“Nghiên cứu và báo cáo”</text>
-  </g>
-  <g stroke="#7E8A96" stroke-width="2.5"><line x1="202" y1="63" x2="236" y2="63" marker-end="url(#ah)"/><line x1="442" y1="63" x2="476" y2="63" marker-end="url(#ah)"/></g>
-</svg>
-<p style="font-size:19px;line-height:1.4;color:#48515E"><b style="color:#16202E">Ví dụ tác vụ cho agent:</b> một trợ lý nghiên cứu (1) phân tích câu hỏi, (2) tìm bài báo, (3) tóm tắt từng bài, (4) so sánh, (5) viết báo cáo.</p>
-</div>
-<div style="flex:54;display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:20px 26px;border:1px solid #D9DBD4;border-radius:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1C6B72">Năm dấu hiệu cho thấy tác vụ cần agent</p>
-<ul style="list-style:none;padding-left:0;font-size:20px;line-height:1.38;color:#48515E;display:flex;flex-direction:column;gap:4px">
-<li><b style="color:#16202E">Nhiều bước</b> <span class="aka">(tuần tự hoặc song song)</span>: có vài bước xử lý</li>
-<li><b style="color:#16202E">Ra quyết định</b> <span class="aka">(lựa chọn)</span>: chọn giữa các hành động khác nhau</li>
-<li><b style="color:#16202E">Dùng tool</b> <span class="aka">(hệ thống bên ngoài)</span>: API, database, tìm kiếm</li>
-<li><b style="color:#16202E">Vòng phản hồi</b> <span class="aka">(lặp)</span>: kết quả bước này làm thay đổi bước sau</li>
-<li><b style="color:#16202E">Non-deterministic</b> <span class="aka">(mở)</span>: không biết trước đường đi</li>
-</ul>
-<p style="font-size:18px;line-height:1.4;color:#7E8A96">Không có dấu hiệu nào? Dùng chain. Chỉ cần định tuyến? Xem phần 12.</p>
-</div>
-</div>
-<aside>Đây là slide cần đi chậm. Chương 4 đánh dấu nó là mẹo, và đây là lời khuyên thực tế nhất của chương: không phải ứng dụng AI nào cũng cần agent.
-
-Đọc to khung màu vàng. Nếu tác vụ đơn giản — dịch một đoạn văn, tóm tắt một bài báo — thì một chain, hoặc chỉ một lần gọi LLM, là đủ. Agent chỉ trở nên cần thiết khi cả ba điều sau đều đúng: tác vụ có nhiều bước, phải ra quyết định trong lúc chạy, và cần tool bên ngoài.
-
-Hình bên trái biến điều này thành một dải phổ. Đi sang phải thì được linh hoạt, nhưng phải trả bằng tiền, độ trễ và tính dễ đoán: nhiều lần gọi LLM hơn, nhiều đường cần test hơn, nhiều cách để hỏng hơn. Thói quen của người làm kỹ thuật là chọn mức đơn giản nhất mà vẫn chạy được, và chỉ dịch sang phải khi có yêu cầu buộc phải làm vậy.
-
-Thẻ bên phải là danh sách kiểm dài hơn của chương 4 với năm dấu hiệu: nhiều bước, ra quyết định, dùng tool, vòng phản hồi trong đó kết quả này thay đổi bước sau, và đường đi không biết trước. Trợ lý nghiên cứu ở góc dưới bên trái có đủ cả năm, nên chương dùng nó làm ví dụ hoàn hảo cho một tác vụ agent.
-
-Câu hỏi mentor cho từng đội: dự án của bạn thật sự có những dấu hiệu nào trong năm cái này? Nếu câu trả lời thành thật là không có, kiến trúc đúng là chain — và đó là một quyết định tốt, không phải một lựa chọn kém hơn. Phần 12 quay lại chuyện này với các case thật của các đội.</aside>
-</section>
-
-<!-- ============ 6 · AGENT: ANATOMY ============ -->
-<section id="ag-anatomy" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 1 · Agent</p>
-<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Giải phẫu một LangGraph agent: state, node, edge</h2>
-</div>
-<div style="display:flex;gap:34px;align-items:flex-start">
-<svg width="1040" height="560" viewBox="0 0 1040 560">
-  <path d="M680 66 V24 H235 V180" fill="none" stroke="#1C6B72" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#ah-t)"/>
-  <text x="458" y="16" text-anchor="middle" font-size="18" font-weight="600" fill="#1C6B72">quay lại (cycle): tìm lại nếu cần</text>
-  <rect x="0" y="204" width="100" height="48" rx="24" fill="#EDEDE7"/><text x="50" y="235" text-anchor="middle" font-size="18" font-weight="700">START</text>
-  <rect x="140" y="184" width="190" height="88" rx="12" fill="#16202E"/>
-  <text x="235" y="218" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="3" fill="#E8B34A">NODE</text>
-  <text x="235" y="250" text-anchor="middle" font-size="22" font-weight="600" fill="#F6F6F2">analyze</text>
-  <polygon points="450,166 532,228 450,290 368,228" fill="#FFFFFF" stroke="#16202E" stroke-width="2.5"/>
-  <text x="450" y="224" text-anchor="middle" font-size="17" font-weight="700">route</text><text x="450" y="245" text-anchor="middle" font-size="15" fill="#48515E">(state)</text>
-  <rect x="590" y="66" width="180" height="80" rx="12" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2.5"/>
-  <text x="680" y="98" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="3" fill="#1C6B72">NODE</text><text x="680" y="128" text-anchor="middle" font-size="21" font-weight="600">search</text>
-  <rect x="590" y="310" width="180" height="80" rx="12" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2.5"/>
-  <text x="680" y="342" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="3" fill="#1C6B72">NODE</text><text x="680" y="372" text-anchor="middle" font-size="21" font-weight="600">calculate</text>
-  <rect x="830" y="188" width="180" height="80" rx="12" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2.5"/>
-  <text x="920" y="220" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="3" fill="#1C6B72">NODE</text><text x="920" y="250" text-anchor="middle" font-size="21" font-weight="600">answer</text>
-  <rect x="870" y="330" width="100" height="46" rx="23" fill="#1C6B72"/><text x="920" y="360" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">END</text>
-  <g stroke="#48515E" stroke-width="3" fill="none">
-    <line x1="102" y1="228" x2="134" y2="228" marker-end="url(#ah)"/>
-    <line x1="332" y1="228" x2="362" y2="228" marker-end="url(#ah)"/>
-    <line x1="920" y1="270" x2="920" y2="324" marker-end="url(#ah)"/>
-    <path d="M772 106 H920 V182" marker-end="url(#ah)"/>
-    <path d="M772 350 H850 V274" marker-end="url(#ah)"/>
-  </g>
-  <g stroke="#E8B34A" stroke-width="3" fill="none">
-    <path d="M450 164 V106 H584" marker-end="url(#ah-a)"/>
-    <path d="M450 292 V350 H584" marker-end="url(#ah-a)"/>
-    <line x1="534" y1="228" x2="824" y2="228" marker-end="url(#ah-a)"/>
-  </g>
-  <g font-size="16" font-weight="700" fill="#6B4A0C" class="mono"><text x="462" y="96">"search"</text><text x="462" y="372">"calculate"</text><text x="600" y="220">"answer"</text></g>
-  <rect x="0" y="440" width="1040" height="116" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="1.5"/>
-  <text x="24" y="474" font-size="17" font-weight="700" letter-spacing="3" fill="#6B4A0C">STATE · BỘ NHỚ CHUNG</text>
-  <text x="24" y="510" font-size="22" class="mono">{ query, search_results, answer, iteration }</text>
-  <text x="24" y="542" font-size="18" fill="#48515E">mọi node đọc toàn bộ state và chỉ trả về các field nó đã đổi</text>
-  <g stroke="#B08A3E" stroke-width="1.6" stroke-dasharray="4 5"><line x1="235" y1="274" x2="235" y2="438"/><line x1="680" y1="392" x2="680" y2="438"/><line x1="1000" y1="270" x2="1000" y2="438"/></g>
-</svg>
-<div style="flex:1;display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;flex-direction:column;gap:6px;background:#FFFFFF;padding:16px 22px;border:1px solid #D9DBD4;border-left:6px solid #6B4A0C;border-radius:12px">
-<p style="font-size:24px;font-weight:700">State <span class="aka" style="font-size:18px">(bộ nhớ chung)</span></p>
-<p style="font-size:20px;line-height:1.4;color:#48515E">Những gì agent <b style="color:#16202E">biết</b> tới lúc này: một bản ghi có kiểu mà mọi node đọc và cập nhật.</p>
-</div>
-<div style="display:flex;flex-direction:column;gap:6px;background:#FFFFFF;padding:16px 22px;border:1px solid #D9DBD4;border-left:6px solid #1C6B72;border-radius:12px">
-<p style="font-size:24px;font-weight:700">Node <span class="aka" style="font-size:18px">(bước, hàm)</span></p>
-<p style="font-size:20px;line-height:1.4;color:#48515E">Những gì agent <b style="color:#16202E">làm</b>: một hàm, một việc — gọi LLM, gọi tool, hoặc chạy một đoạn logic.</p>
-</div>
-<div style="display:flex;flex-direction:column;gap:6px;background:#FFFFFF;padding:16px 22px;border:1px solid #D9DBD4;border-left:6px solid #E8B34A;border-radius:12px">
-<p style="font-size:24px;font-weight:700">Edge <span class="aka" style="font-size:18px">(chuyển tiếp)</span></p>
-<p style="font-size:20px;line-height:1.4;color:#48515E">Điều gì xảy ra <b style="color:#16202E">tiếp theo</b>:</p>
-<p style="font-size:18px;line-height:1.5;color:#48515E"><span style="display:inline-block;width:34px;border-top:3px solid #48515E;vertical-align:middle"></span> trực tiếp · <span style="display:inline-block;width:34px;border-top:3px solid #E8B34A;vertical-align:middle"></span> có điều kiện · <span style="display:inline-block;width:34px;border-top:3px dashed #1C6B72;vertical-align:middle"></span> loop</p>
-</div>
-<div style="display:flex;flex-direction:column;gap:6px;background:#16202E;padding:16px 22px;border-radius:12px">
-<p style="font-size:20px;line-height:1.45;color:#BFD0D8"><b style="color:#E8B34A">Ví von:</b> state là một <b style="color:#F6F6F2">tấm bảng trắng</b>dùng chung, node là các <b style="color:#F6F6F2">người thợ</b>, edge là các <b style="color:#F6F6F2">quy tắc bàn giao</b>.</p>
-</div>
-</div>
-</div>
-<aside>Đây là bức tranh chung cho phần còn lại của chương. Mọi LangGraph agent, dù lớn đến đâu, đều làm từ ba thứ giống nhau.
-
-State, ở dưới cùng, là bộ nhớ chung của agent: một bản ghi có kiểu — ở đây gồm một query, kết quả tìm kiếm, câu trả lời và một bộ đếm. Đó là những gì agent biết tới lúc này. Các đường chấm cho thấy mọi node đều đọc nó và ghi ngược lại vào nó.
-
-Node là các hộp. Mỗi node là một bước, viết thành một hàm làm đúng một việc: phân tích câu hỏi, tìm kiếm, tính toán, viết câu trả lời. Node là những gì agent làm.
-
-Edge là các mũi tên, và chúng quyết định điều gì xảy ra tiếp theo. Mũi tên xám là edge trực tiếp: sau analyze thì luôn tới router. Các mũi tên vàng đi ra từ hình thoi: đó là conditional edge, và nhãn trên mỗi mũi tên là giá trị mà routing function trả về — "search", "calculate" hoặc "answer". Mũi tên đứt nét màu xanh là vòng lặp: sau khi tìm kiếm, agent có thể quay lại phân tích tiếp. Chính cái vòng này là thứ chain không diễn tả được.
-
-Phép ví von trong khung tối hữu ích cho người không lập trình: state là tấm bảng trắng giữa phòng, node là những người thợ đọc bảng, làm việc của mình rồi ghi kết quả lên bảng, còn edge là quy tắc ai làm tiếp theo.
-
-Phần 2, 3 và 4 đi qua lần lượt từng phần.</aside>
+Khung tối là bài kiểm tra nhanh nối sang bài tập 4.1: AGENT.md từ bài tập 1.4 là đầu vào của cả buổi. Đội nào chưa có AGENT.md thì cần hoàn thành bảng Job và Rules trước khi thiết kế graph — đừng để Claude tự đoán quy tắc.</aside>
 </section>
 
 <!-- ============ 6a · BASICS: READING LANGGRAPH CODE ============ -->
 <section id="lg-basics" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:96px 128px 100px;display:flex;flex-direction:column;gap:22px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 1 · Agent · cơ bản trước</p>
+<p class="eyebrow">Phần 1 · Nền · cơ bản trước</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:54px;font-weight:600;line-height:1.1">Đọc code LangGraph: năm ý Python, năm lệnh gọi, một lần chạy</h2>
 </div>
 <div style="display:flex;gap:24px;align-items:stretch">
@@ -827,7 +430,7 @@ agent = graph.<span class="h">compile</span>()              <span class="c"># 4 
 <div style="display:flex;gap:24px;align-items:center;background:#16202E;padding:14px 28px;border-left:5px solid #E8B34A;border-radius:12px">
 <p style="font-size:19px;line-height:1.4;color:#BFD0D8"><b style="color:#E8B34A">Đọc mọi graph theo thứ tự:</b> <span style="color:#F6F6F2">state</span> (nó biết gì) → <span style="color:#F6F6F2">nodes</span> (nó làm gì) → <span style="color:#F6F6F2">edges</span> (gì tiếp theo) → <span style="color:#F6F6F2">dừng ở đâu</span>. Chạy <code style="color:#E8B34A">pytest tests/test_agents</code> để xem graph template chạy.</p>
 </div>
-<aside>Slide này khép lại phần 1 bằng cách biến phần giải phẫu thành code mà người mới cũng đọc được. Nó dùng chính graph nhỏ đã có sẵn trong repo này, ở src/agents/graph.py, để người học mở file thật ngay cạnh slide.
+<aside>Slide này khép lại phần 1 bằng cách biến phần giải phẫu state, node, edge của buổi 3 (slide 47) thành code mà người mới cũng đọc được. Nó dùng chính graph nhỏ đã có sẵn trong repo này, ở src/agents/graph.py, để người học mở file thật ngay cạnh slide.
 
 Thẻ bên trái liệt kê năm ý Python mà cả chương dựa vào. Dict chứa các giá trị có tên, và state chính là một dict. TypedDict là một dict có key và kiểu được khai báo trước — đó là cách viết schema của state. Node đơn giản là một hàm nhận state và trả về một dict chỉ gồm các field nó đã thay đổi. Dòng @tool đặt trên một hàm là decorator; nó biến hàm đó thành tool mà model có thể yêu cầu gọi. Còn async cùng await cho phép một node chờ một lệnh gọi chậm như LLM mà không chặn người dùng khác. Người mới học Python nên nhờ Claude cho một ví dụ năm dòng cho từng ý rồi chạy thử — mười phút rất đáng.
 
@@ -841,7 +444,7 @@ Dải tối là thứ tự đọc nên dùng cho mọi graph trong chương này
 <!-- ============ 7 · STATE: DEFINITION ============ -->
 <section id="state-def" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 2 · State</p>
+<p class="eyebrow">Phần 2 · Dựng graph · 2.1 State</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">State: bộ nhớ của agent</h2>
 </div>
 <div style="display:flex;gap:24px;align-items:stretch">
@@ -895,7 +498,7 @@ Dải tối là thứ tự đọc nên dùng cho mọi graph trong chương này
 </div>
 <aside>Chương 4 gọi state là khái niệm quan trọng nhất trong LangGraph, nên hãy dành thời gian cho nó. Định nghĩa tổng quan nằm trong khung tối: state là bộ nhớ làm việc của agent — một bản ghi dùng chung chứa mọi thứ agent biết trong một lần chạy. Mọi node đọc từ nó, và ghi ngược lại khi làm xong.
 
-Năm tính chất đáng gọi tên, vì cái nào cũng sẽ quay lại. Nó dùng chung: mọi node thấy cùng một bản ghi. Nó có kiểu: mỗi field có tên và kiểu. Cập nhật là từng phần: node chỉ trả về các field nó đã thay đổi. Quy tắc gộp, gọi là reducer, quyết định một cập nhật sẽ ghi đè lên field hay nối thêm vào — đó là nội dung slide sau nữa. Và nó lưu được: một checkpointer có thể lưu nó sau mỗi bước, điều mà phần 12 dùng để chạy tiếp một phiên.
+Năm tính chất đáng gọi tên, vì cái nào cũng sẽ quay lại. Nó dùng chung: mọi node thấy cùng một bản ghi. Nó có kiểu: mỗi field có tên và kiểu. Cập nhật là từng phần: node chỉ trả về các field nó đã thay đổi. Quy tắc gộp, gọi là reducer, quyết định một cập nhật sẽ ghi đè lên field hay nối thêm vào — đó là nội dung slide sau nữa. Và nó lưu được: một checkpointer có thể lưu nó sau mỗi bước, điều mà mục 5.1 dùng để chạy tiếp một phiên.
 
 Một câu hỏi hay gặp là state có thể là một class Python không. Có. LangGraph nhận ba cách khai báo: TypedDict, là mặc định và là cách chương 4 dùng; dataclass, thêm được giá trị mặc định; và một model Pydantic, kiểm tra giá trị lúc chạy nhưng đổi lại chậm hơn một chút. Với TypedDict, class chỉ là schema — lúc chạy state vẫn là một dictionary bình thường.
 
@@ -905,7 +508,7 @@ Dải ở dưới cho thấy state lớn dần trong một lần chạy câu h�
 <!-- ============ 8 · STATE: TYPEDDICT SCHEMA ============ -->
 <section id="state-schema" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 2 · State</p>
+<p class="eyebrow">Phần 2 · Dựng graph · 2.1 State</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">TypedDict: field, field tuỳ chọn, quy tắc thiết kế</h2>
 </div>
 <div style="display:flex;gap:28px;align-items:stretch">
@@ -963,7 +566,7 @@ Kết bằng bốn quy tắc thiết kế của chương 4: chỉ lưu những g
 <!-- ============ 9 · STATE: REDUCERS + MESSAGESSTATE ============ -->
 <section id="state-reducer" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 2 · State</p>
+<p class="eyebrow">Phần 2 · Dựng graph · 2.1 State</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Reducer: một cập nhật được gộp vào state thế nào</h2>
 </div>
 <p style="font-size:23px;line-height:1.45;color:#16202E;background:#FFFFFF;border:1px solid #D9DBD4;border-left:5px solid #E8B34A;border-radius:12px;padding:16px 26px">A <b>reducer</b> <span class="aka">(quy tắc gộp)</span> quyết định giá trị mà node trả về <b>kết hợp với giá trị đang có trong state ra sao</b>. Mỗi field có một reducer; mặc định là <b>ghi đè</b>.</p>
@@ -1023,7 +626,7 @@ Thẻ đỏ là cảnh báo của chương 4, và cũng là lỗi state hay gặ
 <!-- ============ 10 · NODES: DEFINITION ============ -->
 <section id="node-def" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 3 · Node</p>
+<p class="eyebrow">Phần 2 · Dựng graph · 2.2 Node</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Node: các bước xử lý của agent</h2>
 </div>
 <div style="display:flex;gap:24px;align-items:stretch">
@@ -1084,7 +687,7 @@ Hai khối code so sánh bản đúng và bản sai. Node đúng đọc query b�
 <!-- ============ 11 · NODES: ASYNC + ERRORS ============ -->
 <section id="node-async" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 3 · Node</p>
+<p class="eyebrow">Phần 2 · Dựng graph · 2.2 Node</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Node sync và async, và xử lý lỗi</h2>
 </div>
 <div style="display:flex;gap:28px;align-items:stretch">
@@ -1155,13 +758,13 @@ Bắt đầu với định nghĩa trong hai thẻ nhỏ. Node đồng bộ làm 
 
 Quy tắc của chương 4 rất đơn giản: dùng async bất cứ khi nào node làm I/O — gọi LLM, HTTP API hay database. LangGraph hỗ trợ cả hai kiểu, nhưng async thường hiệu quả hơn cho agent gọi nhiều API. Trong code, khác biệt duy nhất là async def và await, cùng phương thức ainvoke của LangChain thay cho invoke. Việc CPU thuần như parse hay luật đơn giản có thể giữ đồng bộ.
 
-Bên phải là xử lý lỗi trong node. Nguyên tắc là graceful failure: bắt exception, trả về một field lỗi trong state, và để graph quyết định làm gì. Để ý node trả về một list kết quả rỗng kèm thông báo lỗi người đọc hiểu được. Hình nhỏ cho thấy lý do: edge tiếp theo đọc field lỗi và định tuyến tới thử lại, một node chuyên xử lý lỗi, hoặc một câu trả lời dựa trên những thông tin đã có. Phần 14 xây điều này thành ba lớp bảo vệ đầy đủ.</aside>
+Bên phải là xử lý lỗi trong node. Nguyên tắc là graceful failure: bắt exception, trả về một field lỗi trong state, và để graph quyết định làm gì. Để ý node trả về một list kết quả rỗng kèm thông báo lỗi người đọc hiểu được. Hình nhỏ cho thấy lý do: edge tiếp theo đọc field lỗi và định tuyến tới thử lại, một node chuyên xử lý lỗi, hoặc một câu trả lời dựa trên những thông tin đã có. Mục 4.3 xây điều này thành ba lớp bảo vệ đầy đủ.</aside>
 </section>
 
 <!-- ============ 12 · EDGES ============ -->
 <section id="edges" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 4 · Edge</p>
+<p class="eyebrow">Phần 2 · Dựng graph · 2.3 Edge</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Edge: thông tin chảy giữa các node thế nào</h2>
 </div>
 <p style="font-size:24px;line-height:1.45;color:#16202E;background:#FFFFFF;border:1px solid #D9DBD4;border-left:5px solid #E8B34A;border-radius:12px;padding:16px 26px">Một <b>edge</b> <span class="aka">(chuyển tiếp, kết nối)</span> cho graph biết <b>node nào chạy tiếp theo</b>. Nếu node là các trạm, thì edge là con đường nối giữa chúng.</p>
@@ -1225,7 +828,7 @@ Ba thẻ cho thấy code. Edge có hướng là một lệnh gọi add_edge vớ
 <!-- ============ 13 · EDGES: ROUTING FUNCTIONS ============ -->
 <section id="routing" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 4 · Edge</p>
+<p class="eyebrow">Phần 2 · Dựng graph · 2.3 Edge</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Routing function: quyết định bên trong conditional edge</h2>
 </div>
 <div style="display:flex;gap:28px;align-items:stretch">
@@ -1280,15 +883,15 @@ Hình cho thấy cơ chế trong bốn bước. State đi vào. Routing function
 
 Bên phải là hai ví dụ của chương 4. Ví dụ đầu định tuyến theo từ khoá trong câu hỏi tiếng Việt: "tính" hoặc "bao nhiêu" đi tới máy tính; "tìm" đi tới tìm kiếm; mọi thứ khác rơi xuống trả lời trực tiếp. Lệnh return cuối cùng đó là trường hợp mặc định.
 
-Ví dụ thứ hai là routing function quan trọng nhất của chương. Nó nhìn message cuối cùng của LLM. Nếu model yêu cầu gọi tool thì tới node tools; ngược lại model đã đủ thông tin, nên tới END. Đây là quyết định nằm ở trung tâm của pattern ReAct trong phần 6.
+Ví dụ thứ hai là routing function quan trọng nhất của chương. Nó nhìn message cuối cùng của LLM. Nếu model yêu cầu gọi tool thì tới node tools; ngược lại model đã đủ thông tin, nên tới END. Đây là quyết định nằm ở trung tâm của pattern ReAct trong mục 3.2.
 
-Routing function tốt thì ngắn, nhanh và deterministic: chúng đọc state, không gọi API, và cùng một state luôn cho cùng một đường. Điều đó cũng làm chúng thành phần dễ unit-test nhất của agent, như phần 15 sẽ cho thấy.</aside>
+Routing function tốt thì ngắn, nhanh và deterministic: chúng đọc state, không gọi API, và cùng một state luôn cho cùng một đường. Điều đó cũng làm chúng thành phần dễ unit-test nhất của agent, như mục 4.4 sẽ cho thấy.</aside>
 </section>
 
 <!-- ============ 13a · EXERCISE 4.1: BRIEF ============ -->
 <section id="ex41-brief" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:70px 128px 74px;display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;flex-direction:column;gap:10px">
-<p class="eyebrow ex">Bài tập 4.1 · Cơ bản · sau phần 1–4</p>
+<p class="eyebrow ex">Bài tập 4.1 · Cơ bản · sau phần 1 và 2</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:48px;font-weight:600;line-height:1.1">Từ flow AGENT.md tới thiết kế graph — và một khung chạy được</h2>
 </div>
 <div style="flex:1;display:flex;gap:24px;align-items:stretch">
@@ -1308,7 +911,7 @@ Routing function tốt thì ngắn, nhanh và deterministic: chúng đọc state
 <div class="card" style="border-left-color:#E8B34A">
 <p class="lb" style="color:#6B4A0C">② Input &amp; công cụ</p>
 <div class="inp" style="font-size:16px">
-<b>Kiến thức</b><span>cơ bản LLM · state, node, edge, routing function (phần 1–4) · Python <code>TypedDict</code>, hàm, <code>async</code> — tự học cùng Claude</span>
+<b>Kiến thức</b><span>cơ bản LLM · state, node, edge, routing function (phần 1 và 2) · Python <code>TypedDict</code>, hàm, <code>async</code> — tự học cùng Claude</span>
 <b>Tools</b><span>Claude Code (plan mode) · LangGraph · Mermaid · pytest</span>
 <b>Tệp</b><span><code class="path">AGENT.md</code> (BT 1.4) · <code class="path">src/agents/</code> template · <code class="path">tests/test_agents/</code></span>
 </div>
@@ -1374,7 +977,7 @@ Routing function tốt thì ngắn, nhanh và deterministic: chúng đọc state
 <p class="nt">Xong khi <code>pytest tests/test_agents</code> xanh: 3 đường — trả lời được, không có nguồn, từ chối bài tập tính điểm — đường nào cũng kết thúc ở <code>END</code>.</p>
 </div>
 </div>
-<aside>Bài tập 4.1 là bài cơ bản, áp dụng phần 1 đến 4. Nó nối tiếp đúng chỗ bài tập 1.4 dừng lại: AGENT.md đã có job, các quy tắc và một flow dạng hộp-và-mũi-tên cho mỗi năng lực. Giờ đội biến flow của năng lực A thành một bản thiết kế graph thật và một khung chạy được.
+<aside>Bài tập 4.1 là bài cơ bản, áp dụng phần 1 và 2. Nó nối tiếp đúng chỗ bài tập 1.4 dừng lại: AGENT.md đã có job, các quy tắc và một flow dạng hộp-và-mũi-tên cho mỗi năng lực. Giờ đội biến flow của năng lực A thành một bản thiết kế graph thật và một khung chạy được.
 
 Nhiệm vụ đi theo thứ tự đọc ở cuối phần 1: state, các node, các edge, và dừng ở đâu. Rồi tới khung: các node stub trả về dữ liệu cố định, để kiểm tra dây nối trước khi đụng tới LLM hay API key. Nhờ vậy bài đầu tiên rẻ và hoàn toàn deterministic.
 
@@ -1421,7 +1024,7 @@ Bước 1 là đọc trước khi viết. Claude giải thích template, và ng�
 
 Bước 2 được đánh dấu làm tay vì state là một quyết định thiết kế. Claude đề xuất từng field một; đội giữ lại ít field nhất mà flow cần. Bước 3 dùng plan mode để Claude trình bày graph trước khi viết code, và người học lần theo từng đường tới END trên giấy.
 
-Bước 4 dựng stub — các node trả về dữ liệu cố định — để graph chạy được mà không cần model nào. Bước 5 là trái tim của bài: mỗi giá trị trong bảng routes một test, cộng unit test cho từng routing function, mà phần 15 gọi là loại test rẻ và đáng giá nhất. Người học đọc từng assert và tự tay chạy pytest.
+Bước 4 dựng stub — các node trả về dữ liệu cố định — để graph chạy được mà không cần model nào. Bước 5 là trái tim của bài: mỗi giá trị trong bảng routes một test, cộng unit test cho từng routing function, mà mục 4.4 gọi là loại test rẻ và đáng giá nhất. Người học đọc từng assert và tự tay chạy pytest.
 
 Bước 6 khép vòng giữa thiết kế và code: LangGraph vẽ được graph đã compile thành Mermaid, và đội đặt nó cạnh bản vẽ của mình. Nếu hai bản khác nhau, một trong hai đang sai.</aside>
 </section>
@@ -1429,7 +1032,7 @@ Bước 6 khép vòng giữa thiết kế và code: LangGraph vẽ được grap
 <!-- ============ 14 · TOOLS: DEFINITION ============ -->
 <section id="tools-def" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 5 · Tool</p>
+<p class="eyebrow">Phần 3 · Agent hành động · 3.1 Tool</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Tool: cách agent tác động ra thế giới</h2>
 </div>
 <div style="display:flex;gap:24px;align-items:stretch">
@@ -1497,7 +1100,7 @@ Hình năm bước là phần quan trọng nhất của slide, vì nhiều ngư�
 <!-- ============ 15 · TOOLS: DOCSTRING, TYPE HINTS, ERRORS ============ -->
 <section id="tools-quality" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 5 · Tool</p>
+<p class="eyebrow">Phần 3 · Agent hành động · 3.1 Tool</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Viết tool tốt: docstring, type hint, xử lý lỗi</h2>
 </div>
 <div style="display:flex;gap:22px;align-items:stretch">
@@ -1573,7 +1176,7 @@ Hai cảnh báo là của chương 4. Không bao giờ dùng eval với input đ
 <!-- ============ 16 · REACT: LOOP ============ -->
 <section id="react-loop" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 6 · ReAct Pattern</p>
+<p class="eyebrow">Phần 3 · Agent hành động · 3.2 ReAct Pattern</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">ReAct: nghĩ, làm, quan sát — rồi lặp lại</h2>
 </div>
 <div style="display:flex;gap:30px;align-items:stretch">
@@ -1652,7 +1255,7 @@ Pattern này đến từ Yao và cộng sự, công bố tại ICLR 2023.</aside
 <!-- ============ 17 · REACT: GRAPH ============ -->
 <section id="react-graph" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 6 · ReAct Pattern</p>
+<p class="eyebrow">Phần 3 · Agent hành động · 3.2 ReAct Pattern</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Graph ReAct: hai node và một vòng lặp</h2>
 </div>
 <div style="display:flex;gap:28px;align-items:stretch">
@@ -1705,15 +1308,15 @@ app = graph.compile()</pre>
 
 Bên phải là hai cách dựng của chương 4. Cách A là create_react_agent dựng sẵn: một dòng, và nó dựng đúng graph này cho bạn — node agent, node tools và conditional edge. Đó là đường nhanh nhất tới một agent chạy được. Câu hỏi ví dụ hỏi GDP Việt Nam rồi GDP bình quân đầu người, cần một lần tìm kiếm rồi một phép tính: hai vòng lặp.
 
-Cách B tự viết cùng graph đó, là cách để hiểu nó. Gắn tool vào LLM, viết node agent, thêm ToolNode, nối START tới agent, thêm conditional edge dùng hàm should_continue ở phần 4, rồi tới dòng được tô sáng: một edge từ tools quay lại agent. Chương 4 chỉ vào đúng dòng đó là dòng tạo ra vòng lặp.
+Cách B tự viết cùng graph đó, là cách để hiểu nó. Gắn tool vào LLM, viết node agent, thêm ToolNode, nối START tới agent, thêm conditional edge dùng hàm should_continue ở mục 2.3, rồi tới dòng được tô sáng: một edge từ tools quay lại agent. Chương 4 chỉ vào đúng dòng đó là dòng tạo ra vòng lặp.
 
-Hỏi cả lớp: cái gì dừng vòng lặp này nếu model cứ đòi gọi tool mãi? Câu trả lời thật lòng lúc này là "chỉ có recursion limit" — phần 11 sẽ sửa chuyện đó.</aside>
+Hỏi cả lớp: cái gì dừng vòng lặp này nếu model cứ đòi gọi tool mãi? Câu trả lời thật lòng lúc này là "chỉ có recursion limit" — mục 4.2 sẽ sửa chuyện đó.</aside>
 </section>
 
 <!-- ============ 18 · GRAPH DESIGN: ARCHITECTURE ============ -->
 <section id="graph-arch" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 7 · Thiết kế Graph</p>
+<p class="eyebrow">Phần 3 · Agent hành động · 3.3 Thiết kế Graph</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Thiết kế một graph hoàn chỉnh: planning agent</h2>
 </div>
 <p style="font-size:24px;line-height:1.45;color:#16202E;background:#FFFFFF;border:1px solid #D9DBD4;border-left:5px solid #E8B34A;border-radius:12px;padding:16px 26px"><b>Thiết kế graph</b> <span class="aka">(kiến trúc agent)</span> nghĩa là quyết định <b>state</b>, các <b>nodes</b>, các <b>edges</b> và các <b>quy tắc dừng</b> trước khi viết code. Ví dụ: một agent phân tích câu hỏi, lên kế hoạch nghiên cứu, tìm kiếm, viết và tự review câu trả lời.</p>
@@ -1752,11 +1355,11 @@ Hỏi cả lớp: cái gì dừng vòng lặp này nếu model cứ đòi gọi 
 <p style="font-size:20px;line-height:1.45;color:#BFD0D8"><b style="color:#F6F6F2">1</b> state → <b style="color:#F6F6F2">2</b> các node, mỗi node một việc → <b style="color:#F6F6F2">3</b> edge tuyến tính → <b style="color:#F6F6F2">4</b> vòng lặp + quy tắc dừng</p>
 </div>
 </div>
-<aside>Phần 7 ghép mọi thứ lại thành ví dụ hoàn chỉnh của chương 4, planning agent. Bắt đầu với định nghĩa: thiết kế graph nghĩa là quyết định bốn thứ trước khi viết code — state, các node, các edge, và quy tắc dừng.
+<aside>Mục 3.3 ghép mọi thứ lại thành ví dụ hoàn chỉnh của chương 4, planning agent. Bắt đầu với định nghĩa: thiết kế graph nghĩa là quyết định bốn thứ trước khi viết code — state, các node, các edge, và quy tắc dừng.
 
 Đi theo hình từ trái sang phải. Analyze đọc câu hỏi và phân loại nó là factual, analytical hay creative. Plan nhờ LLM đưa ra ba tới năm truy vấn tìm kiếm. Research chạy các truy vấn đó. Synthesize viết bản nháp câu trả lời từ kết quả. Review nhờ LLM chấm bản nháp từ không tới một. Rồi tới hình thoi: nếu bản nháp đủ tốt, finalize biến nó thành message cuối và lượt chạy kết thúc.
 
-Mũi tên đứt nét màu đỏ là vòng lặp. Nếu điểm dưới 0.7 và chưa chạy đủ ba vòng, agent quay lại research. Để ý điều kiện đó chứa gì: một ngưỡng chất lượng và một giới hạn cứng số vòng. Điều kiện nào cũng kết thúc được vòng lặp — nên agent không thể chạy mãi kể cả khi reviewer không bao giờ hài lòng. Đó là lần xuất hiện đầu tiên của loop engineering, phần 11.
+Mũi tên đứt nét màu đỏ là vòng lặp. Nếu điểm dưới 0.7 và chưa chạy đủ ba vòng, agent quay lại research. Để ý điều kiện đó chứa gì: một ngưỡng chất lượng và một giới hạn cứng số vòng. Điều kiện nào cũng kết thúc được vòng lặp — nên agent không thể chạy mãi kể cả khi reviewer không bao giờ hài lòng. Đó là lần xuất hiện đầu tiên của loop engineering, mục 4.2.
 
 Dải màu be liệt kê các field của state. Hai trong số đó chỉ tồn tại để điều khiển vòng lặp: quality_score và iteration.
 
@@ -1766,7 +1369,7 @@ Khung tối là thứ tự thiết kế mà chương 4 khuyên dùng, và là l�
 <!-- ============ 19 · GRAPH DESIGN: CODE ============ -->
 <section id="graph-code" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 7 · Thiết kế Graph</p>
+<p class="eyebrow">Phần 3 · Agent hành động · 3.3 Thiết kế Graph</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Planning agent trong code</h2>
 </div>
 <div style="display:flex;gap:24px;align-items:flex-start">
@@ -1835,65 +1438,13 @@ Trái, dưới: routing function. Nó có hai lối ra — điểm chất lượ
 
 Phải: phần dựng graph. Sáu lệnh add_node, năm edge thường nối thành hàng, một conditional edge từ review, và edge cuối tới END. compile kiểm tra graph và trả về một app chạy được. So với hình ở slide trước: mỗi hộp một dòng code, mỗi mũi tên một dòng. Sự khớp một-một giữa sơ đồ và code đó là thứ làm graph dễ review.
 
-Ba điểm trong khung trắng là các câu hỏi review nên hỏi với graph của bất kỳ đội nào: mọi chỗ parse LLM có fallback chưa, mọi vòng lặp có nhiều hơn một lối ra chưa, và mọi conditional edge có thật sự dẫn tới các chỗ khác nhau không? Phần 12 cho xem một case thật mà điều cuối cùng không đúng.</aside>
-</section>
-
-<!-- ============ 20 · RAG: ARCHITECTURE ============ -->
-<section id="rag-arch" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
-<div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 8 · RAG</p>
-<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">RAG: trả lời từ tài liệu của chính bạn</h2>
-</div>
-<p style="font-size:23px;line-height:1.45;color:#16202E;background:#16202E;color:#F6F6F2;border-left:5px solid #E8B34A;border-radius:12px;padding:16px 26px"><b style="color:#E8B34A">RAG</b> <span style="font-style:italic;color:#8E9CAA">(Retrieval-Augmented Generation)</span> tìm các đoạn trong <b>tài liệu của bạn</b> liên quan tới câu hỏi và đưa chúng cho LLM, để nó trả lời <b>từ dữ liệu của bạn</b> thay vì chỉ từ những gì đã học lúc huấn luyện.</p>
-<svg width="1664" height="300" viewBox="0 0 1664 300">
-  <text x="0" y="20" font-size="16" font-weight="700" letter-spacing="2" fill="#6B4A0C">① INDEX · OFFLINE, MỘT LẦN</text>
-  <g text-anchor="middle">
-    <rect x="0" y="34" width="170" height="92" rx="12" fill="#FFFFFF" stroke="#7E8A96" stroke-width="2"/><use href="#i-doc" x="66" y="42" width="38" height="38" color="#48515E"/><text x="85" y="108" font-size="18" font-weight="600">tài liệu</text>
-    <rect x="230" y="34" width="190" height="92" rx="12" fill="#FFFFFF" stroke="#7E8A96" stroke-width="2"/>
-    <rect x="250" y="48" width="44" height="30" rx="4" fill="#E7F0F1" stroke="#1C6B72"/><rect x="303" y="48" width="44" height="30" rx="4" fill="#E7F0F1" stroke="#1C6B72"/><rect x="356" y="48" width="44" height="30" rx="4" fill="#E7F0F1" stroke="#1C6B72"/>
-    <text x="325" y="108" font-size="18" font-weight="600">cắt thành chunk</text>
-    <rect x="480" y="34" width="200" height="92" rx="12" fill="#16202E"/><text x="580" y="72" font-size="18" font-weight="600" fill="#F6F6F2">embedding</text><text x="580" y="98" font-size="18" font-weight="600" fill="#F6F6F2">model</text>
-    <rect x="740" y="34" width="210" height="92" rx="12" fill="#FFFFFF" stroke="#7E8A96" stroke-width="2"/><text x="845" y="74" font-size="16" class="mono" fill="#1C6B72">[0.12, -0.40, …]</text><text x="845" y="108" font-size="18" font-weight="600">mỗi chunk một vector</text>
-    <rect x="1010" y="34" width="200" height="92" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2.5"/><use href="#i-db" x="1092" y="40" width="36" height="36" color="#6B4A0C"/><text x="1110" y="106" font-size="18" font-weight="700" fill="#6B4A0C">vector store</text>
-  </g>
-  <g stroke="#7E8A96" stroke-width="3"><line x1="172" y1="80" x2="224" y2="80" marker-end="url(#ah)"/><line x1="422" y1="80" x2="474" y2="80" marker-end="url(#ah)"/><line x1="682" y1="80" x2="734" y2="80" marker-end="url(#ah)"/><line x1="952" y1="80" x2="1004" y2="80" marker-end="url(#ah)"/></g>
-  <text x="1250" y="74" font-size="18" font-style="italic" fill="#48515E">dựng một lần; cập nhật khi</text><text x="1250" y="98" font-size="18" font-style="italic" fill="#48515E">tài liệu thay đổi</text>
-  <text x="0" y="178" font-size="16" font-weight="700" letter-spacing="2" fill="#1C6B72">② TRUY XUẤT · MỖI CÂU HỎI</text>
-  <text x="1250" y="178" font-size="16" font-weight="700" letter-spacing="2" fill="#1C6B72">③ SINH CÂU TRẢ LỜI</text>
-  <g text-anchor="middle">
-    <rect x="0" y="194" width="170" height="92" rx="12" fill="#EDEDE7"/><use href="#i-user" x="68" y="200" width="34" height="34" color="#48515E"/><text x="85" y="266" font-size="18" font-weight="600">question</text>
-    <rect x="230" y="194" width="200" height="92" rx="12" fill="#16202E"/><text x="330" y="232" font-size="18" font-weight="600" fill="#F6F6F2">cùng embedding</text><text x="330" y="258" font-size="18" font-weight="600" fill="#F6F6F2">model</text>
-    <rect x="1010" y="194" width="200" height="92" rx="12" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2.5"/><use href="#i-search" x="1093" y="200" width="34" height="34" color="#1C6B72"/><text x="1110" y="256" font-size="18" font-weight="700">similarity search</text><text x="1110" y="278" font-size="15" fill="#48515E">các vector gần nhất</text>
-    <rect x="1250" y="194" width="170" height="92" rx="12" fill="#FFFFFF" stroke="#1C6B72" stroke-width="2"/><text x="1335" y="234" font-size="18" font-weight="700">top-k chunk</text><text x="1335" y="260" font-size="15" fill="#48515E">+ câu hỏi</text>
-    <rect x="1470" y="194" width="194" height="92" rx="12" fill="#1C6B72"/><text x="1567" y="234" font-size="19" font-weight="700" fill="#FFFFFF">LLM</text><text x="1567" y="262" font-size="16" fill="#E7F0F1">grounded answer</text>
-  </g>
-  <g stroke="#7E8A96" stroke-width="3"><line x1="172" y1="240" x2="224" y2="240" marker-end="url(#ah)"/><line x1="1212" y1="240" x2="1244" y2="240" marker-end="url(#ah)"/><line x1="1422" y1="240" x2="1464" y2="240" marker-end="url(#ah)"/></g>
-  <line x1="432" y1="240" x2="1004" y2="240" stroke="#1C6B72" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#ah-t)"/>
-  <text x="718" y="230" text-anchor="middle" font-size="17" font-weight="600" fill="#1C6B72">query vector</text>
-  <line x1="1110" y1="130" x2="1110" y2="188" stroke="#6B4A0C" stroke-width="3" marker-end="url(#ah-b)"/>
-</svg>
-<div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:16px">
-<div style="display:flex;flex-direction:column;gap:6px;background:#FFFFFF;padding:14px 18px;border:1px solid #D9DBD4;border-top:4px solid #7E8A96;border-radius:12px"><p style="font-size:21px;font-weight:700">Chunk <span class="aka" style="font-size:16px">(đoạn văn)</span></p><p style="font-size:19px;line-height:1.38;color:#48515E">Một mẩu nhỏ của tài liệu, truy xuất riêng được.</p></div>
-<div style="display:flex;flex-direction:column;gap:6px;background:#FFFFFF;padding:14px 18px;border:1px solid #D9DBD4;border-top:4px solid #16202E;border-radius:12px"><p style="font-size:21px;font-weight:700">Embedding <span class="aka" style="font-size:16px">(vector)</span></p><p style="font-size:19px;line-height:1.38;color:#48515E">Các con số nắm bắt ý nghĩa: text giống nhau cho vector gần nhau.</p></div>
-<div style="display:flex;flex-direction:column;gap:6px;background:#FFFFFF;padding:14px 18px;border:1px solid #D9DBD4;border-top:4px solid #6B4A0C;border-radius:12px"><p style="font-size:21px;font-weight:700">Vector store <span class="aka" style="font-size:16px">(vector DB)</span></p><p style="font-size:19px;line-height:1.38;color:#48515E">Lưu vector và tìm vector gần nhất thật nhanh: Chroma, FAISS.</p></div>
-<div style="display:flex;flex-direction:column;gap:6px;background:#FFFFFF;padding:14px 18px;border:1px solid #D9DBD4;border-top:4px solid #1C6B72;border-radius:12px"><p style="font-size:21px;font-weight:700">Similarity search <span class="aka" style="font-size:16px">(top-k)</span></p><p style="font-size:19px;line-height:1.38;color:#48515E">Trả về <i>k</i> chunk gần nghĩa nhất với câu hỏi.</p></div>
-</div>
-<p style="font-size:20px;line-height:1.4;color:#48515E"><b style="color:#1C6B72">Ý chính:</b> RAG giải quyết chuyện “LLM không biết dữ liệu <i>của bạn</i> ” <b style="color:#16202E">mà không cần fine-tuning</b> — chỉ cần đưa các đoạn liên quan vào context. (Lewis và cộng sự, 2020)</p>
-<aside>RAG là cách phổ biến nhất để cho agent kiến thức chuyên môn. Định nghĩa tổng quan trong khung tối: retrieval-augmented generation tìm các đoạn trong tài liệu của chính bạn liên quan tới câu hỏi, và đưa chúng cho LLM, để model trả lời từ dữ liệu của bạn chứ không chỉ từ những gì nó học lúc huấn luyện.
-
-Hình có ba pha, như trong chương 4. Pha một, index, chạy offline và một lần. Tài liệu được cắt thành chunk, các mẩu nhỏ có thể truy xuất riêng. Mỗi chunk đi qua một embedding model, model biến text thành vector — một danh sách số nắm bắt ý nghĩa. Các vector được lưu vào vector store. Chỉ dựng lại khi tài liệu thay đổi.
-
-Pha hai, truy xuất, chạy cho mỗi câu hỏi. Câu hỏi được embed bằng cùng model, nên nó rơi vào cùng không gian với các chunk. Vector store rồi thực hiện similarity search và trả về k chunk gần nhất — các đoạn gần nghĩa nhất với câu hỏi.
-
-Pha ba, sinh câu trả lời: câu hỏi và các chunk truy xuất được ghép vào một prompt, và LLM viết câu trả lời dựa trên chúng, lý tưởng là có trích nguồn.
-
-Bốn thẻ định nghĩa từ vựng kèm từ đồng nghĩa. Dòng cuối là ý chính của chương 4: RAG giải quyết chuyện LLM không biết dữ liệu của bạn, mà không cần fine-tuning, vốn tốn kém và phức tạp. Bạn chỉ cần đưa tài liệu liên quan vào context. Ý tưởng này được Lewis và cộng sự giới thiệu năm 2020.</aside>
+Ba điểm trong khung trắng là các câu hỏi review nên hỏi với graph của bất kỳ đội nào: mọi chỗ parse LLM có fallback chưa, mọi vòng lặp có nhiều hơn một lối ra chưa, và mọi conditional edge có thật sự dẫn tới các chỗ khác nhau không? Mục 5.1 cho xem một case thật mà điều cuối cùng không đúng.</aside>
 </section>
 
 <!-- ============ 21 · RAG: CODE + GRAPH ============ -->
 <section id="rag-graph" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 8 · RAG</p>
+<p class="eyebrow">Phần 3 · Agent hành động · 3.4 RAG · bức tranh RAG: buổi 3, slide 41</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Embedding, vector store, và RAG trong graph</h2>
 </div>
 <div style="display:flex;gap:26px;align-items:stretch">
@@ -1949,7 +1500,7 @@ vectorstore.similarity_search(<span class="k">"LangGraph state là gì?"</span>,
     <span class="k">return</span> <span class="k">"research"</span>          <span class="c"># tìm kiếm web</span></pre>
 </div>
 </div>
-<aside>Slide này biến bức tranh RAG thành code, qua hai bước.
+<aside>Bức tranh RAG — index một lần, truy xuất mỗi câu hỏi, sinh câu trả lời — đã có ở buổi 3, slide 41; nhắc lại trong một phút nếu cần. Slide này biến bức tranh đó thành code, qua hai bước.
 
 Bước một, bên trái, dựng index — ví dụ của chương 4. Một embedding model biến text thành vector. Một text splitter cắt tài liệu thành các chunk khoảng 500 ký tự, chồng nhau 50 ký tự để một câu bị cắt ở ranh giới vẫn xuất hiện trọn vẹn trong một chunk. Chroma, một vector store, embed và lưu mọi chunk. Dòng cuối là một phép thử truy xuất: hỏi "LangGraph state là gì?" và nhận về ba chunk gần nhất.
 
@@ -1957,13 +1508,13 @@ Thẻ vàng là cảnh báo của chương 4: chất lượng RAG phụ thuộc 
 
 Bước hai, bên phải, thêm RAG vào graph. RAG chỉ trở thành một node nữa, retrieve, lấy ba chunk đứng đầu, định dạng thành các tài liệu đánh số, và ghi vào search_results — đúng field mà node tìm kiếm web ghi. Vì vậy phần còn lại của graph không phải đổi gì. Để ý phần xử lý lỗi: lỗi truy xuất trở thành một field lỗi, không làm sập.
 
-Hình cho thấy ý tưởng định tuyến của chương 4: câu hỏi factual về tài liệu đã biết đi tới retrieve, tài liệu riêng của bạn; câu hỏi về thời sự đi tới research, tức web. Cả hai dẫn tới cùng bước generate. Đây là một router, pattern mà phần 12 gọi là "router cộng chain".</aside>
+Hình cho thấy ý tưởng định tuyến của chương 4: câu hỏi factual về tài liệu đã biết đi tới retrieve, tài liệu riêng của bạn; câu hỏi về thời sự đi tới research, tức web. Cả hai dẫn tới cùng bước generate. Đây là một router, pattern mà mục 5.1 gọi là "router cộng chain".</aside>
 </section>
 
 <!-- ============ 21a · EXERCISE 4.2: BRIEF ============ -->
 <section id="ex42-brief" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:70px 128px 74px;display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;flex-direction:column;gap:10px">
-<p class="eyebrow ex">Bài tập 4.2 · Trung bình · sau phần 5–8</p>
+<p class="eyebrow ex">Bài tập 4.2 · Trung bình · sau phần 3</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:48px;font-weight:600;line-height:1.1">Neo câu trả lời: tool, truy xuất, trích nguồn — hoặc từ chối</h2>
 </div>
 <div style="flex:1;display:flex;gap:24px;align-items:stretch">
@@ -1982,7 +1533,7 @@ Hình cho thấy ý tưởng định tuyến của chương 4: câu hỏi factua
 <div class="card" style="border-left-color:#E8B34A">
 <p class="lb" style="color:#6B4A0C">② Input &amp; công cụ</p>
 <div class="inp" style="font-size:16px">
-<b>Kiến thức</b><span>tool, ReAct, thiết kế graph, RAG (phần 5–8) · embedding, prompt — tự học cùng Claude</span>
+<b>Kiến thức</b><span>tool, ReAct, thiết kế graph, RAG (phần 3) · embedding, prompt — tự học cùng Claude</span>
 <b>Tools</b><span>Claude Code · LangGraph · <code>@tool</code> · một vector store miễn phí (pgvector, FAISS hoặc Chroma) · một LLM API</span>
 <b>Tệp</b><span>Graph BT 4.1 + <code class="path">AGENT_GRAPH.md</code> · 3–5 tài liệu đã duyệt mẫu · <code class="path">de-bai.md</code> quy tắc cho A</span>
 </div>
@@ -2048,15 +1599,15 @@ Hình cho thấy ý tưởng định tuyến của chương 4: câu hỏi factua
 </table>
 </div>
 </div>
-<aside>Bài tập 4.2 là bài mức trung bình, sau phần 5 đến 8. Khung từ bài tập 4.1 đã chạy được; giờ các stub của nó trở thành phần thật cho năng lực A, trợ lý sinh viên.
+<aside>Bài tập 4.2 là bài mức trung bình, sau phần 3. Khung từ bài tập 4.1 đã chạy được; giờ các stub của nó trở thành phần thật cho năng lực A, trợ lý sinh viên.
 
-Nhiệm vụ nêu bốn phần. Hai tool, mỗi tool viết đúng như phần 5 yêu cầu: docstring model đọc được, type hint, và lỗi trả về dạng text để model phản ứng được. Một node retrieve chỉ tìm trong tài liệu đã duyệt, như de-bai.md yêu cầu — chunk tài liệu, embed, và trả về các đoạn đứng đầu kèm điểm. Một node answer, nơi model chỉ trả lời từ các đoạn đó và trích từng nguồn. Và một đường refuse: nếu không có đoạn nào đủ tốt, hoặc yêu cầu là bài tập tính điểm, agent từ chối kèm lý do.
+Nhiệm vụ nêu bốn phần. Hai tool, mỗi tool viết đúng như mục 3.1 yêu cầu: docstring model đọc được, type hint, và lỗi trả về dạng text để model phản ứng được. Một node retrieve chỉ tìm trong tài liệu đã duyệt, như de-bai.md yêu cầu — chunk tài liệu, embed, và trả về các đoạn đứng đầu kèm điểm. Một node answer, nơi model chỉ trả lời từ các đoạn đó và trích từng nguồn. Và một đường refuse: nếu không có đoạn nào đủ tốt, hoặc yêu cầu là bài tập tính điểm, agent từ chối kèm lý do.
 
 Ghi chú ở cuối phần nhiệm vụ rất quan trọng và là một quy tắc của mentor: số đoạn, kích thước chunk và ngưỡng điểm là quyết định của đội. Chúng phải đến từ việc đo trên mẫu của chính đội, không phải từ một bài blog hay từ slide.
 
 Input thêm một vector store miễn phí — de-bai.md loại vector database có phí — và ba tới năm tài liệu đã duyệt mẫu, không có dữ liệu sinh viên thật.
 
-Hình mong đợi là một thiết kế khả dĩ. Truy xuất đi trước, như phần RAG. Node answer có thể gọi tool glossary trong một vòng nhỏ, tối đa ba lượt — đó là pattern ReAct ở phần 6 với một quy tắc dừng ở phần 11. Hai đường khác nhau cùng dẫn tới refuse. Bảng nghiệm thu là demo de-bai cho năng lực A, viết thành ba test dùng LLM giả lập, như phần 15 khuyên.</aside>
+Hình mong đợi là một thiết kế khả dĩ. Truy xuất đi trước, như phần RAG. Node answer có thể gọi tool glossary trong một vòng nhỏ, tối đa ba lượt — đó là pattern ReAct ở mục 3.2 với một quy tắc dừng ở mục 4.2. Hai đường khác nhau cùng dẫn tới refuse. Bảng nghiệm thu là demo de-bai cho năng lực A, viết thành ba test dùng LLM giả lập, như mục 4.4 khuyên.</aside>
 </section>
 
 <!-- ============ 21b · EXERCISE 4.2: STEPS ============ -->
@@ -2104,7 +1655,7 @@ Khung đỏ nhắc lại các quy tắc không đổi: key nằm trong .env, đ�
 <!-- ============ 22 · HARNESS: ARCHITECTURE ============ -->
 <section id="harness-arch" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 9 · Harness Engineering</p>
+<p class="eyebrow">Phần 4 · Vận hành an toàn · 4.1 Harness Engineering</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Harness engineering: mọi thứ bao quanh model</h2>
 </div>
 <div style="display:flex;gap:34px;align-items:stretch">
@@ -2119,11 +1670,11 @@ Khung đỏ nhắc lại các quy tắc không đổi: key nằm trong .env, đ�
   <rect x="30" y="64" width="330" height="140" rx="14" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2.5"/>
   <use href="#i-loop" x="50" y="82" width="38" height="38" color="#1C6B72"/>
   <text x="100" y="110" font-size="24" font-weight="700">Scaffolding</text>
-  <text x="50" y="150" font-size="18" fill="#48515E">vòng agent: suy luận → tool</text><text x="50" y="176" font-size="18" fill="#48515E">→ observation (phần 6)</text>
+  <text x="50" y="150" font-size="18" fill="#48515E">vòng agent: suy luận → tool</text><text x="50" y="176" font-size="18" fill="#48515E">→ observation (mục 3.2)</text>
   <rect x="480" y="64" width="330" height="140" rx="14" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2.5"/>
   <use href="#i-wrench" x="500" y="82" width="38" height="38" color="#1C6B72"/>
   <text x="550" y="110" font-size="24" font-weight="700">Tools</text>
-  <text x="500" y="150" font-size="18" fill="#48515E">khai báo với schema rõ ràng</text><text x="500" y="176" font-size="18" fill="#48515E">(phần 5 và 10)</text>
+  <text x="500" y="150" font-size="18" fill="#48515E">khai báo với schema rõ ràng</text><text x="500" y="176" font-size="18" fill="#48515E">(mục 3.1 và 5.3)</text>
   <rect x="30" y="388" width="330" height="140" rx="14" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2.5"/>
   <use href="#i-shield" x="50" y="406" width="38" height="38" color="#6B4A0C"/>
   <text x="100" y="434" font-size="24" font-weight="700">Guardrails</text>
@@ -2131,7 +1682,7 @@ Khung đỏ nhắc lại các quy tắc không đổi: key nằm trong .env, đ�
   <rect x="480" y="388" width="330" height="140" rx="14" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2.5"/>
   <use href="#i-chart" x="500" y="406" width="38" height="38" color="#6B4A0C"/>
   <text x="550" y="434" font-size="24" font-weight="700">Vòng phản hồi</text>
-  <text x="500" y="474" font-size="18" fill="#48515E">nhận biết kết quả tốt hay xấu và</text><text x="500" y="500" font-size="18" fill="#48515E">tự sửa (node review, phần 7)</text>
+  <text x="500" y="474" font-size="18" fill="#48515E">nhận biết kết quả tốt hay xấu và</text><text x="500" y="500" font-size="18" fill="#48515E">tự sửa (node review, mục 3.3)</text>
   <rect x="30" y="552" width="780" height="62" rx="12" fill="#16202E"/>
   <text x="420" y="590" text-anchor="middle" font-size="20" fill="#F6F6F2"><tspan font-weight="700" fill="#E8B34A">Giới hạn:</tspan> max_steps · ngân sách mỗi phiên · quản lý context</text>
 </svg>
@@ -2154,9 +1705,9 @@ Khung đỏ nhắc lại các quy tắc không đổi: key nằm trong .env, đ�
 </div>
 </div>
 </div>
-<aside>Phần 9 chuyển từ xây agent sang xây quanh agent. Định nghĩa trong khung tối là hình ảnh của chương 4: nếu LLM là bộ não, harness là phần còn lại của cơ thể. Nó là mọi thứ biến một model thành một agent đáng tin cậy.
+<aside>Phần 4 chuyển từ xây agent sang xây quanh agent. Định nghĩa trong khung tối là hình ảnh của chương 4: nếu LLM là bộ não, harness là phần còn lại của cơ thể. Nó là mọi thứ biến một model thành một agent đáng tin cậy.
 
-Hình cho thấy harness tối thiểu của chương 4 gồm bốn thành phần quanh model. Scaffolding là chính vòng agent — suy luận, gọi tool, quan sát — mà ta đã xây ở phần 6. Tool là các năng lực, mỗi cái khai báo với schema rõ ràng, từ phần 5 và phần MCP tiếp theo. Guardrail kiểm tra input và output, giới hạn quyền hạn và chống prompt injection. Feedback loop là cách agent nhận ra kết quả tốt hay xấu và tự sửa; node review ở phần 7 là một ví dụ. Dải tối ở dưới cùng là các giới hạn bao lấy mọi thứ: số bước tối đa, ngân sách mỗi phiên và quản lý context.
+Hình cho thấy harness tối thiểu của chương 4 gồm bốn thành phần quanh model. Scaffolding là chính vòng agent — suy luận, gọi tool, quan sát — mà ta đã xây ở mục 3.2. Tool là các năng lực, mỗi cái khai báo với schema rõ ràng, từ mục 3.1 và phần MCP ở mục 5.3. Guardrail kiểm tra input và output, giới hạn quyền hạn và chống prompt injection. Feedback loop là cách agent nhận ra kết quả tốt hay xấu và tự sửa; node review ở mục 3.3 là một ví dụ. Dải tối ở dưới cùng là các giới hạn bao lấy mọi thứ: số bước tối đa, ngân sách mỗi phiên và quản lý context.
 
 Câu trích là một câu được dùng rộng rãi trong ngành năm 2026: agent tốt là agent có harness tốt. Chương 4 đưa ra hai bằng chứng. Các nền tảng lớn — Claude Agent SDK, OpenAI Agents SDK, LangGraph — đã hội tụ về cùng một kiến trúc: họ không bán một model thông minh hơn, họ cung cấp một harness dựng sẵn với vòng tool có kiểm soát, giới hạn bước, quản lý context và cổng phân quyền. Và khoá CS329Z của Stanford về engineering AI agent đặt "build an agentic harness" làm bài tập đầu tiên, trước mọi bài về model.
 
@@ -2166,7 +1717,7 @@ Mẹo này là một bài tập hay cho mentor: mở bất kỳ agent SDK nào v
 <!-- ============ 23 · HARNESS: PATTERN DRIFT ============ -->
 <section id="harness-drift" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 9 · Harness Engineering</p>
+<p class="eyebrow">Phần 4 · Vận hành an toàn · 4.1 Harness Engineering</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Pattern drift, và một harness cho cả dự án</h2>
 </div>
 <p style="font-size:23px;line-height:1.45;background:#FFFFFF;border:1px solid #D9DBD4;border-left:5px solid #A3302A;border-radius:12px;padding:16px 26px"><b>Pattern drift</b> <span class="aka">(anti-pattern bị sao chép)</span>: agent — và cả AI assistant của đồng đội — <b>sao chép các pattern đã có trong codebase</b>. Một prompt tồi hay một tool không xử lý lỗi sẽ lan ra theo mỗi commit.</p>
@@ -2227,142 +1778,15 @@ HARNESS = AgentHarness(
 
 Khung trái là phiên bản phân tán: mỗi file agent có prompt riêng và giới hạn riêng, và pattern tồi từ agent_a đã bị chép sang ba file nữa. Khung phải là cách chữa của chương 4: tập trung harness. System prompt, khai báo tool, guardrail và giới hạn được định nghĩa trong một module, và mọi agent trong dự án import nó. Sửa một lần, mọi agent đều được sửa.
 
-Code là phiên bản tối thiểu của chương 4: một dataclass gồm system prompt, các tool, một danh sách hàm guardrail, số bước tối đa — phần 11 sẽ giải thích — và trần chi phí mỗi phiên. Một instance duy nhất, HARNESS, được cả dự án dùng chung.
+Code là phiên bản tối thiểu của chương 4: một dataclass gồm system prompt, các tool, một danh sách hàm guardrail, số bước tối đa — mục 4.2 sẽ giải thích — và trần chi phí mỗi phiên. Một instance duy nhất, HARNESS, được cả dự án dùng chung.
 
 Dải dưới cùng trả lời một câu hỏi mà chương 4 nêu thẳng. Chương 2 dạy các đội cài hook của Claude Code để ghi log việc dùng AI của đội khi push — đó là harness cho quy trình làm việc, quan sát cách con người dùng AI. Phần này là harness cho sản phẩm: cái khung chạy agent mà người dùng cuối trò chuyện cùng. Hai thứ bổ sung cho nhau: hook cho dữ liệu về quy trình, harness sản phẩm quyết định agent có chạy an toàn và ổn định không. Đội có cả hai sẽ hiểu agent ở cả hai tầng.</aside>
-</section>
-
-<!-- ============ 24 · MCP: ARCHITECTURE ============ -->
-<section id="mcp-arch" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 10 · MCP</p>
-<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">MCP: chuẩn công nghiệp để truy cập tool</h2>
-</div>
-<div style="display:flex;gap:30px;align-items:stretch">
-<div style="width:960px;display:flex;flex-direction:column;gap:14px">
-<svg width="960" height="470" viewBox="0 0 960 470">
-  <g font-size="15" font-weight="700" letter-spacing="2"><text x="110" y="20" text-anchor="middle" fill="#48515E">MCP CLIENTS</text><text x="420" y="20" text-anchor="middle" fill="#1C6B72">PROTOCOL</text><text x="660" y="20" text-anchor="middle" fill="#6B4A0C">MCP SERVERS</text><text x="890" y="20" text-anchor="middle" fill="#48515E">HỆ THỐNG</text></g>
-  <g font-size="19" font-weight="600" text-anchor="middle">
-    <rect x="0" y="40" width="220" height="80" rx="12" fill="#FFFFFF" stroke="#7E8A96" stroke-width="2"/><text x="110" y="87">Claude Code</text>
-    <rect x="0" y="140" width="220" height="80" rx="12" fill="#FFFFFF" stroke="#7E8A96" stroke-width="2"/><text x="110" y="187">Cursor</text>
-    <rect x="0" y="240" width="220" height="80" rx="12" fill="#16202E"/><text x="110" y="276" fill="#F6F6F2">LangGraph app</text><text x="110" y="302" font-size="15" font-weight="400" fill="#BFD0D8">agent của bạn</text>
-    <rect x="0" y="340" width="220" height="80" rx="12" fill="#FFFFFF" stroke="#7E8A96" stroke-width="2"/><text x="110" y="387">ChatGPT, và khác</text>
-  </g>
-  <rect x="340" y="40" width="160" height="380" rx="16" fill="#1C6B72"/>
-  <text x="420" y="190" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF">MCP</text>
-  <text x="420" y="224" text-anchor="middle" font-size="16" fill="#E7F0F1">JSON-RPC</text>
-  <text x="420" y="248" text-anchor="middle" font-size="16" fill="#E7F0F1">stdio hoặc HTTP</text>
-  <text x="420" y="290" text-anchor="middle" font-size="15" fill="#BFDADC">liệt kê tool</text><text x="420" y="312" text-anchor="middle" font-size="15" fill="#BFDADC">gọi tool</text>
-  <g font-size="18" font-weight="600" text-anchor="middle" class="mono">
-    <rect x="570" y="40" width="190" height="80" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2"/><text x="665" y="86">web-search</text>
-    <rect x="570" y="140" width="190" height="80" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2"/><text x="665" y="186">github</text>
-    <rect x="570" y="240" width="190" height="80" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2"/><text x="665" y="286">filesystem</text>
-    <rect x="570" y="340" width="190" height="80" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2"/><text x="665" y="386">internal-db</text>
-  </g>
-  <use href="#i-search" x="866" y="56" width="46" height="46" color="#48515E"/>
-  <use href="#i-cloud" x="866" y="156" width="46" height="46" color="#48515E"/>
-  <use href="#i-doc" x="866" y="256" width="46" height="46" color="#48515E"/>
-  <use href="#i-db" x="866" y="356" width="46" height="46" color="#48515E"/>
-  <g stroke="#7E8A96" stroke-width="2.5"><line x1="222" y1="80" x2="336" y2="80" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="222" y1="180" x2="336" y2="180" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="222" y1="280" x2="336" y2="280" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="222" y1="380" x2="336" y2="380" marker-start="url(#ah)" marker-end="url(#ah)"/>
-  <line x1="504" y1="80" x2="566" y2="80" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="504" y1="180" x2="566" y2="180" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="504" y1="280" x2="566" y2="280" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="504" y1="380" x2="566" y2="380" marker-start="url(#ah)" marker-end="url(#ah)"/>
-  <line x1="762" y1="80" x2="860" y2="80" marker-end="url(#ah)"/><line x1="762" y1="180" x2="860" y2="180" marker-end="url(#ah)"/><line x1="762" y1="280" x2="860" y2="280" marker-end="url(#ah)"/><line x1="762" y1="380" x2="860" y2="380" marker-end="url(#ah)"/></g>
-  <text x="480" y="458" text-anchor="middle" font-size="19" font-style="italic" fill="#48515E">không có MCP: mỗi client × mỗi API cần connector riêng · có MCP: mỗi server chỉ viết một lần</text>
-</svg>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:16px">
-<div style="display:flex;flex-direction:column;gap:10px;background:#16202E;padding:20px 26px;border-left:5px solid #E8B34A;border-radius:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B34A">Định nghĩa · MCP <span style="text-transform:none;letter-spacing:0;font-weight:400;font-style:italic;color:#8E9CAA">(Model Context Protocol)</span></p>
-<p style="font-size:22px;line-height:1.45;color:#F6F6F2">Một <b>giao thức mở</b> chuẩn hoá cách tool được <b>khai báo, khám phá và gọi</b>. Viết tool một lần dưới dạng <b>MCP server</b>; mọi MCP client đều dùng được.</p>
-<p style="font-size:17px;line-height:1.4;color:#8E9CAA">Anthropic, cuối 2024 · nay thuộc Linux Foundation</p>
-</div>
-<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:18px 24px;border:1px solid #D9DBD4;border-radius:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1C6B72">Vì sao quan trọng với đội bạn</p>
-<p style="font-size:20px;line-height:1.4;color:#48515E"><b style="color:#16202E">1 · Viết một lần, dùng mọi nơi:</b> cùng một tool trong Claude Code lúc phát triển và trong app LangGraph khi deploy.</p>
-<p style="font-size:20px;line-height:1.4;color:#48515E"><b style="color:#16202E">2 · Tách quyền hạn:</b> server chạy như một process riêng — giới hạn, ghi log và sandbox nó.</p>
-<p style="font-size:20px;line-height:1.4;color:#48515E"><b style="color:#16202E">3 · Không phụ thuộc ngôn ngữ:</b> server Python, client TypeScript, JSON-RPC ở giữa.</p>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px;background:#F3ECE2;padding:16px 24px;border:1px solid #D8C7A8;border-radius:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6B4A0C">Case · Aclaris aiKnowledge Hub (cohort 2)</p>
-<p style="font-size:20px;line-height:1.4;color:#48515E">Hai agent dùng <b style="color:#16202E">MCP tools</b> cho mọi thao tác đọc và ghi tri thức — tách thực thi khỏi suy luận giúp một pipeline dài chạy ổn định.</p>
-</div>
-</div>
-</div>
-<aside>MCP, Model Context Protocol, là câu trả lời của chương 4 cho một câu hỏi thực tế: năm 2026 agent nên lấy tool của mình bằng cách nào? Định nghĩa: một giao thức mở chuẩn hoá cách tool được khai báo, khám phá và gọi. Anthropic công bố nó cuối năm 2024 và từ đó nó đã chuyển sang Linux Foundation; chương 4 gọi nó là chuẩn công nghiệp để truy cập tool.
-
-Đọc hình như một trung tâm. Bên trái là các MCP client — Claude Code, Cursor, app LangGraph của chính bạn, ChatGPT và các client khác. Bên phải là các MCP server, mỗi server bọc một hệ thống: tìm kiếm web, GitHub, hệ thống file, một database nội bộ. Ở giữa là giao thức: message theo JSON-RPC, truyền qua standard input và output với server local, hoặc qua HTTP với server từ xa. Client hỏi server danh sách tool của nó, rồi gọi chúng.
-
-Dòng dưới hình là ý chính. Không có chuẩn thì mỗi client cần một connector riêng tới mỗi API, và dự án nào cũng phải viết lại lớp đó. Có MCP, bạn viết một server, và mọi client nói được MCP có thể dùng ngay.
-
-Thẻ trắng đưa ra ba lý do của chương 4 vì sao điều này quan trọng với một đội dự án. Viết một lần, dùng mọi nơi: tool tìm kiếm bạn dùng trong Claude Code lúc phát triển chính là tool mà app LangGraph đã deploy của bạn gọi. Tách quyền hạn: server là một process riêng, nên bạn có thể giới hạn quyền, ghi log và sandbox nó độc lập với agent. Và nó không phụ thuộc ngôn ngữ: server có thể là Python còn client là TypeScript.
-
-Chương 4 nêu một case của cohort 2: đội Aclaris aiKnowledge Hub dùng MCP tool cho mọi thao tác đọc và ghi tri thức, tách thực thi khỏi suy luận, nhờ đó một pipeline nhiều bước dài vẫn chạy ổn định.</aside>
-</section>
-
-<!-- ============ 25 · MCP: FASTMCP ============ -->
-<section id="mcp-fastmcp" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
-<div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 10 · MCP</p>
-<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">MCP server với FastMCP — và khi nào nên dùng</h2>
-</div>
-<div style="display:flex;gap:24px;align-items:stretch">
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
-<p style="font-size:20px;font-weight:700;color:#6B4A0C">Server · <code>server_search.py</code> <span class="aka" style="font-size:17px">(cung cấp tool)</span></p>
-<pre class="code" style="font-size:18px;line-height:1.4;padding:14px 20px;flex:1"><span class="k">from</span> mcp.server.fastmcp <span class="k">import</span> FastMCP
-
-mcp = FastMCP(<span class="k">"web-search"</span>)
-
-<span class="k">@mcp.tool()</span>
-<span class="k">def</span> web_search(query: str, max_results: int = 5) -> str:
-    <span class="c">"""Tìm kiếm web cho một truy vấn.
-
-    Args:
-        query: truy vấn tìm kiếm cụ thể, rõ ràng
-        max_results: 1-10, mặc định 5
-    """</span>
-    <span class="k">return</span> f<span class="k">"[Results for '{query}']: ..."</span>
-
-<span class="k">if</span> __name__ == <span class="k">"__main__"</span>:
-    mcp.run(transport=<span class="k">"stdio"</span>)   <span class="c"># local, qua stdin/stdout</span></pre>
-</div>
-<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
-<p style="font-size:20px;font-weight:700;color:#1C6B72">Client · LangGraph agent <span class="aka" style="font-size:17px">(dùng tool)</span></p>
-<pre class="code" style="font-size:18px;line-height:1.4;padding:14px 20px;flex:1"><span class="k">from</span> langchain_mcp_adapters.client <span class="k">import</span> MultiServerMCPClient
-
-<span class="k">async with</span> MultiServerMCPClient({
-    <span class="k">"web-search"</span>: {
-        <span class="k">"command"</span>: <span class="k">"python"</span>,
-        <span class="k">"args"</span>: [<span class="k">"server_search.py"</span>],
-        <span class="k">"transport"</span>: <span class="k">"stdio"</span>,
-    }
-}) <span class="k">as</span> client:
-    tools = client.get_tools()     <span class="c"># MCP → tool LangChain</span>
-    agent = create_react_agent(llm, tools)
-    <span class="k">await</span> agent.ainvoke({<span class="k">"messages"</span>: [
-        (<span class="k">"user"</span>, <span class="k">"GDP Việt Nam 2024 là bao nhiêu?"</span>)]})</pre>
-</div>
-</div>
-<table style="font-size:20px;line-height:1.35;background:#FFFFFF;border:1px solid #D9DBD4;border-radius:12px">
-<tr style="background:#16202E;color:#F6F6F2"><th style="padding:11px 22px;border-bottom:none">Tình huống</th><th style="padding:11px 22px;border-bottom:none;width:440px;color:#E8B34A">Chọn</th></tr>
-<tr><td style="padding:10px 22px;color:#48515E">Tool nội bộ, chỉ agent của bạn dùng, logic đơn giản</td><td style="padding:10px 22px"><b>Dùng <code>@tool</code></b> — ít lớp hơn</td></tr>
-<tr><td style="padding:10px 22px;color:#48515E">Cùng một tool ở nhiều môi trường (CLI lúc dev + app đã deploy)</td><td style="padding:10px 22px"><b>MCP server</b></td></tr>
-<tr><td style="padding:10px 22px;color:#48515E">Truy cập nhạy cảm (DB nội bộ, API trả phí): tách quyền và log</td><td style="padding:10px 22px"><b>MCP server</b></td></tr>
-<tr><td style="padding:10px 22px;color:#48515E">Đã có MCP server dựng sẵn (GitHub, filesystem, browser, Slack)</td><td style="padding:10px 22px"><b>Luôn dùng MCP</b> — đừng viết lại</td></tr>
-</table>
-<aside>Slide này cho thấy một MCP server nhỏ tới mức nào, và khi nào đáng viết một cái.
-
-Trái: server, ví dụ của chương 4. FastMCP là thư viện Python mức cao để viết MCP server. Tạo server với một cái tên, gắn decorator mcp.tool cho một hàm — y như @tool của LangChain, cùng lời khuyên về docstring rõ ràng và type hint — rồi chạy. Transport stdio nghĩa là server nói chuyện qua standard input và output, nên client khởi động nó như một process local.
-
-Phải: phía client, bên trong một LangGraph agent, dùng package langchain-mcp-adapters. MultiServerMCPClient được chỉ cách khởi động từng server: lệnh, đối số và transport. get_tools chuyển các MCP tool của server thành tool LangChain bình thường, và từ đó mọi thứ đều quen thuộc — create_react_agent, rồi invoke với một câu hỏi. Code của agent không biết, cũng không cần biết, tool nằm ở một process khác.
-
-Bảng là hướng dẫn ra quyết định của chương 4, và là phần nên thảo luận với các đội. Nếu tool là nội bộ, chỉ agent của bạn dùng, logic đơn giản, thì @tool thường tốt hơn: ít lớp trừu tượng hơn. Chọn MCP server khi cùng một tool phải chạy ở nhiều môi trường, hoặc khi nó chạm vào thứ nhạy cảm — một database nội bộ, một API trả phí — và bạn muốn quyền hạn và log của nó tách khỏi agent. Còn nếu đã có MCP server dựng sẵn, cho GitHub, filesystem, browser hay Slack, thì luôn dùng nó thay vì tự viết.
-
-Chương 4 kết thúc phần này với bài tập 4.8A–B: biến tool web_search ở phần 5 thành một MCP server, gọi nó từ một client, và viết năm dòng về tool nào trong dự án của bạn nên là MCP và vì sao. Quyết định đó thuộc về đội.</aside>
 </section>
 
 <!-- ============ 26 · LOOP ENGINEERING: LAYERS ============ -->
 <section id="loop-layers" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 11 · Loop Engineering</p>
+<p class="eyebrow">Phần 4 · Vận hành an toàn · 4.2 Loop Engineering</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Loop engineering: vòng lặp nào cũng cần lối ra</h2>
 </div>
 <div style="display:flex;gap:30px;align-items:stretch">
@@ -2378,7 +1802,7 @@ Chương 4 kết thúc phần này với bài tập 4.8A–B: biến tool web_se
   <use href="#i-loop" x="136" y="334" width="52" height="52" color="#E8B34A"/>
   <text x="206" y="356" font-size="22" font-weight="700" fill="#F6F6F2">vòng agent</text>
   <text x="206" y="386" font-size="18" class="mono" fill="#BFD0D8">agent → tools → agent</text>
-  <text x="136" y="440" font-size="17" fill="#8E9CAA">ReAct (phần 6) — mạnh, và tốn kém</text>
+  <text x="136" y="440" font-size="17" fill="#8E9CAA">ReAct (mục 3.2) — mạnh, và tốn kém</text>
   <path d="M512 420 C600 420 600 330 680 330" fill="none" stroke="#A3302A" stroke-width="4" marker-end="url(#ah-r)"/>
   <rect x="686" y="300" width="94" height="60" rx="30" fill="#1C6B72"/><text x="733" y="337" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">END</text>
   <text x="700" y="392" text-anchor="middle" font-size="18" font-weight="700" fill="#A3302A">4 · Escape</text><text x="700" y="416" text-anchor="middle" font-size="18" font-weight="700" fill="#A3302A">hatch</text>
@@ -2408,7 +1832,7 @@ Chương 4 kết thúc phần này với bài tập 4.8A–B: biến tool web_se
 </div>
 </div>
 </div>
-<aside>Phần 11 trả lời câu hỏi còn bỏ ngỏ ở graph ReAct: cái gì dừng vòng lặp? Định nghĩa: loop engineering là thiết kế tiêu chí dừng tường minh cho mọi vòng lặp của agent, thay vì mong LLM biết khi nào đã đủ. Chương 4 nói thẳng lý do: một vòng lặp không có điều kiện dừng tốt là cách nhanh nhất để đốt sạch toàn bộ ngân sách API.
+<aside>Mục 4.2 trả lời câu hỏi còn bỏ ngỏ ở graph ReAct: cái gì dừng vòng lặp? Định nghĩa: loop engineering là thiết kế tiêu chí dừng tường minh cho mọi vòng lặp của agent, thay vì mong LLM biết khi nào đã đủ. Chương 4 nói thẳng lý do: một vòng lặp không có điều kiện dừng tốt là cách nhanh nhất để đốt sạch toàn bộ ngân sách API.
 
 Hình cho thấy bốn lớp của chương 4, từ thô tới tinh, như các hộp bao quanh vòng lặp. Hộp ngoài cùng, số vòng tối đa, là giới hạn cứng cho số lượt; nó bắt buộc và không bao giờ bỏ. Bên trong là ngân sách: dừng khi tổng token hoặc chi phí của phiên vượt một ngưỡng, ví dụ mười cent. Bên trong nữa là một node tự đánh giá: trước mỗi lượt, agent tự hỏi đã đủ thông tin để trả lời chưa. Và mũi tên đỏ là lớp thứ tư, escape hatch: mọi state, kể cả mọi state lỗi, phải có đường tới END.
 
@@ -2422,7 +1846,7 @@ Khung đỏ là cảnh báo của chương 4 về recursion limit của LangGrap
 <!-- ============ 27 · LOOP ENGINEERING: PRODUCTION LOOP ============ -->
 <section id="loop-flow" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 11 · Loop Engineering</p>
+<p class="eyebrow">Phần 4 · Vận hành an toàn · 4.2 Loop Engineering</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Một vòng lặp production: guardrail, phê duyệt, escape hatch</h2>
 </div>
 <div style="display:flex;gap:30px;align-items:stretch">
@@ -2493,120 +1917,10 @@ Code bên phải là case thật của chương 4 từ cohort 1, interview agent
 Chương 4 nối điều này với đánh giá phá vòng lặp trong case Gamma: một agent sản phẩm phải ra được câu trả lời trong một số lượt cố định.</aside>
 </section>
 
-<!-- ============ 28 · GRAPH ORCHESTRATION ============ -->
-<section id="orchestration" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
-<div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 12 · Graph Orchestration</p>
-<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Graph orchestration: khi nào thật sự cần graph?</h2>
-</div>
-<p style="font-size:22px;line-height:1.45;background:#FFFFFF;border:1px solid #D9DBD4;border-left:5px solid #E8B34A;border-radius:12px;padding:14px 26px"><b>Orchestration</b> <span class="aka">(lớp điều khiển)</span> quyết định bước nào chạy khi nào. Mỗi lớp thêm vào đều tốn thời gian debug, thời gian onboard và khả năng tái hiện — <b>dùng bậc thấp nhất còn phù hợp</b>. Graph không phải lựa chọn mặc định.</p>
-<svg width="1664" height="290" viewBox="0 0 1664 290">
-  <g>
-    <rect x="0" y="170" width="395" height="120" rx="12" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2"/>
-    <text x="20" y="204" font-size="23" font-weight="700">1 · Chain</text><text x="20" y="234" font-size="17" fill="#48515E">cố định A → B → C, không rẽ nhánh</text><text x="20" y="266" font-size="17" font-style="italic" fill="#1C6B72">dịch, tóm tắt, trích xuất</text>
-    <rect x="423" y="120" width="395" height="170" rx="12" fill="#FFFFFF" stroke="#1C6B72" stroke-width="2"/>
-    <text x="443" y="154" font-size="23" font-weight="700">2 · Router + chain</text><text x="443" y="184" font-size="17" fill="#48515E">phân loại input,</text><text x="443" y="206" font-size="17" fill="#48515E">mỗi loại một luồng cố định</text><text x="443" y="266" font-size="17" font-style="italic" fill="#1C6B72">câu hỏi → RAG hoặc web (phần 8)</text>
-    <rect x="846" y="70" width="395" height="220" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2"/>
-    <text x="866" y="104" font-size="23" font-weight="700">3 · Graph (LangGraph)</text><text x="866" y="134" font-size="17" fill="#48515E">lặp; quay lại bước trước</text><text x="866" y="156" font-size="17" fill="#48515E">theo điều kiện lúc chạy</text><text x="866" y="266" font-size="17" font-style="italic" fill="#6B4A0C">planning agent, ReAct (phần 6–7)</text>
-    <rect x="1269" y="20" width="395" height="270" rx="12" fill="#16202E"/>
-    <text x="1289" y="54" font-size="23" font-weight="700" fill="#E8B34A">4 · Multi-agent</text><text x="1289" y="84" font-size="17" fill="#BFD0D8">các vai chuyên biệt, một supervisor</text><text x="1289" y="106" font-size="17" fill="#BFD0D8">giao việc và gộp kết quả</text><text x="1289" y="266" font-size="17" font-style="italic" fill="#F6F6F2">DevCoach (002): 6 agent, 1 supervisor</text>
-  </g>
-  <path d="M10 150 L760 60" stroke="#A3302A" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah-r)"/>
-  <text x="0" y="24" font-size="18" font-weight="700" fill="#A3302A">mạnh hơn, tốn hơn</text>
-  <text x="0" y="48" font-size="16" fill="#A3302A">khó debug, khó onboard, khó tái hiện hơn</text>
-</svg>
-<div style="display:flex;gap:18px;align-items:stretch">
-<div style="flex:1.15;display:flex;flex-direction:column;gap:8px;background:#16202E;padding:16px 22px;border-radius:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B34A">Case · NexusEdu (007, cohort 1)</p>
-<p style="font-size:19px;line-height:1.42;color:#BFD0D8">Điểm code cao nhất cohort. README của họ: <i style="color:#F6F6F2">“refactored from complex graph models for maximum reliability”</i>.</p>
-<p style="font-size:19px;line-height:1.42;color:#F6F6F2"><b>Bỏ một graph không cần thiết là quyết định đúng, không phải thất bại.</b></p>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 20px;border:1px solid #D9DBD4;border-top:4px solid #E8B34A;border-radius:12px">
-<p style="font-size:20px;font-weight:700">Conditional edge thật</p>
-<p style="font-size:18px;line-height:1.4;color:#48515E">Mỗi giá trị trong bảng ánh xạ dẫn tới một node <b style="color:#16202E">khác nhau</b> — không có nhánh no-op.</p>
-<pre class="code" style="font-size:15px;line-height:1.35;padding:8px 12px">{"research": "research",
- "finalize": "finalize"}</pre>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 20px;border:1px solid #D9DBD4;border-top:4px solid #1C6B72;border-radius:12px">
-<p style="font-size:20px;font-weight:700">Subgraph <span class="aka" style="font-size:16px">(module)</span></p>
-<p style="font-size:18px;line-height:1.4;color:#48515E">Một graph đã compile được dùng như <b style="color:#16202E">một node</b> của graph cha.</p>
-<pre class="code" style="font-size:15px;line-height:1.35;padding:8px 12px">sub = research_builder.compile()
-graph.add_node("research", sub)</pre>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 20px;border:1px solid #D9DBD4;border-top:4px solid #6B4A0C;border-radius:12px">
-<p style="font-size:20px;font-weight:700">Checkpointer <span class="aka" style="font-size:16px">(lưu trữ)</span></p>
-<p style="font-size:18px;line-height:1.4;color:#48515E">Lưu state sau mỗi bước: <b style="color:#16202E">chạy tiếp, debug kiểu time-travel</b>.</p>
-<pre class="code" style="font-size:15px;line-height:1.35;padding:8px 12px">graph.compile(
-  checkpointer=InMemorySaver())</pre>
-</div>
-</div>
-<aside>Phần 12 nói về sự tiết chế. Định nghĩa: orchestration là lớp quyết định bước nào chạy khi nào. Chương 4 đưa ra một nhận xét từ chính các đội của khoá: nhiều đội "lớn vượt" LangGraph. Họ bắt đầu với một graph mười node rồi phát hiện ra traffic thật chỉ đi qua hai hay ba đường cố định. Lớp orchestration nào cũng có giá — debug khó hơn, onboard đồng đội chậm hơn, lỗi state khó tái hiện — nên hãy dùng bậc thấp nhất còn phù hợp.
-
-Cầu thang là bảng quyết định của chương 4. Bậc một, chain thuần: một chuỗi cố định không rẽ nhánh — dịch, tóm tắt, trích xuất. Bậc hai, router cộng chain: phân loại input trước, rồi chạy một luồng cố định cho mỗi loại — như định tuyến RAG-hay-web ở phần 8. Bậc ba, graph thật: chỉ khi cần vòng lặp, quay lại bước trước dựa trên điều kiện lúc chạy — planning agent và ReAct. Bậc bốn, multi-agent: nhiều vai chuyên biệt với một supervisor giao việc và gộp kết quả; ví dụ của chương 4 là DevCoach, đội 002, với sáu agent và một supervisor.
-
-Thẻ tối là case nên kể. NexusEdu, đội 007, có điểm code cao nhất cohort 1, và README của họ ghi rằng họ đã refactor bỏ các mô hình graph phức tạp để đạt độ tin cậy tối đa. Kết luận của chương 4: bỏ một graph không cần thiết là quyết định kiến trúc đúng, không phải thất bại.
-
-Nếu có dùng graph, chương 4 nêu ba tính năng đáng có. Một conditional edge thật — một template cũ từng ánh xạ cả hai nhánh về cùng một node, nên graph có điều kiện trên giấy mà tuyến tính trong thực tế. Subgraph, để đóng gói một phần thành module. Và một checkpointer, lưu state sau mỗi bước để chạy tiếp phiên và debug; đội 011 dùng SQLite cho việc này.
-
-Bài tập 4.8C–D của chương 4 yêu cầu mỗi đội viết một architecture decision record: chain, router, graph hay multi-agent, với hai yêu cầu làm bằng chứng. Lựa chọn đó thuộc về đội.</aside>
-</section>
-
-<!-- ============ 29 · MULTI-LLM ============ -->
-<section id="multi-llm" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
-<div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 13 · Multi-LLM</p>
-<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Multi-LLM: cascade routing, và một judge không phải là người viết</h2>
-</div>
-<div style="display:flex;gap:28px;align-items:stretch">
-<div style="width:1060px;display:flex;flex-direction:column;gap:14px">
-<p style="font-size:22px;line-height:1.45;background:#16202E;color:#F6F6F2;border-left:5px solid #E8B34A;border-radius:12px;padding:14px 24px"><b style="color:#E8B34A">Cascade routing</b> <span style="font-style:italic;color:#8E9CAA">(rẻ trước, phân tầng model)</span>: một <b>model rẻ trả lời trước</b>; chỉ các request có độ tin cậy thấp hoặc phức tạp mới <b>chuyển lên</b> một model mạnh.</p>
-<svg width="1060" height="390" viewBox="0 0 1060 390">
-  <rect x="0" y="170" width="140" height="60" rx="30" fill="#EDEDE7"/><text x="70" y="206" text-anchor="middle" font-size="18" font-weight="600">question</text>
-  <polygon points="235,150 315,200 235,250 155,200" fill="#FFFFFF" stroke="#16202E" stroke-width="2.5"/><text x="235" y="196" text-anchor="middle" font-size="16" font-weight="700">router</text><text x="235" y="216" text-anchor="middle" font-size="13" fill="#48515E">đơn giản?</text>
-  <rect x="340" y="56" width="190" height="76" rx="12" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2.5"/><text x="435" y="88" text-anchor="middle" font-size="19" font-weight="700">model rẻ</text><text x="435" y="114" text-anchor="middle" font-size="15" class="mono" fill="#1C6B72">gpt-4o-mini</text>
-  <rect x="340" y="270" width="190" height="76" rx="12" fill="#16202E"/><text x="435" y="302" text-anchor="middle" font-size="19" font-weight="700" fill="#E8B34A">model mạnh</text><text x="435" y="328" text-anchor="middle" font-size="15" class="mono" fill="#BFD0D8">gpt-4o</text>
-  <polygon points="650,48 730,94 650,140 570,94" fill="#FFFFFF" stroke="#16202E" stroke-width="2.5"/><text x="650" y="90" text-anchor="middle" font-size="15" font-weight="700">độ tin cậy</text><text x="650" y="110" text-anchor="middle" font-size="15" font-weight="700">≥ 0.7?</text>
-  <rect x="740" y="170" width="170" height="80" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2.5"/><text x="825" y="204" text-anchor="middle" font-size="19" font-weight="700">judge</text><text x="825" y="230" text-anchor="middle" font-size="15" fill="#6B4A0C">một model thứ ba</text>
-  <rect x="944" y="180" width="116" height="60" rx="30" fill="#1C6B72"/><text x="1002" y="216" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">trả lời</text>
-  <g stroke="#48515E" stroke-width="3" fill="none"><line x1="142" y1="200" x2="150" y2="200"/><path d="M235 148 V94 H334" marker-end="url(#ah)"/><path d="M235 252 V308 H334" marker-end="url(#ah)"/><line x1="532" y1="94" x2="565" y2="94" marker-end="url(#ah)"/></g>
-  <path d="M732 94 H790 V164" fill="none" stroke="#1C6B72" stroke-width="3" marker-end="url(#ah-t)"/>
-  <path d="M650 142 V290 H536" fill="none" stroke="#A3302A" stroke-width="3" marker-end="url(#ah-r)"/>
-  <path d="M532 326 H860 V256" fill="none" stroke="#48515E" stroke-width="3" marker-end="url(#ah)"/>
-  <line x1="912" y1="210" x2="938" y2="210" stroke="#1C6B72" stroke-width="3" marker-end="url(#ah-t)"/>
-  <path d="M890 252 V372 H435 V352" fill="none" stroke="#A3302A" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ah-r)"/>
-  <g font-size="15" font-weight="700"><text x="245" y="84" fill="#1C6B72">đơn giản</text><text x="245" y="300" fill="#48515E">phức tạp</text><text x="742" y="84" fill="#1C6B72">có</text><text x="640" y="230" fill="#A3302A" text-anchor="end">không → chuyển lên</text><text x="927" y="176" fill="#1C6B72" text-anchor="middle">đạt</text><text x="560" y="366" fill="#A3302A">trượt → sinh lại</text></g>
-</svg>
-<p style="font-size:20px;line-height:1.42;color:#48515E"><b style="color:#16202E">Chi phí:</b> số liệu công bố cho thấy tiết kiệm khoảng 60% khi đa số câu hỏi là đơn giản — <b style="color:#16202E">hãy đo tỷ lệ chuyển lên của chính bạn</b> thay vì mượn con số đó.</p>
-</div>
-<div style="flex:1;display:flex;flex-direction:column;gap:14px">
-<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:18px 22px;border:1px solid #D9DBD4;border-top:5px solid #6B4A0C;border-radius:12px">
-<p style="font-size:24px;font-weight:700">Judge ≠ người viết</p>
-<p style="font-size:20px;line-height:1.42;color:#48515E"><b style="color:#16202E">LLM-as-judge</b> <span class="aka">(chấm tự động)</span>: một model chấm điểm câu trả lời. Model chấm <b style="color:#16202E">output của chính nó</b> sẽ thiên lệch lên — hãy dùng model khác, hoặc ít nhất một pipeline khác.</p>
-</div>
-<div style="display:flex;flex-direction:column;gap:10px;background:#16202E;padding:18px 22px;border-radius:12px">
-<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B34A">Các case</p>
-<p style="font-size:19px;line-height:1.42;color:#BFD0D8"><b style="color:#F6F6F2">Aclaris (cohort 2):</b> writer agent + verifier độc lập trước COMMIT → Hit Rate 0.91, Groundedness 0.96.</p>
-<p style="font-size:19px;line-height:1.42;color:#BFD0D8"><b style="color:#F6F6F2">NurA (cohort 2):</b> kiểm tra nhiều lớp — từ khoá → phân loại ý định → grounding guard → output guard.</p>
-<p style="font-size:19px;line-height:1.42;color:#BFD0D8"><b style="color:#F6F6F2">VibeMaster (009):</b> một chỉ số độ chính xác trích dẫn đếm được hơn hẳn câu hỏi “có tốt không?”.</p>
-</div>
-<p style="font-size:19px;line-height:1.42;color:#1C6B72"><b>Quy tắc:</b> tách người viết khỏi người chấm — ở mức model và ở mức node.</p>
-</div>
-</div>
-<aside>Phần 13 nói về dùng nhiều hơn một model. Ý thứ nhất, cascade routing. Định nghĩa: một model rẻ trả lời trước, và chỉ những request có độ tin cậy thấp, hoặc phức tạp ngay từ đầu, mới chuyển lên model mạnh. Lập luận của chương 4: dùng một model flagship cho mọi request là lãng phí, vì đa số câu hỏi của người dùng — FAQ, tra cứu đơn giản — không cần tới nó.
-
-Đi theo hình, là luồng của chương 4. Một router gửi câu hỏi đơn giản tới model rẻ và câu phức tạp thẳng tới model mạnh. Câu trả lời của model rẻ đi kèm điểm tin cậy; nếu từ 0.7 trở lên thì đi tiếp; nếu không, request chuyển lên model mạnh. Mọi câu trả lời sau đó tới một judge — một model thứ ba chấm điểm. Nếu judge cho qua, người dùng nhận được; nếu không, model mạnh sinh lại.
-
-Về chi phí: chương 4 dẫn số liệu công bố khoảng 60 phần trăm tiết kiệm ở các hệ thống mà đa số câu hỏi là đơn giản, vì phần lớn request không bao giờ chạm tới model đắt. Nhưng chương 4 nói thêm ngay rằng đội bạn nên đo tỷ lệ chuyển lên của chính mình thay vì mượn số của người khác. Ngưỡng 0.7 cũng vậy, là giá trị mỗi đội phải kiểm tra trên dữ liệu của mình — bài tập 4.8E của chương 4 yêu cầu đúng điều đó.
-
-Cột phải là ý thứ hai: judge không được là người viết. Khi một model chấm output của chính nó, nó có xu hướng chấm cao hơn so với model khác. Vì vậy hãy dùng một model khác làm judge, hoặc ít nhất một pipeline khác.
-
-Ba case lấy từ chương 4. Aclaris tách writer agent khỏi một verifier độc lập và đạt hit rate 0.91 và groundedness 0.96. NurA xếp chồng nhiều lớp kiểm tra, lớp sau bắt những gì lớp trước bỏ sót. VibeMaster định nghĩa một chỉ số độ chính xác trích dẫn đếm được thay vì hỏi LLM câu trả lời có tốt không. Chương 4 để phương pháp LLM-as-judge đầy đủ cho chương 10, về đánh giá.</aside>
-</section>
-
 <!-- ============ 30 · ERROR HANDLING ============ -->
 <section id="errors" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 14 · Xử lý lỗi</p>
+<p class="eyebrow">Phần 4 · Vận hành an toàn · 4.3 Xử lý lỗi</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Xử lý lỗi: ba lớp bảo vệ</h2>
 </div>
 <div style="display:flex;gap:30px;align-items:stretch">
@@ -2667,7 +1981,7 @@ Khung vàng là cách ba lớp kết hợp: một routing function kiểm tra fi
 <!-- ============ 31 · TESTING AGENTS ============ -->
 <section id="testing" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
 <div style="display:flex;flex-direction:column;gap:14px">
-<p class="eyebrow">Phần 15 · Kiểm thử Agent</p>
+<p class="eyebrow">Phần 4 · Vận hành an toàn · 4.4 Kiểm thử Agent</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Kiểm thử agent: giả lập LLM, test từng phần</h2>
 </div>
 <p style="font-size:22px;line-height:1.45;background:#16202E;color:#F6F6F2;border-left:5px solid #E8B34A;border-radius:12px;padding:14px 26px">Agent là <b>non-deterministic</b> <span style="font-style:italic;color:#8E9CAA">(mỗi lần chạy một output khác)</span>, nên hãy test <b>các phần deterministic</b>: node và routing function với một state cố định, và cả graph với một <b>LLM giả lập</b> <span style="font-style:italic;color:#8E9CAA">(model giả trả về câu trả lời soạn sẵn)</span>.</p>
@@ -2706,21 +2020,258 @@ Khung vàng là cách ba lớp kết hợp: một routing function kiểm tra fi
 </div>
 </div>
 </div>
-<aside>Phần kỹ thuật cuối cùng là kiểm thử. Định nghĩa: agent là non-deterministic — cùng một input có thể cho output khác nhau ở mỗi lần chạy — nên bạn không thể test cả agent như test một hàm thường. Câu trả lời của chương 4 là test các phần deterministic: node và routing function với một state cố định, và cả graph với một LLM giả lập, một model giả trả về các câu trả lời soạn sẵn.
+<aside>Mục cuối của phần vận hành an toàn là kiểm thử. Định nghĩa: agent là non-deterministic — cùng một input có thể cho output khác nhau ở mỗi lần chạy — nên bạn không thể test cả agent như test một hàm thường. Câu trả lời của chương 4 là test các phần deterministic: node và routing function với một state cố định, và cả graph với một LLM giả lập, một model giả trả về các câu trả lời soạn sẵn.
 
 Tháp cho thấy mỗi loại cần bao nhiêu. Ở đáy, nhiều unit test cho node và routing function: nhanh, rẻ và ổn định. Ở giữa, ít integration test hơn chạy cả graph với LLM giả lập, soạn sẵn một câu trả lời cho mỗi lần gọi LLM — analyze, plan, synthesize, review. Ở đỉnh, rất ít test end-to-end với LLM thật, làm tay hoặc trong môi trường staging.
 
-Bên phải là hai test của chương 4. Test đầu kiểm tra routing function ở phần 7 với ba trường hợp: điểm thấp, nên research tiếp; điểm cao, nên finalize; điểm thấp nhưng đã ba vòng, nên vẫn finalize. Nó không cần LLM và không cần mock, đó là lý do routing function là thứ rẻ và đáng test nhất — và trường hợp cuối chính là lối ra khỏi vòng lặp ở phần 11.
+Bên phải là hai test của chương 4. Test đầu kiểm tra routing function ở mục 3.3 với ba trường hợp: điểm thấp, nên research tiếp; điểm cao, nên finalize; điểm thấp nhưng đã ba vòng, nên vẫn finalize. Nó không cần LLM và không cần mock, đó là lý do routing function là thứ rẻ và đáng test nhất — và trường hợp cuối chính là lối ra khỏi vòng lặp ở mục 4.2.
 
 Test thứ hai patch lệnh gọi LLM bên trong node analyze để nó trả về một chuỗi JSON cố định, rồi kiểm tra output của node: một query type hợp lệ và bộ đếm iteration được đặt lại về không.
 
 Khung đỏ là cảnh báo của chương 4: đừng test agent bằng cách gọi LLM thật. Với temperature lớn hơn không, output thay đổi, tốn tiền, và chậm. Hãy giả lập LLM trong unit test và integration test. Test routing function ở trên là test đầu tiên mà mỗi đội có thể viết cho dự án của mình.</aside>
 </section>
 
+<!-- ============ 28 · GRAPH ORCHESTRATION ============ -->
+<section id="orchestration" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p class="eyebrow">Phần 5 · Chọn kiến trúc · 5.1 Graph Orchestration</p>
+<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Graph orchestration: khi nào thật sự cần graph?</h2>
+</div>
+<p style="font-size:22px;line-height:1.45;background:#FFFFFF;border:1px solid #D9DBD4;border-left:5px solid #E8B34A;border-radius:12px;padding:14px 26px"><b>Orchestration</b> <span class="aka">(lớp điều khiển)</span> quyết định bước nào chạy khi nào. Mỗi lớp thêm vào đều tốn thời gian debug, thời gian onboard và khả năng tái hiện — <b>dùng bậc thấp nhất còn phù hợp</b>. Graph không phải lựa chọn mặc định.</p>
+<svg width="1664" height="290" viewBox="0 0 1664 290">
+  <g>
+    <rect x="0" y="170" width="395" height="120" rx="12" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2"/>
+    <text x="20" y="204" font-size="23" font-weight="700">1 · Chain</text><text x="20" y="234" font-size="17" fill="#48515E">cố định A → B → C, không rẽ nhánh</text><text x="20" y="266" font-size="17" font-style="italic" fill="#1C6B72">dịch, tóm tắt, trích xuất</text>
+    <rect x="423" y="120" width="395" height="170" rx="12" fill="#FFFFFF" stroke="#1C6B72" stroke-width="2"/>
+    <text x="443" y="154" font-size="23" font-weight="700">2 · Router + chain</text><text x="443" y="184" font-size="17" fill="#48515E">phân loại input,</text><text x="443" y="206" font-size="17" fill="#48515E">mỗi loại một luồng cố định</text><text x="443" y="266" font-size="17" font-style="italic" fill="#1C6B72">câu hỏi → RAG hoặc web (mục 3.4)</text>
+    <rect x="846" y="70" width="395" height="220" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2"/>
+    <text x="866" y="104" font-size="23" font-weight="700">3 · Graph (LangGraph)</text><text x="866" y="134" font-size="17" fill="#48515E">lặp; quay lại bước trước</text><text x="866" y="156" font-size="17" fill="#48515E">theo điều kiện lúc chạy</text><text x="866" y="266" font-size="17" font-style="italic" fill="#6B4A0C">planning agent, ReAct (mục 3.2–3.3)</text>
+    <rect x="1269" y="20" width="395" height="270" rx="12" fill="#16202E"/>
+    <text x="1289" y="54" font-size="23" font-weight="700" fill="#E8B34A">4 · Multi-agent</text><text x="1289" y="84" font-size="17" fill="#BFD0D8">các vai chuyên biệt, một supervisor</text><text x="1289" y="106" font-size="17" fill="#BFD0D8">giao việc và gộp kết quả</text><text x="1289" y="266" font-size="17" font-style="italic" fill="#F6F6F2">DevCoach (002): 6 agent, 1 supervisor</text>
+  </g>
+  <path d="M10 150 L760 60" stroke="#A3302A" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#ah-r)"/>
+  <text x="0" y="24" font-size="18" font-weight="700" fill="#A3302A">mạnh hơn, tốn hơn</text>
+  <text x="0" y="48" font-size="16" fill="#A3302A">khó debug, khó onboard, khó tái hiện hơn</text>
+</svg>
+<div style="display:flex;gap:18px;align-items:stretch">
+<div style="flex:1.15;display:flex;flex-direction:column;gap:8px;background:#16202E;padding:16px 22px;border-radius:12px">
+<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B34A">Case · NexusEdu (007, cohort 1)</p>
+<p style="font-size:19px;line-height:1.42;color:#BFD0D8">Điểm code cao nhất cohort. README của họ: <i style="color:#F6F6F2">“refactored from complex graph models for maximum reliability”</i>.</p>
+<p style="font-size:19px;line-height:1.42;color:#F6F6F2"><b>Bỏ một graph không cần thiết là quyết định đúng, không phải thất bại.</b></p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 20px;border:1px solid #D9DBD4;border-top:4px solid #E8B34A;border-radius:12px">
+<p style="font-size:20px;font-weight:700">Conditional edge thật</p>
+<p style="font-size:18px;line-height:1.4;color:#48515E">Mỗi giá trị trong bảng ánh xạ dẫn tới một node <b style="color:#16202E">khác nhau</b> — không có nhánh no-op.</p>
+<pre class="code" style="font-size:15px;line-height:1.35;padding:8px 12px">{"research": "research",
+ "finalize": "finalize"}</pre>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 20px;border:1px solid #D9DBD4;border-top:4px solid #1C6B72;border-radius:12px">
+<p style="font-size:20px;font-weight:700">Subgraph <span class="aka" style="font-size:16px">(module)</span></p>
+<p style="font-size:18px;line-height:1.4;color:#48515E">Một graph đã compile được dùng như <b style="color:#16202E">một node</b> của graph cha.</p>
+<pre class="code" style="font-size:15px;line-height:1.35;padding:8px 12px">sub = research_builder.compile()
+graph.add_node("research", sub)</pre>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:8px;background:#FFFFFF;padding:16px 20px;border:1px solid #D9DBD4;border-top:4px solid #6B4A0C;border-radius:12px">
+<p style="font-size:20px;font-weight:700">Checkpointer <span class="aka" style="font-size:16px">(lưu trữ)</span></p>
+<p style="font-size:18px;line-height:1.4;color:#48515E">Lưu state sau mỗi bước: <b style="color:#16202E">chạy tiếp, debug kiểu time-travel</b>.</p>
+<pre class="code" style="font-size:15px;line-height:1.35;padding:8px 12px">graph.compile(
+  checkpointer=InMemorySaver())</pre>
+</div>
+</div>
+<aside>Phần 5 mở đầu bằng sự tiết chế. Định nghĩa: orchestration là lớp quyết định bước nào chạy khi nào. Chương 4 đưa ra một nhận xét từ chính các đội của khoá: nhiều đội "lớn vượt" LangGraph. Họ bắt đầu với một graph mười node rồi phát hiện ra traffic thật chỉ đi qua hai hay ba đường cố định. Lớp orchestration nào cũng có giá — debug khó hơn, onboard đồng đội chậm hơn, lỗi state khó tái hiện — nên hãy dùng bậc thấp nhất còn phù hợp.
+
+Cầu thang là bảng quyết định của chương 4. Bậc một, chain thuần: một chuỗi cố định không rẽ nhánh — dịch, tóm tắt, trích xuất. Bậc hai, router cộng chain: phân loại input trước, rồi chạy một luồng cố định cho mỗi loại — như định tuyến RAG-hay-web ở mục 3.4. Bậc ba, graph thật: chỉ khi cần vòng lặp, quay lại bước trước dựa trên điều kiện lúc chạy — planning agent và ReAct. Bậc bốn, multi-agent: nhiều vai chuyên biệt với một supervisor giao việc và gộp kết quả; ví dụ của chương 4 là DevCoach, đội 002, với sáu agent và một supervisor.
+
+Thẻ tối là case nên kể. NexusEdu, đội 007, có điểm code cao nhất cohort 1, và README của họ ghi rằng họ đã refactor bỏ các mô hình graph phức tạp để đạt độ tin cậy tối đa. Kết luận của chương 4: bỏ một graph không cần thiết là quyết định kiến trúc đúng, không phải thất bại.
+
+Nếu có dùng graph, chương 4 nêu ba tính năng đáng có. Một conditional edge thật — một template cũ từng ánh xạ cả hai nhánh về cùng một node, nên graph có điều kiện trên giấy mà tuyến tính trong thực tế. Subgraph, để đóng gói một phần thành module. Và một checkpointer, lưu state sau mỗi bước để chạy tiếp phiên và debug; đội 011 dùng SQLite cho việc này.
+
+Bài tập 4.8C–D của chương 4 yêu cầu mỗi đội viết một architecture decision record: chain, router, graph hay multi-agent, với hai yêu cầu làm bằng chứng. Lựa chọn đó thuộc về đội.</aside>
+</section>
+
+<!-- ============ 29 · MULTI-LLM ============ -->
+<section id="multi-llm" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p class="eyebrow">Phần 5 · Chọn kiến trúc · 5.2 Multi-LLM</p>
+<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">Multi-LLM: cascade routing, và một judge không phải là người viết</h2>
+</div>
+<div style="display:flex;gap:28px;align-items:stretch">
+<div style="width:1060px;display:flex;flex-direction:column;gap:14px">
+<p style="font-size:22px;line-height:1.45;background:#16202E;color:#F6F6F2;border-left:5px solid #E8B34A;border-radius:12px;padding:14px 24px"><b style="color:#E8B34A">Cascade routing</b> <span style="font-style:italic;color:#8E9CAA">(rẻ trước, phân tầng model)</span>: một <b>model rẻ trả lời trước</b>; chỉ các request có độ tin cậy thấp hoặc phức tạp mới <b>chuyển lên</b> một model mạnh.</p>
+<svg width="1060" height="390" viewBox="0 0 1060 390">
+  <rect x="0" y="170" width="140" height="60" rx="30" fill="#EDEDE7"/><text x="70" y="206" text-anchor="middle" font-size="18" font-weight="600">question</text>
+  <polygon points="235,150 315,200 235,250 155,200" fill="#FFFFFF" stroke="#16202E" stroke-width="2.5"/><text x="235" y="196" text-anchor="middle" font-size="16" font-weight="700">router</text><text x="235" y="216" text-anchor="middle" font-size="13" fill="#48515E">đơn giản?</text>
+  <rect x="340" y="56" width="190" height="76" rx="12" fill="#E7F0F1" stroke="#1C6B72" stroke-width="2.5"/><text x="435" y="88" text-anchor="middle" font-size="19" font-weight="700">model rẻ</text><text x="435" y="114" text-anchor="middle" font-size="15" class="mono" fill="#1C6B72">gpt-4o-mini</text>
+  <rect x="340" y="270" width="190" height="76" rx="12" fill="#16202E"/><text x="435" y="302" text-anchor="middle" font-size="19" font-weight="700" fill="#E8B34A">model mạnh</text><text x="435" y="328" text-anchor="middle" font-size="15" class="mono" fill="#BFD0D8">gpt-4o</text>
+  <polygon points="650,48 730,94 650,140 570,94" fill="#FFFFFF" stroke="#16202E" stroke-width="2.5"/><text x="650" y="90" text-anchor="middle" font-size="15" font-weight="700">độ tin cậy</text><text x="650" y="110" text-anchor="middle" font-size="15" font-weight="700">≥ 0.7?</text>
+  <rect x="740" y="170" width="170" height="80" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2.5"/><text x="825" y="204" text-anchor="middle" font-size="19" font-weight="700">judge</text><text x="825" y="230" text-anchor="middle" font-size="15" fill="#6B4A0C">một model thứ ba</text>
+  <rect x="944" y="180" width="116" height="60" rx="30" fill="#1C6B72"/><text x="1002" y="216" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">trả lời</text>
+  <g stroke="#48515E" stroke-width="3" fill="none"><line x1="142" y1="200" x2="150" y2="200"/><path d="M235 148 V94 H334" marker-end="url(#ah)"/><path d="M235 252 V308 H334" marker-end="url(#ah)"/><line x1="532" y1="94" x2="565" y2="94" marker-end="url(#ah)"/></g>
+  <path d="M732 94 H790 V164" fill="none" stroke="#1C6B72" stroke-width="3" marker-end="url(#ah-t)"/>
+  <path d="M650 142 V290 H536" fill="none" stroke="#A3302A" stroke-width="3" marker-end="url(#ah-r)"/>
+  <path d="M532 326 H860 V256" fill="none" stroke="#48515E" stroke-width="3" marker-end="url(#ah)"/>
+  <line x1="912" y1="210" x2="938" y2="210" stroke="#1C6B72" stroke-width="3" marker-end="url(#ah-t)"/>
+  <path d="M890 252 V372 H435 V352" fill="none" stroke="#A3302A" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#ah-r)"/>
+  <g font-size="15" font-weight="700"><text x="245" y="84" fill="#1C6B72">đơn giản</text><text x="245" y="300" fill="#48515E">phức tạp</text><text x="742" y="84" fill="#1C6B72">có</text><text x="640" y="230" fill="#A3302A" text-anchor="end">không → chuyển lên</text><text x="927" y="176" fill="#1C6B72" text-anchor="middle">đạt</text><text x="560" y="366" fill="#A3302A">trượt → sinh lại</text></g>
+</svg>
+<p style="font-size:20px;line-height:1.42;color:#48515E"><b style="color:#16202E">Chi phí:</b> số liệu công bố cho thấy tiết kiệm khoảng 60% khi đa số câu hỏi là đơn giản — <b style="color:#16202E">hãy đo tỷ lệ chuyển lên của chính bạn</b> thay vì mượn con số đó.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:18px 22px;border:1px solid #D9DBD4;border-top:5px solid #6B4A0C;border-radius:12px">
+<p style="font-size:24px;font-weight:700">Judge ≠ người viết</p>
+<p style="font-size:20px;line-height:1.42;color:#48515E"><b style="color:#16202E">LLM-as-judge</b> <span class="aka">(chấm tự động)</span>: một model chấm điểm câu trả lời. Model chấm <b style="color:#16202E">output của chính nó</b> sẽ thiên lệch lên — hãy dùng model khác, hoặc ít nhất một pipeline khác.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;background:#16202E;padding:18px 22px;border-radius:12px">
+<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B34A">Các case</p>
+<p style="font-size:19px;line-height:1.42;color:#BFD0D8"><b style="color:#F6F6F2">Aclaris (cohort 2):</b> writer agent + verifier độc lập trước COMMIT → Hit Rate 0.91, Groundedness 0.96.</p>
+<p style="font-size:19px;line-height:1.42;color:#BFD0D8"><b style="color:#F6F6F2">NurA (cohort 2):</b> kiểm tra nhiều lớp — từ khoá → phân loại ý định → grounding guard → output guard.</p>
+<p style="font-size:19px;line-height:1.42;color:#BFD0D8"><b style="color:#F6F6F2">VibeMaster (009):</b> một chỉ số độ chính xác trích dẫn đếm được hơn hẳn câu hỏi “có tốt không?”.</p>
+</div>
+<p style="font-size:19px;line-height:1.42;color:#1C6B72"><b>Quy tắc:</b> tách người viết khỏi người chấm — ở mức model và ở mức node.</p>
+</div>
+</div>
+<aside>Mục 5.2 nói về dùng nhiều hơn một model. Ý thứ nhất, cascade routing. Định nghĩa: một model rẻ trả lời trước, và chỉ những request có độ tin cậy thấp, hoặc phức tạp ngay từ đầu, mới chuyển lên model mạnh. Lập luận của chương 4: dùng một model flagship cho mọi request là lãng phí, vì đa số câu hỏi của người dùng — FAQ, tra cứu đơn giản — không cần tới nó.
+
+Đi theo hình, là luồng của chương 4. Một router gửi câu hỏi đơn giản tới model rẻ và câu phức tạp thẳng tới model mạnh. Câu trả lời của model rẻ đi kèm điểm tin cậy; nếu từ 0.7 trở lên thì đi tiếp; nếu không, request chuyển lên model mạnh. Mọi câu trả lời sau đó tới một judge — một model thứ ba chấm điểm. Nếu judge cho qua, người dùng nhận được; nếu không, model mạnh sinh lại.
+
+Về chi phí: chương 4 dẫn số liệu công bố khoảng 60 phần trăm tiết kiệm ở các hệ thống mà đa số câu hỏi là đơn giản, vì phần lớn request không bao giờ chạm tới model đắt. Nhưng chương 4 nói thêm ngay rằng đội bạn nên đo tỷ lệ chuyển lên của chính mình thay vì mượn số của người khác. Ngưỡng 0.7 cũng vậy, là giá trị mỗi đội phải kiểm tra trên dữ liệu của mình — bài tập 4.8E của chương 4 yêu cầu đúng điều đó.
+
+Cột phải là ý thứ hai: judge không được là người viết. Khi một model chấm output của chính nó, nó có xu hướng chấm cao hơn so với model khác. Vì vậy hãy dùng một model khác làm judge, hoặc ít nhất một pipeline khác.
+
+Ba case lấy từ chương 4. Aclaris tách writer agent khỏi một verifier độc lập và đạt hit rate 0.91 và groundedness 0.96. NurA xếp chồng nhiều lớp kiểm tra, lớp sau bắt những gì lớp trước bỏ sót. VibeMaster định nghĩa một chỉ số độ chính xác trích dẫn đếm được thay vì hỏi LLM câu trả lời có tốt không. Chương 4 để phương pháp LLM-as-judge đầy đủ cho chương 10, về đánh giá.</aside>
+</section>
+
+<!-- ============ 24 · MCP: ARCHITECTURE ============ -->
+<section id="mcp-arch" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p class="eyebrow">Phần 5 · Chọn kiến trúc · 5.3 MCP</p>
+<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">MCP: chuẩn công nghiệp để truy cập tool</h2>
+</div>
+<div style="display:flex;gap:30px;align-items:stretch">
+<div style="width:960px;display:flex;flex-direction:column;gap:14px">
+<svg width="960" height="470" viewBox="0 0 960 470">
+  <g font-size="15" font-weight="700" letter-spacing="2"><text x="110" y="20" text-anchor="middle" fill="#48515E">MCP CLIENTS</text><text x="420" y="20" text-anchor="middle" fill="#1C6B72">PROTOCOL</text><text x="660" y="20" text-anchor="middle" fill="#6B4A0C">MCP SERVERS</text><text x="890" y="20" text-anchor="middle" fill="#48515E">HỆ THỐNG</text></g>
+  <g font-size="19" font-weight="600" text-anchor="middle">
+    <rect x="0" y="40" width="220" height="80" rx="12" fill="#FFFFFF" stroke="#7E8A96" stroke-width="2"/><text x="110" y="87">Claude Code</text>
+    <rect x="0" y="140" width="220" height="80" rx="12" fill="#FFFFFF" stroke="#7E8A96" stroke-width="2"/><text x="110" y="187">Cursor</text>
+    <rect x="0" y="240" width="220" height="80" rx="12" fill="#16202E"/><text x="110" y="276" fill="#F6F6F2">LangGraph app</text><text x="110" y="302" font-size="15" font-weight="400" fill="#BFD0D8">agent của bạn</text>
+    <rect x="0" y="340" width="220" height="80" rx="12" fill="#FFFFFF" stroke="#7E8A96" stroke-width="2"/><text x="110" y="387">ChatGPT, và khác</text>
+  </g>
+  <rect x="340" y="40" width="160" height="380" rx="16" fill="#1C6B72"/>
+  <text x="420" y="190" text-anchor="middle" font-size="34" font-weight="700" fill="#FFFFFF">MCP</text>
+  <text x="420" y="224" text-anchor="middle" font-size="16" fill="#E7F0F1">JSON-RPC</text>
+  <text x="420" y="248" text-anchor="middle" font-size="16" fill="#E7F0F1">stdio hoặc HTTP</text>
+  <text x="420" y="290" text-anchor="middle" font-size="15" fill="#BFDADC">liệt kê tool</text><text x="420" y="312" text-anchor="middle" font-size="15" fill="#BFDADC">gọi tool</text>
+  <g font-size="18" font-weight="600" text-anchor="middle" class="mono">
+    <rect x="570" y="40" width="190" height="80" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2"/><text x="665" y="86">web-search</text>
+    <rect x="570" y="140" width="190" height="80" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2"/><text x="665" y="186">github</text>
+    <rect x="570" y="240" width="190" height="80" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2"/><text x="665" y="286">filesystem</text>
+    <rect x="570" y="340" width="190" height="80" rx="12" fill="#F3ECE2" stroke="#6B4A0C" stroke-width="2"/><text x="665" y="386">internal-db</text>
+  </g>
+  <use href="#i-search" x="866" y="56" width="46" height="46" color="#48515E"/>
+  <use href="#i-cloud" x="866" y="156" width="46" height="46" color="#48515E"/>
+  <use href="#i-doc" x="866" y="256" width="46" height="46" color="#48515E"/>
+  <use href="#i-db" x="866" y="356" width="46" height="46" color="#48515E"/>
+  <g stroke="#7E8A96" stroke-width="2.5"><line x1="222" y1="80" x2="336" y2="80" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="222" y1="180" x2="336" y2="180" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="222" y1="280" x2="336" y2="280" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="222" y1="380" x2="336" y2="380" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <line x1="504" y1="80" x2="566" y2="80" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="504" y1="180" x2="566" y2="180" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="504" y1="280" x2="566" y2="280" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="504" y1="380" x2="566" y2="380" marker-start="url(#ah)" marker-end="url(#ah)"/>
+  <line x1="762" y1="80" x2="860" y2="80" marker-end="url(#ah)"/><line x1="762" y1="180" x2="860" y2="180" marker-end="url(#ah)"/><line x1="762" y1="280" x2="860" y2="280" marker-end="url(#ah)"/><line x1="762" y1="380" x2="860" y2="380" marker-end="url(#ah)"/></g>
+  <text x="480" y="458" text-anchor="middle" font-size="19" font-style="italic" fill="#48515E">không có MCP: mỗi client × mỗi API cần connector riêng · có MCP: mỗi server chỉ viết một lần</text>
+</svg>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:10px;background:#16202E;padding:20px 26px;border-left:5px solid #E8B34A;border-radius:12px">
+<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#E8B34A">Định nghĩa · MCP <span style="text-transform:none;letter-spacing:0;font-weight:400;font-style:italic;color:#8E9CAA">(Model Context Protocol)</span></p>
+<p style="font-size:22px;line-height:1.45;color:#F6F6F2">Một <b>giao thức mở</b> chuẩn hoá cách tool được <b>khai báo, khám phá và gọi</b>. Viết tool một lần dưới dạng <b>MCP server</b>; mọi MCP client đều dùng được.</p>
+<p style="font-size:17px;line-height:1.4;color:#8E9CAA">Anthropic, cuối 2024 · nay thuộc Linux Foundation</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:18px 24px;border:1px solid #D9DBD4;border-radius:12px">
+<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#1C6B72">Vì sao quan trọng với đội bạn</p>
+<p style="font-size:20px;line-height:1.4;color:#48515E"><b style="color:#16202E">1 · Viết một lần, dùng mọi nơi:</b> cùng một tool trong Claude Code lúc phát triển và trong app LangGraph khi deploy.</p>
+<p style="font-size:20px;line-height:1.4;color:#48515E"><b style="color:#16202E">2 · Tách quyền hạn:</b> server chạy như một process riêng — giới hạn, ghi log và sandbox nó.</p>
+<p style="font-size:20px;line-height:1.4;color:#48515E"><b style="color:#16202E">3 · Không phụ thuộc ngôn ngữ:</b> server Python, client TypeScript, JSON-RPC ở giữa.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;background:#F3ECE2;padding:16px 24px;border:1px solid #D8C7A8;border-radius:12px">
+<p style="font-size:17px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6B4A0C">Case · Aclaris aiKnowledge Hub (cohort 2)</p>
+<p style="font-size:20px;line-height:1.4;color:#48515E">Hai agent dùng <b style="color:#16202E">MCP tools</b> cho mọi thao tác đọc và ghi tri thức — tách thực thi khỏi suy luận giúp một pipeline dài chạy ổn định.</p>
+</div>
+</div>
+</div>
+<aside>MCP, Model Context Protocol, là câu trả lời của chương 4 cho một câu hỏi thực tế: năm 2026 agent nên lấy tool của mình bằng cách nào? Định nghĩa: một giao thức mở chuẩn hoá cách tool được khai báo, khám phá và gọi. Anthropic công bố nó cuối năm 2024 và từ đó nó đã chuyển sang Linux Foundation; chương 4 gọi nó là chuẩn công nghiệp để truy cập tool.
+
+Đọc hình như một trung tâm. Bên trái là các MCP client — Claude Code, Cursor, app LangGraph của chính bạn, ChatGPT và các client khác. Bên phải là các MCP server, mỗi server bọc một hệ thống: tìm kiếm web, GitHub, hệ thống file, một database nội bộ. Ở giữa là giao thức: message theo JSON-RPC, truyền qua standard input và output với server local, hoặc qua HTTP với server từ xa. Client hỏi server danh sách tool của nó, rồi gọi chúng.
+
+Dòng dưới hình là ý chính. Không có chuẩn thì mỗi client cần một connector riêng tới mỗi API, và dự án nào cũng phải viết lại lớp đó. Có MCP, bạn viết một server, và mọi client nói được MCP có thể dùng ngay.
+
+Thẻ trắng đưa ra ba lý do của chương 4 vì sao điều này quan trọng với một đội dự án. Viết một lần, dùng mọi nơi: tool tìm kiếm bạn dùng trong Claude Code lúc phát triển chính là tool mà app LangGraph đã deploy của bạn gọi. Tách quyền hạn: server là một process riêng, nên bạn có thể giới hạn quyền, ghi log và sandbox nó độc lập với agent. Và nó không phụ thuộc ngôn ngữ: server có thể là Python còn client là TypeScript.
+
+Chương 4 nêu một case của cohort 2: đội Aclaris aiKnowledge Hub dùng MCP tool cho mọi thao tác đọc và ghi tri thức, tách thực thi khỏi suy luận, nhờ đó một pipeline nhiều bước dài vẫn chạy ổn định.</aside>
+</section>
+
+<!-- ============ 25 · MCP: FASTMCP ============ -->
+<section id="mcp-fastmcp" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:104px 128px 110px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:14px">
+<p class="eyebrow">Phần 5 · Chọn kiến trúc · 5.3 MCP</p>
+<h2 style="font-family:'Lora', Georgia, serif;font-size:56px;font-weight:600;line-height:1.1">MCP server với FastMCP — và khi nào nên dùng</h2>
+</div>
+<div style="display:flex;gap:24px;align-items:stretch">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
+<p style="font-size:20px;font-weight:700;color:#6B4A0C">Server · <code>server_search.py</code> <span class="aka" style="font-size:17px">(cung cấp tool)</span></p>
+<pre class="code" style="font-size:18px;line-height:1.4;padding:14px 20px;flex:1"><span class="k">from</span> mcp.server.fastmcp <span class="k">import</span> FastMCP
+
+mcp = FastMCP(<span class="k">"web-search"</span>)
+
+<span class="k">@mcp.tool()</span>
+<span class="k">def</span> web_search(query: str, max_results: int = 5) -> str:
+    <span class="c">"""Tìm kiếm web cho một truy vấn.
+
+    Args:
+        query: truy vấn tìm kiếm cụ thể, rõ ràng
+        max_results: 1-10, mặc định 5
+    """</span>
+    <span class="k">return</span> f<span class="k">"[Results for '{query}']: ..."</span>
+
+<span class="k">if</span> __name__ == <span class="k">"__main__"</span>:
+    mcp.run(transport=<span class="k">"stdio"</span>)   <span class="c"># local, qua stdin/stdout</span></pre>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:10px">
+<p style="font-size:20px;font-weight:700;color:#1C6B72">Client · LangGraph agent <span class="aka" style="font-size:17px">(dùng tool)</span></p>
+<pre class="code" style="font-size:18px;line-height:1.4;padding:14px 20px;flex:1"><span class="k">from</span> langchain_mcp_adapters.client <span class="k">import</span> MultiServerMCPClient
+
+<span class="k">async with</span> MultiServerMCPClient({
+    <span class="k">"web-search"</span>: {
+        <span class="k">"command"</span>: <span class="k">"python"</span>,
+        <span class="k">"args"</span>: [<span class="k">"server_search.py"</span>],
+        <span class="k">"transport"</span>: <span class="k">"stdio"</span>,
+    }
+}) <span class="k">as</span> client:
+    tools = client.get_tools()     <span class="c"># MCP → tool LangChain</span>
+    agent = create_react_agent(llm, tools)
+    <span class="k">await</span> agent.ainvoke({<span class="k">"messages"</span>: [
+        (<span class="k">"user"</span>, <span class="k">"GDP Việt Nam 2024 là bao nhiêu?"</span>)]})</pre>
+</div>
+</div>
+<table style="font-size:20px;line-height:1.35;background:#FFFFFF;border:1px solid #D9DBD4;border-radius:12px">
+<tr style="background:#16202E;color:#F6F6F2"><th style="padding:11px 22px;border-bottom:none">Tình huống</th><th style="padding:11px 22px;border-bottom:none;width:440px;color:#E8B34A">Chọn</th></tr>
+<tr><td style="padding:10px 22px;color:#48515E">Tool nội bộ, chỉ agent của bạn dùng, logic đơn giản</td><td style="padding:10px 22px"><b>Dùng <code>@tool</code></b> — ít lớp hơn</td></tr>
+<tr><td style="padding:10px 22px;color:#48515E">Cùng một tool ở nhiều môi trường (CLI lúc dev + app đã deploy)</td><td style="padding:10px 22px"><b>MCP server</b></td></tr>
+<tr><td style="padding:10px 22px;color:#48515E">Truy cập nhạy cảm (DB nội bộ, API trả phí): tách quyền và log</td><td style="padding:10px 22px"><b>MCP server</b></td></tr>
+<tr><td style="padding:10px 22px;color:#48515E">Đã có MCP server dựng sẵn (GitHub, filesystem, browser, Slack)</td><td style="padding:10px 22px"><b>Luôn dùng MCP</b> — đừng viết lại</td></tr>
+</table>
+<aside>Slide này cho thấy một MCP server nhỏ tới mức nào, và khi nào đáng viết một cái.
+
+Trái: server, ví dụ của chương 4. FastMCP là thư viện Python mức cao để viết MCP server. Tạo server với một cái tên, gắn decorator mcp.tool cho một hàm — y như @tool của LangChain, cùng lời khuyên về docstring rõ ràng và type hint — rồi chạy. Transport stdio nghĩa là server nói chuyện qua standard input và output, nên client khởi động nó như một process local.
+
+Phải: phía client, bên trong một LangGraph agent, dùng package langchain-mcp-adapters. MultiServerMCPClient được chỉ cách khởi động từng server: lệnh, đối số và transport. get_tools chuyển các MCP tool của server thành tool LangChain bình thường, và từ đó mọi thứ đều quen thuộc — create_react_agent, rồi invoke với một câu hỏi. Code của agent không biết, cũng không cần biết, tool nằm ở một process khác.
+
+Bảng là hướng dẫn ra quyết định của chương 4, và là phần nên thảo luận với các đội. Nếu tool là nội bộ, chỉ agent của bạn dùng, logic đơn giản, thì @tool thường tốt hơn: ít lớp trừu tượng hơn. Chọn MCP server khi cùng một tool phải chạy ở nhiều môi trường, hoặc khi nó chạm vào thứ nhạy cảm — một database nội bộ, một API trả phí — và bạn muốn quyền hạn và log của nó tách khỏi agent. Còn nếu đã có MCP server dựng sẵn, cho GitHub, filesystem, browser hay Slack, thì luôn dùng nó thay vì tự viết.
+
+Chương 4 kết thúc phần này với bài tập 4.8A–B: biến tool web_search ở mục 3.1 thành một MCP server, gọi nó từ một client, và viết năm dòng về tool nào trong dự án của bạn nên là MCP và vì sao. Quyết định đó thuộc về đội.</aside>
+</section>
+
 <!-- ============ 31a · EXERCISE 4.3: BRIEF ============ -->
 <section id="ex43-brief" data-transition="push" style="background:#F6F6F2;color:#16202E;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:70px 128px 74px;display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;flex-direction:column;gap:10px">
-<p class="eyebrow ex">Bài tập 4.3 · Trung bình+ · sau phần 9–15</p>
+<p class="eyebrow ex">Bài tập 4.3 · Trung bình+ · sau phần 4 và 5</p>
 <h2 style="font-family:'Lora', Georgia, serif;font-size:48px;font-weight:600;line-height:1.1">Làm cho reviewer chạy an toàn: lối ra, điểm dừng chờ duyệt, lỗi, test</h2>
 </div>
 <div style="flex:1;display:flex;gap:24px;align-items:stretch">
@@ -2740,7 +2291,7 @@ Khung đỏ là cảnh báo của chương 4: đừng test agent bằng cách g�
 <div class="card" style="border-left-color:#E8B34A">
 <p class="lb" style="color:#6B4A0C">② Input &amp; công cụ</p>
 <div class="inp" style="font-size:16px">
-<b>Kiến thức</b><span>harness, loop engineering, orchestration, multi-LLM, xử lý lỗi, kiểm thử (phần 9–15)</span>
+<b>Kiến thức</b><span>harness, loop engineering, xử lý lỗi, kiểm thử (phần 4) · orchestration, multi-LLM (phần 5)</span>
 <b>Tools</b><span>Claude Code · LangGraph checkpointer + <code>interrupt</code> · <code>RetryPolicy</code> · pytest + mock · <code>/code-review</code></span>
 <b>Tệp</b><span><code class="path">de-bai.md</code> TC1–TC6 · <code class="path">API.md</code> endpoint approve (BT 1.3) · graph BT 4.2 · 2 đề cương tự tạo</span>
 </div>
@@ -2801,13 +2352,13 @@ Khung đỏ là cảnh báo của chương 4: đừng test agent bằng cách g�
 <p class="nt">ADR: trả lời “chain, router, graph hay multi-agent?” với hai yêu cầu làm bằng chứng — de-bai.md đã loại multi-agent.</p>
 </div>
 </div>
-<aside>Bài tập 4.3 là bài khó nhất trong ba bài, sau phần 9 đến 15. Nó xây năng lực B, reviewer đề cương, và chủ đề thật sự của nó là mọi thứ quanh model: harness.
+<aside>Bài tập 4.3 là bài khó nhất trong ba bài, sau phần 4 và 5. Nó xây năng lực B, reviewer đề cương, và chủ đề thật sự của nó là mọi thứ quanh model: harness.
 
-Nhiệm vụ có năm phần. Flow lấy thẳng từ bản vẽ AGENT.md của bài tập 1.4: đọc đề cương, kiểm tra lần lượt sáu tiêu chí trong de-bai.md, soạn báo cáo nháp ở trạng thái PENDING, rồi dừng chờ giảng viên. Lối ra là bốn lớp dừng ở phần 11, áp vào vòng lặp qua các tiêu chí. Phê duyệt là một điểm dừng thật, xây bằng checkpointer và interrupt, nên không có gì tự công bố báo cáo được — đúng điều de-bai.md kiểm tra. Lỗi được xử lý ở ba mức của phần 14. Và quyết định là một architecture decision record, giống bài tập 4.8C–D của chương 4: MT-01 cần chain, router, graph hay nhiều agent, với hai yêu cầu làm bằng chứng.
+Nhiệm vụ có năm phần. Flow lấy thẳng từ bản vẽ AGENT.md của bài tập 1.4: đọc đề cương, kiểm tra lần lượt sáu tiêu chí trong de-bai.md, soạn báo cáo nháp ở trạng thái PENDING, rồi dừng chờ giảng viên. Lối ra là bốn lớp dừng ở mục 4.2, áp vào vòng lặp qua các tiêu chí. Phê duyệt là một điểm dừng thật, xây bằng checkpointer và interrupt, nên không có gì tự công bố báo cáo được — đúng điều de-bai.md kiểm tra. Lỗi được xử lý ở ba mức của mục 4.3. Và quyết định là một architecture decision record, giống bài tập 4.8C–D của chương 4: MT-01 cần chain, router, graph hay nhiều agent, với hai yêu cầu làm bằng chứng.
 
 Hình là một thiết kế khả dĩ. Mũi tên đứt nét màu xanh là vòng lặp qua các tiêu chí. Hai đường đỏ dẫn tới finalize_with_partial: hết bước hoặc hết ngân sách, và một lỗi vẫn còn sau ba lần thử lại. Node đó vẫn tạo ra một báo cáo PENDING đánh dấu cần người xem, nên lượt chạy luôn tới END và giảng viên luôn là người quyết định.
 
-Bảng là phần quan trọng nhất của output. Mỗi dòng là một giới hạn do đội chọn — slide cố ý không đưa con số — và một test chứng minh giới hạn đó hoạt động, dùng LLM giả lập như phần 15 khuyên. Bài học của phần 13 cũng áp dụng nếu đội thêm judge: judge không được là người viết.
+Bảng là phần quan trọng nhất của output. Mỗi dòng là một giới hạn do đội chọn — slide cố ý không đưa con số — và một test chứng minh giới hạn đó hoạt động, dùng LLM giả lập như mục 4.4 khuyên. Bài học của mục 5.2 cũng áp dụng nếu đội thêm judge: judge không được là người viết.
 
 Mentor không chọn N hay ngân sách thay đội. Hãy hỏi họ sẽ biết con số đó đúng bằng cách nào.</aside>
 </section>
@@ -2846,9 +2397,9 @@ Mentor không chọn N hay ngân sách thay đội. Hãy hỏi họ sẽ biết 
 </div>
 <aside>Tám bước: ba bước hôm nay, phần còn lại trong các buổi sau.
 
-Bước 1 là một quyết định, và nó làm tay. Claude liệt kê các yêu cầu của reviewer cần vòng lặp, điểm dừng hay rẽ nhánh, và so sánh chain với graph — nhưng được dặn không chọn. Đội viết và ký bản ghi quyết định. Nếu câu trả lời thành thật là một cấu trúc đơn giản hơn là đủ, đó là kết quả tốt, như case NexusEdu ở phần 12 đã cho thấy.
+Bước 1 là một quyết định, và nó làm tay. Claude liệt kê các yêu cầu của reviewer cần vòng lặp, điểm dừng hay rẽ nhánh, và so sánh chain với graph — nhưng được dặn không chọn. Đội viết và ký bản ghi quyết định. Nếu câu trả lời thành thật là một cấu trúc đơn giản hơn là đủ, đó là kết quả tốt, như case NexusEdu ở mục 5.1 đã cho thấy.
 
-Bước 2 xây một harness cho cả dự án, như phần 9 khuyên để chống pattern drift: các giới hạn, retry policy và định dạng lỗi nằm trong một file mà cả hai graph cùng dùng. Các con số do đội đặt. Bước 3 xây flow reviewer trong plan mode, mỗi prompt một node; tiêu chí nào kiểm tra được bằng code thường — độ dài câu cho TC6, thiếu năm xuất bản cho TC5 — thì nên làm bằng code, vì code rẻ hơn và deterministic.
+Bước 2 xây một harness cho cả dự án, như mục 4.1 khuyên để chống pattern drift: các giới hạn, retry policy và định dạng lỗi nằm trong một file mà cả hai graph cùng dùng. Các con số do đội đặt. Bước 3 xây flow reviewer trong plan mode, mỗi prompt một node; tiêu chí nào kiểm tra được bằng code thường — độ dài câu cho TC6, thiếu năm xuất bản cho TC5 — thì nên làm bằng code, vì code rẻ hơn và deterministic.
 
 Các bước sau thêm điểm dừng chờ duyệt, phần người học review từng dòng vì đó là dòng de-bai.md kiểm tra; các lối ra và các mức xử lý lỗi, mỗi thứ một test từ bảng; test cả graph với hai đề cương tự tạo; một vòng review trong đó một đồng đội chủ động thử công bố mà không qua duyệt; và vòng đánh giá đầu tiên hướng tới bốn mươi lăm golden case.
 
@@ -2871,12 +2422,12 @@ Khung đỏ: quyết định, các con số và việc phê duyệt vẫn nằm 
 <div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">7</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">Thiết kế graph</b> state → node → edge tuyến tính → vòng lặp có điểm dừng.</p></div>
 <div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">8</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">RAG</b> neo câu trả lời vào tài liệu của bạn, không cần fine-tuning.</p></div>
 <div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">9</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">Harness</b> phần cơ thể quanh model, giữ ở một chỗ để chống drift.</p></div>
-<div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">10</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">MCP</b> viết tool một lần dưới dạng server; mọi client đều dùng được.</p></div>
-<div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">11</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">Vòng lặp</b> dừng bằng code: số vòng tối đa, ngân sách, tự kiểm tra, escape hatch.</p></div>
-<div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">12</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">Orchestration</b> chain → router → graph → multi-agent: bậc thấp nhất còn phù hợp.</p></div>
-<div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">13</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">Multi-LLM</b> model rẻ trước; judge khác người viết.</p></div>
-<div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">14</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">Lỗi</b> ba lớp — tool, node, graph: thất bại nhẹ nhàng.</p></div>
-<div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">15</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">Kiểm thử</b> tháp kiểm thử với LLM giả lập; không bao giờ test trên LLM thật.</p></div>
+<div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">10</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">Vòng lặp</b> dừng bằng code: số vòng tối đa, ngân sách, tự kiểm tra, escape hatch.</p></div>
+<div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">11</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">Lỗi</b> ba lớp — tool, node, graph: thất bại nhẹ nhàng.</p></div>
+<div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">12</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">Kiểm thử</b> tháp kiểm thử với LLM giả lập; không bao giờ test trên LLM thật.</p></div>
+<div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">13</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">Orchestration</b> chain → router → graph → multi-agent: bậc thấp nhất còn phù hợp.</p></div>
+<div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">14</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">Multi-LLM</b> model rẻ trước; judge khác người viết.</p></div>
+<div style="display:flex;gap:14px;align-items:baseline;background:#1E2B3C;padding:10px 18px;border-left:4px solid #E8B34A;border-radius:10px"><p style="font-size:22px;font-weight:700;color:#E8B34A;width:30px;flex:none">15</p><p style="font-size:18px;line-height:1.38;color:#BFD0D8"><b style="color:#F6F6F2">MCP</b> viết tool một lần dưới dạng server; mọi client đều dùng được.</p></div>
 </div>
 <div style="display:flex;gap:28px;align-items:stretch">
 <div style="flex:1;display:flex;flex-direction:column;gap:8px">
@@ -2896,7 +2447,7 @@ Khung đỏ: quyết định, các con số và việc phê duyệt vẫn nằm 
 <p style="font-size:19px;line-height:1.4;color:#16202E">Với dự án của bạn: chain, router, graph hay multi-agent — và cái gì dừng từng vòng lặp? Nêu bằng chứng.</p>
 </div>
 </div>
-<aside>Khép lại bằng cách đọc mười lăm ý chính — mỗi phần một ý — rồi mở phần thảo luận. Nếu thiếu thời gian, chỉ đọc ý 1, 7, 11 và 12: khi nào dùng agent, thiết kế graph thế nào, mọi vòng lặp dừng ra sao, và chọn bậc orchestration thấp nhất còn phù hợp.
+<aside>Khép lại bằng cách đọc mười lăm ý chính — mỗi mục một ý — rồi mở phần thảo luận. Nếu thiếu thời gian, chỉ đọc ý 1, 7, 10 và 13: khi nào dùng agent, thiết kế graph thế nào, mọi vòng lặp dừng ra sao, và chọn bậc orchestration thấp nhất còn phù hợp.
 
 Khung vàng là câu hỏi để lại cho từng đội. Họ cần tự quyết cho dự án của mình là cần chain, router, graph hay multi-agent, và gọi tên điều kiện dừng của mọi vòng lặp — kèm bằng chứng từ yêu cầu của họ. Quyết định đó là của họ; việc của mentor là hỏi bằng chứng.
 
@@ -2918,7 +2469,7 @@ Tài liệu tham khảo đầu tiên là chương gốc, nằm trong repo ở do
 <div id="notes"><h4>Ghi chú người trình bày</h4><div id="notesbody"></div></div>
 <script>
 (function () {
-  var SECTIONS = {"cover": "Chương 4 — AI Agent với LangGraph", "ag-basics": "Phần 1 — Agent", "state-def": "Phần 2 — State", "node-def": "Phần 3 — Node", "edges": "Phần 4 — Edge", "ex41-brief": "Bài tập 4.1 — Thiết kế graph và khung", "tools-def": "Phần 5 — Tool", "react-loop": "Phần 6 — ReAct Pattern", "graph-arch": "Phần 7 — Thiết kế Graph", "rag-arch": "Phần 8 — RAG", "ex42-brief": "Bài tập 4.2 — Tool, RAG, trích nguồn", "harness-arch": "Phần 9 — Harness Engineering", "mcp-arch": "Phần 10 — MCP", "loop-layers": "Phần 11 — Loop Engineering", "orchestration": "Phần 12 — Graph Orchestration", "multi-llm": "Phần 13 — Multi-LLM", "errors": "Phần 14 — Xử lý lỗi", "testing": "Phần 15 — Kiểm thử Agent", "ex43-brief": "Bài tập 4.3 — Reviewer an toàn", "summary": "Tổng kết · Hỏi đáp · Tài liệu"};
+  var SECTIONS = {"cover": "Chương 4 — AI Agent với LangGraph", "b3-recap": "Phần 1 — Nền", "state-def": "Phần 2 — Dựng graph · State", "node-def": "Phần 2 — Dựng graph · Node", "edges": "Phần 2 — Dựng graph · Edge", "ex41-brief": "Bài tập 4.1 — Thiết kế graph và khung", "tools-def": "Phần 3 — Agent hành động · Tool", "react-loop": "Phần 3 — Agent hành động · ReAct", "graph-arch": "Phần 3 — Agent hành động · Thiết kế graph", "rag-graph": "Phần 3 — Agent hành động · RAG", "ex42-brief": "Bài tập 4.2 — Tool, RAG, trích nguồn", "harness-arch": "Phần 4 — Vận hành an toàn · Harness", "loop-layers": "Phần 4 — Vận hành an toàn · Loop", "errors": "Phần 4 — Vận hành an toàn · Xử lý lỗi", "testing": "Phần 4 — Vận hành an toàn · Kiểm thử", "orchestration": "Phần 5 — Chọn kiến trúc · Orchestration", "multi-llm": "Phần 5 — Chọn kiến trúc · Multi-LLM", "mcp-arch": "Phần 5 — Chọn kiến trúc · MCP", "ex43-brief": "Bài tập 4.3 — Reviewer an toàn", "summary": "Tổng kết · Hỏi đáp · Tài liệu"};
   var stage = document.getElementById('stage');
   var slides = Array.prototype.slice.call(stage.querySelectorAll(':scope > section'));
   var notesBody = document.getElementById('notesbody');
