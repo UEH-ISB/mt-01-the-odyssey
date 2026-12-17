@@ -20,6 +20,7 @@ Syllabus + nội dung môn → AI sinh câu hỏi, gắn ULO, gợi ý trọng s
 | G2. Sinh viên biết mức đạt từng ULO và vì sao | Mỗi con số mở ra được bảng câu hỏi × trọng số đã tạo ra nó |
 | G3. Sinh viên được chỉ đúng chỗ cần đọc | Mỗi gợi ý kèm vị trí trong nội dung môn; không có đoạn khớp thì nói rõ, không đoán |
 | G4. Giảng viên thấy lỗ hổng của chính bộ đề | Bảng độ phủ: ULO nào chưa có câu đã duyệt |
+| G5. Cả hai vai thấy ULO có tiến lên qua các session không | Mức đạt từng ULO theo thời gian, cho từng sinh viên và cả lớp |
 
 ## 2. User personas
 
@@ -59,6 +60,11 @@ Tiêu chí chấp nhận viết để **test được**. P0 = cần cho "Accepta
 | US12 | Là người dùng, khi mở trang ngoài quyền tôi muốn biết lý do | Trang 403 nói vai nào được làm việc đó; không có gì bị thay đổi | P0 | 403 |
 | US13 | Là giảng viên, tôi muốn xem mức đạt ULO của lớp mình | Trung bình lớp theo ULO và bảng từng sinh viên; chỉ lớp mình | P1 | Kết quả lớp |
 | US14 | Là giảng viên, tôi muốn từ chối hoặc sửa nội dung một câu AI sinh | — | P2 | Test bank |
+| US15 | Là sinh viên, tôi muốn xem tiến độ từng ULO qua các lần nộp, để biết mình có tiến lên không | Mỗi ULO có một chuỗi mức đạt theo lần nộp (assignment chính và bù), ghi rõ lần nộp nào, session nào; ULO chưa có câu đo hiện "0 câu" | P1 | Kết quả ULO |
+| US16 | Là giảng viên, tôi muốn xem tiến độ ULO của cả lớp qua các session, để biết ULO nào cả lớp chưa tiến | Mỗi ULO: trung bình lớp sau từng session và số sinh viên đang thiếu; chỉ lớp mình, lớp khác → 403 | P1 | Kết quả lớp |
+| US17 | Là giảng viên, tôi muốn biết sinh viên nào đang thiếu ULO nào, để nhắc đúng người | Lọc theo ULO → danh sách sinh viên đang thiếu, kèm số assignment bù đã làm và đã tick đọc gợi ý chưa | P1 | Kết quả lớp |
+| US18 | Là giảng viên, tôi muốn mở tiến độ của một sinh viên trong lớp | Thấy đúng những gì sinh viên đó thấy ở US8, US9, US15 (kể cả "Vì sao?"); sinh viên lớp khác → 403 | P1 | Kết quả lớp → chi tiết sinh viên |
+| US19 | Là sinh viên, tôi muốn biết mình còn bao nhiêu thời gian làm bài; hết giờ thì bài tự nộp với các câu đã trả lời | Đồng hồ đếm ngược luôn hiện trên trang Assignment; giờ bắt đầu và hạn nộp do **server** ghi, bài nộp sau hạn bị từ chối; hết giờ → tự nộp, không qua hộp xác nhận US7, rồi báo rõ là đã nộp tự động; tải lại trang không làm lại từ đầu | P1 | Assignment |
 
 ## 4. Luồng chính (happy path)
 
@@ -92,7 +98,7 @@ stateDiagram-v2
 |---|---|---|---|---|
 | **Duyệt câu hỏi** | Câu sai hoặc trọng số sai sẽ tới sinh viên và làm sai mức đạt ULO | Hộp thoại trên Test bank | Nội dung câu, đáp án đúng, ULO × trọng số, số câu, "sinh viên sẽ nhận các câu này", "câu đã duyệt không sửa được trọng số" | Chỉ giảng viên của môn; vai khác → **403**. `APPROVED` chỉ đạt được qua endpoint này |
 | **Sửa trọng số** | Đổi cách tính mức đạt | Ngay trên thẻ câu hỏi, chỉ khi `PENDING` | Trọng số từng ULO và tổng | Chỉ giảng viên của môn; câu `APPROVED` → **409** *(giả định)* |
-| **Nộp assignment** | Bài đã nộp không sửa được *(giả định)* | Hộp thoại trên Assignment | Số câu chưa trả lời và là câu nào | Chỉ chính sinh viên đó; chỉ nhận câu `APPROVED` |
+| **Nộp assignment** | Bài đã nộp không sửa được *(giả định)* | Hộp thoại trên Assignment; hết giờ thì tự nộp, không hỏi (US19) | Số câu chưa trả lời và là câu nào; thời gian còn lại | Chỉ chính sinh viên đó; chỉ nhận câu `APPROVED` |
 | **Nộp môn học** | Tốn lượt gọi LLM; sinh thêm câu vào test bank | Nút gửi trên trang Nộp môn học | Tên 2 file, ghi chú "câu sinh ra ở `PENDING`" | Chỉ giảng viên của môn; câu mới không ghi đè câu cũ *(giả định)* |
 
 ## 6. Xử lý lỗi & giới hạn
@@ -110,6 +116,8 @@ Câu chữ dưới đây là câu người dùng đọc trên màn hình.
 | Không có đoạn đọc khớp | "Chưa có bài đọc để gợi ý cho câu 1.8. Nội dung môn chưa có đoạn nào khớp với câu này, nên hệ thống không gợi ý gì thay vì đoán. Hãy hỏi giảng viên phần này." |
 | Lưu trọng số thất bại | "Không lưu được trọng số của câu 2.11. Mất kết nối tới server. Giá trị bạn nhập vẫn còn trên trang." + *Lưu lại* |
 | Nộp bài thất bại | "Chưa nộp được bài. Mất kết nối tới server. Câu trả lời của bạn vẫn còn trên trang." + *Nộp lại* |
+| Còn ít thời gian | "Còn 2 phút. Hết giờ, bài sẽ được nộp với các câu bạn đã trả lời." |
+| Hết giờ, bài tự nộp | "Đã hết giờ. Bài của bạn đã được nộp tự động với 8/10 câu đã trả lời; 2 câu bỏ trống tính như sai." |
 | Sai mật khẩu | "Sai tên đăng nhập hoặc mật khẩu. Tên đăng nhập vẫn được giữ, bạn chỉ cần nhập lại mật khẩu." |
 | Ngoài quyền | Trang 403 nói rõ vai nào được làm việc đó và "Không có dữ liệu nào bị thay đổi." |
 
@@ -203,5 +211,7 @@ Cột "Bản nháp đang tạm làm" nói thật hành vi hiện tại của [`w
 | 12 | ~~Đo theo PLO hay ULO?~~ — **đã chốt ULO, bỏ qua PLO** (2026-12-17) | `web/` vẫn ghi nhãn `PLO` | §1, §7; `de-bai.md`, `ui-flow.md`, `api-contract.md`, `web/` còn ghi PLO | xong |
 | 13 | 3/5 ULO trong syllabus mẫu dùng động từ không đo được ("hiểu", "nắm được", "biết được") — gắn câu hỏi vào nguyên văn hay viết lại ULO trước? | Gắn nguyên văn | Gợi ý ULO của AI, độ phủ | Ex 1.3 |
 | 14 | Golden dataset chia bao nhiêu case cho mỗi việc AI; ngưỡng đạt của từng chỉ số eval (brief "Đo thành công bằng gì") | Chưa có dataset | Kết luận eval vòng 1 | trước eval vòng 1 |
+| 15 | "Tiến độ" vẽ theo mỗi lần nộp hay mỗi session? Mỗi điểm là mức đạt **cộng dồn** (công thức §7 lấy lần trả lời mới nhất của mỗi câu) hay mức đạt **riêng** của lần nộp đó? | Chưa có màn hình, chưa có API | US15–US18; `api-contract.md` chưa có endpoint tiến độ | Ex 1.4 |
+| 16 | Thời gian làm bài: bao nhiêu phút cho 10 câu; assignment bù có cùng mức giờ không; câu đã chọn có lưu dần lên server không (mất mạng lúc hết giờ thì mất bài nếu không lưu dần); câu bỏ trống khi tự nộp tính sao (xem dòng 9) | Chưa có đồng hồ | US19, §5 "Nộp assignment", §6 | Ex 1.3 |
 
-Câu 1–6 lấy nguyên từ `de-bai.md` "Cần chốt"; câu 7–11 phát sinh khi dựng màn hình; câu 12–13 phát sinh khi chuyển sang ULO; câu 14 phát sinh khi thiết kế lại chỉ số thành công.
+Câu 1–6 lấy nguyên từ `de-bai.md` "Cần chốt"; câu 7–11 phát sinh khi dựng màn hình; câu 12–13 phát sinh khi chuyển sang ULO; câu 14 phát sinh khi thiết kế lại chỉ số thành công; câu 15 phát sinh khi thêm story theo dõi tiến độ; câu 16 phát sinh khi thêm thời gian làm bài.
