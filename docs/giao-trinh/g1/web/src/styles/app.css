@@ -222,3 +222,15 @@ html, body { overflow-x: clip; }
 .select { min-height: 38px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); font-size: 14px; }
 .timer { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-strong); }
 .timer.low { background: var(--err-soft); color: var(--err); }
+.prog-wrap { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: var(--s5); align-items: center; }
+.radar { margin: 0; display: grid; justify-items: center; gap: var(--s2); }
+.radar svg { width: 100%; max-width: 340px; height: auto; overflow: visible; }
+.radar-axis { font-size: 12px; fill: var(--ink); }
+.radar-tick { font-size: 10px; fill: var(--muted); }
+.radar-none { fill: var(--muted); font-style: italic; }
+.radar-legend { display: flex; gap: var(--s4); font-size: 13px; color: var(--ink-2); }
+@media (max-width: 900px) { .prog-wrap { grid-template-columns: minmax(0, 1fr); } }
+.radar-legend { flex-wrap: wrap; justify-content: center; align-items: center; }
+.radar-legend svg { width: 22px; height: 10px; }
+.prog .delta { flex-wrap: nowrap; white-space: nowrap; }
+.radar-legend > .small { flex-basis: 100%; text-align: center; order: 2; }

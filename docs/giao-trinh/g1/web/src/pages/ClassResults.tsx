@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { api, COURSE, ULOS } from '../lib/api'
 import { useLoad } from '../lib/hooks'
-import { Empty, Failure, Loading, OpenTag, Segmented, pct } from '../components/ui'
+import { Empty, Failure, Loading, OpenTag, Radar, Segmented, pct } from '../components/ui'
 import { ProgressTable, UloCard } from './MyUlo'
 
 // Thang màu 5 bậc cho ô nhiệt; số % luôn hiện kèm nên không phụ thuộc vào màu.
@@ -49,6 +49,8 @@ export default function ClassResults() {
           <h2>Tiến độ ULO của lớp</h2>
           <span className="row small muted">Trung bình lớp, cộng dồn tới hết mỗi session <OpenTag>cộng dồn hay từng lần?</OpenTag></span>
         </div>
+        <div className="prog-wrap">
+        <Radar axes={ULOS} series={data.history} />
         <div className="scroll-x">
           <table className="trace prog">
             <thead>
@@ -64,6 +66,7 @@ export default function ClassResults() {
               ))}
             </tbody>
           </table>
+        </div>
         </div>
         <p className="small muted">"0 câu": chưa có câu đã duyệt nào đo ULO này, nên không có mức đạt (không phải 0%).</p>
       </section>

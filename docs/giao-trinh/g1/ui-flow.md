@@ -41,6 +41,7 @@ Giai đoạn này đo theo **ULO** (chuẩn đầu ra học phần), bỏ qua PL
 
 ![Kết quả lớp](img/09-class-results.png)
 
+- **Spider chart theo ULO:** mỗi trục là một ULO, tâm 0%, vòng ngoài 100%. Vẽ hai lớp: lần đầu (xám, nét đứt) và lần mới nhất (màu brand, tô nền); hình càng phình ra ngoài, càng gần đạt hết. ULO chưa có câu đo (ULO4) có trục mờ và nhãn "0 câu", không bị vẽ như 0%. Rê chuột lên một đỉnh để xem số; bảng bên cạnh giữ đủ mọi lần nộp cho người không đọc được hình.
 - **Sinh viên (US15):** mỗi ULO một chuỗi mức đạt theo lần nộp (*Session 1* → *Bù 1*) và cột *Thay đổi*. Ví dụ ULO3 26% → 71%.
 - **Lớp (US16):** trung bình lớp từng ULO sau mỗi session và số sinh viên đang thiếu. ULO4 hiện "0 câu", không hiện 0%.
 - **Sinh viên đang thiếu (US17):** lọc theo ULO; mỗi dòng có số assignment bù đã làm và đã tick đọc chưa; *Tiến độ* mở màn hình của sinh viên đó.
@@ -153,6 +154,7 @@ Hai đường nét đứt nối hai vai: `AP → SL` (sinh viên chỉ có bài 
 
 ## Bản nháp chưa làm
 
+- Spider chart chỉ vẽ lần đầu và lần mới nhất; có từ 3 lần nộp trở lên thì các lần giữa chỉ có trong bảng.
 - Phân trang hoặc tìm kiếm trong kho đề: bộ lọc đủ cho 32 câu mẫu; kho 100–150 câu mỗi chương sẽ cần thêm.
 - Bấm một điểm trên bảng tiến độ để mở *Vì sao?* của riêng lần nộp đó (PRD §4 bước 10).
 - Lưu dần câu trả lời lên server trong lúc làm bài (PRD §9 dòng 16).

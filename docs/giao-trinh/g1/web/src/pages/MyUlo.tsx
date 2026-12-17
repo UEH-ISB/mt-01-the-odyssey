@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { api, ULOS } from '../lib/api'
 import { useLoad } from '../lib/hooks'
 import type { ProgressPoint, UloResult, Reading } from '../lib/types'
-import { Bar, Empty, Failure, Loading, OpenTag, pct } from '../components/ui'
+import { Bar, Empty, Failure, Loading, OpenTag, Radar, pct } from '../components/ui'
 
 export default function MyUlo() {
   const { status, data, error, forced, reload } = useLoad(() => Promise.all([api.getMyResults(), api.getRecommendations()]))
@@ -177,6 +177,8 @@ export function ProgressTable({ history }: { history: ProgressPoint[] }) {
         <h2>Tiến độ qua các lần nộp</h2>
         <span className="row small muted">Mức đạt cộng dồn sau mỗi lần nộp <OpenTag>cộng dồn hay từng lần?</OpenTag></span>
       </div>
+      <div className="prog-wrap">
+      <Radar axes={ULOS} series={history} />
       <div className="scroll-x">
         <table className="trace prog">
           <thead><tr><th scope="col">ULO</th>{history.map((h) => <th key={h.label} scope="col">{h.label}</th>)}<th scope="col">Thay đổi</th></tr></thead>
@@ -196,6 +198,7 @@ export function ProgressTable({ history }: { history: ProgressPoint[] }) {
             })}
           </tbody>
         </table>
+      </div>
       </div>
     </section>
   )
