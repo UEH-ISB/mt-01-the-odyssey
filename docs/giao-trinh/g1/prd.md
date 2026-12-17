@@ -68,7 +68,7 @@ Tiêu chí chấp nhận viết để **test được**. P0 = cần cho "Accepta
 
 ## 4. Luồng chính (happy path)
 
-Theo "Acceptance demo" của đề bài. Mỗi bước là một màn hình trong [`ui-flow.md`](ui-flow.md).
+Bước 1–9 và 13 theo "Acceptance demo" của đề bài. Bước 10–12 là phần theo dõi tiến độ (US15–US18, P1), nằm ngoài demo. Mỗi bước là một màn hình trong [`ui-flow.md`](ui-flow.md); màn hình tiến độ chưa có ở đó. Các con số dưới đây chỉ để minh hoạ.
 
 1. Giảng viên đăng nhập → **Nộp môn học**: chọn syllabus và nội dung → *Gửi và sinh test bank*.
 2. Màn hình **đang xử lý** hiện 4 bước → xong: "Đã sinh 128 câu cho Chương 1… đang `PENDING`" → *Mở test bank để duyệt*.
@@ -79,7 +79,10 @@ Theo "Acceptance demo" của đề bài. Mỗi bước là một màn hình tron
 7. **Kết quả ULO của tôi**: 2/4 ULO đã đạt, còn thiếu ULO2 và ULO3; mở *Vì sao 26%?* thấy từng câu và trọng số.
 8. **Đọc gì để bù**: hai mục của bài giảng tuần 1 cho ULO2; ULO3 báo "chưa có bài đọc để gợi ý".
 9. Tick *đã đọc xong* → *Làm assignment mới* → 10 câu đã duyệt nhắm vào ULO2, ULO3 → nộp → mức đạt mới kèm chênh lệch so với lần trước.
-10. Mở trang 403 bằng vai sinh viên → *Thử gọi API duyệt* → `POST /questions/2.11/approve → 403`.
+10. **Tiến độ của tôi** (sinh viên): mỗi ULO một chuỗi mức đạt theo lần nộp, ví dụ ULO2 26% (Session 1) → 58% (assignment bù); bấm một điểm thấy lần nộp đó và *Vì sao?*.
+11. Đăng nhập lại vai giảng viên → **Kết quả lớp · Tiến độ**: trung bình lớp từng ULO sau mỗi session và số sinh viên đang thiếu, ví dụ ULO3 cả lớp chưa tiến, 18/30 sinh viên còn thiếu.
+12. Lọc theo ULO3 → danh sách sinh viên đang thiếu, kèm số assignment bù đã làm và đã tick đọc chưa → mở một sinh viên → thấy đúng màn hình tiến độ sinh viên đó thấy ở bước 10. Mở sinh viên lớp khác → 403.
+13. Mở trang 403 bằng vai sinh viên → *Thử gọi API duyệt* → `POST /questions/2.11/approve → 403`.
 
 ## 5. Human-in-the-loop
 
