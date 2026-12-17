@@ -5,7 +5,7 @@ import { api, COURSE } from '../lib/api'
 import { useForced } from '../lib/hooks'
 import { StatusBadge } from '../components/ui'
 
-const STEPS = ['Đọc syllabus, lấy danh sách PLO và session', 'Đọc nội dung môn học', 'Sinh câu hỏi trắc nghiệm', 'Gợi ý PLO và trọng số cho từng câu']
+const STEPS = ['Đọc syllabus, lấy danh sách ULO và chương', 'Đọc nội dung môn học', 'Sinh câu hỏi trắc nghiệm', 'Gợi ý ULO và trọng số cho từng câu']
 const SAMPLE = { syllabus: 'BUS2051-phan-tich-du-lieu.md', content: 'bai-giang-tuan-1-3.pdf' }
 
 type Phase = 'form' | 'loading' | 'done' | 'error'
@@ -60,7 +60,7 @@ export default function Upload() {
       {(phase === 'form' || phase === 'error') && (
         <form className="card stack" onSubmit={(e) => { e.preventDefault(); run() }}>
           <div className="two">
-            <Drop id="syllabus" title="Syllabus" hint="Lấy danh sách PLO của môn và cách chia session"
+            <Drop id="syllabus" title="Syllabus" hint="Lấy danh sách ULO của môn và cách chia chương"
               value={files.syllabus} onPick={(v) => setFiles({ ...files, syllabus: v })} sample={SAMPLE.syllabus} />
             <Drop id="content" title="Nội dung môn học" hint="Nguồn để sinh câu hỏi và nguồn duy nhất để gợi ý bài đọc"
               value={files.content} onPick={(v) => setFiles({ ...files, content: v })} sample={SAMPLE.content} />
@@ -82,7 +82,7 @@ export default function Upload() {
         <div className="card state" role="status" aria-live="polite">
           <div className="ico"><Loader2 className="spin" aria-hidden /></div>
           <h2>Đang sinh test bank…</h2>
-          <p>Thường mất 5–20 giây. Bạn có thể ở lại trang này; chưa có gì được gửi tới sinh viên.</p>
+          <p>Kho 100–150 câu có thể mất vài phút. Bạn có thể ở lại trang này; chưa có gì được gửi tới sinh viên.</p>
           <ol className="steps">
             {STEPS.map((s, i) => (
               <li key={s} className={i < step ? 'done' : i === step ? 'now' : ''}>
@@ -97,7 +97,7 @@ export default function Upload() {
       {phase === 'done' && (
         <div className="card state" role="status">
           <div className="ico" style={{ background: 'var(--ok-soft)', color: 'var(--ok)' }}><CircleCheck aria-hidden /></div>
-          <h2>Đã sinh {created} câu hỏi cho Session 3</h2>
+          <h2>Đã sinh {created} câu cho kho đề Chương 3</h2>
           <p>Cả {created} câu đang ở trạng thái <StatusBadge status="PENDING" />. Sinh viên chỉ nhận câu sau khi bạn xem và duyệt.</p>
           <Link className="btn primary" to="/lecturer/test-bank"><Layers size={18} aria-hidden /> Mở test bank để duyệt</Link>
         </div>

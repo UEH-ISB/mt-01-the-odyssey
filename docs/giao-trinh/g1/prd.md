@@ -77,10 +77,10 @@ Bước 1–9 và 13 theo "Acceptance demo" của đề bài. Bước 10–12 l�
 5. Đăng xuất, đăng nhập vai sinh viên → **Assignment**: session vừa duyệt chuyển từ "Chờ giảng viên duyệt" sang *Bắt đầu · 10 câu* (rút từ kho câu đã duyệt).
 6. Làm 10 câu → *Nộp bài* → **xác nhận nộp** → "Đang tính mức đạt theo từng ULO…".
 7. **Kết quả ULO của tôi**: 2/4 ULO đã đạt, còn thiếu ULO2 và ULO3; mở *Vì sao 26%?* thấy từng câu và trọng số.
-8. **Đọc gì để bù**: hai mục của bài giảng tuần 1 cho ULO2; ULO3 báo "chưa có bài đọc để gợi ý".
+8. **Đọc gì để bù**: hai mục của bài giảng tuần 1 cho ULO3; ULO2 báo "chưa có bài đọc để gợi ý" cho câu 1.8.
 9. Tick *đã đọc xong* → *Làm assignment mới* → 10 câu đã duyệt nhắm vào ULO2, ULO3 → nộp → mức đạt mới kèm chênh lệch so với lần trước.
-10. **Tiến độ của tôi** (sinh viên): mỗi ULO một chuỗi mức đạt theo lần nộp, ví dụ ULO2 26% (Session 1) → 58% (assignment bù); bấm một điểm thấy lần nộp đó và *Vì sao?*.
-11. Đăng nhập lại vai giảng viên → **Kết quả lớp · Tiến độ**: trung bình lớp từng ULO sau mỗi session và số sinh viên đang thiếu, ví dụ ULO3 cả lớp chưa tiến, 18/30 sinh viên còn thiếu.
+10. **Tiến độ của tôi** (sinh viên): mỗi ULO một chuỗi mức đạt theo lần nộp, ví dụ ULO3 26% (Session 1) → 71% (Bù 1); bấm một điểm thấy lần nộp đó và *Vì sao?*.
+11. Đăng nhập lại vai giảng viên → **Kết quả lớp · Tiến độ**: trung bình lớp từng ULO sau mỗi session và số sinh viên đang thiếu, ví dụ ULO2 trung bình lớp 51% sau Session 2, 4/6 sinh viên còn thiếu.
 12. Lọc theo ULO3 → danh sách sinh viên đang thiếu, kèm số assignment bù đã làm và đã tick đọc chưa → mở một sinh viên → thấy đúng màn hình tiến độ sinh viên đó thấy ở bước 10. Mở sinh viên lớp khác → 403.
 13. Mở trang 403 bằng vai sinh viên → *Thử gọi API duyệt* → `POST /questions/2.11/approve → 403`.
 
@@ -144,9 +144,9 @@ Chỉ dùng dữ liệu công khai, mô phỏng hoặc đã ẩn danh. Không d�
 
 > mức đạt(ULO) = Σ trọng số các câu **đúng** có ULO đó ÷ Σ trọng số **mọi câu đã nộp** có ULO đó (mỗi câu lấy lần trả lời mới nhất)
 
-Ví dụ với dữ liệu mẫu, ULO2 của sinh viên Nguyễn An sau Session 1 (bản nháp `web/` vẫn ghi nhãn `PLO`, chưa đổi):
+Ví dụ với dữ liệu mẫu (`web/src/lib/mock.ts`), ULO3 của sinh viên Nguyễn An sau Session 1:
 
-| Câu | Trọng số ULO2 | Kết quả |
+| Câu | Trọng số ULO3 | Kết quả |
 |---|---|---|
 | 1.3 | 0,4 | đúng |
 | 1.4 | 1,0 | sai |
@@ -211,11 +211,11 @@ Cột "Bản nháp đang tạm làm" nói thật hành vi hiện tại của [`w
 | 10 | Có cho sửa trọng số sau khi duyệt, hoặc bỏ duyệt? | Không; server trả 409 | §5 | Ex 1.3 |
 | 11 | Sinh viên có được thấy đáp án đúng sau khi nộp? | Chỉ thấy đúng / sai, không thấy đáp án | Bảng truy vết | Ex 1.3 |
 
-| 12 | ~~Đo theo PLO hay ULO?~~ — **đã chốt ULO, bỏ qua PLO** (2026-12-17) | `web/` vẫn ghi nhãn `PLO` | §1, §7; `de-bai.md`, `ui-flow.md`, `api-contract.md`, `web/` còn ghi PLO | xong |
+| 12 | ~~Đo theo PLO hay ULO?~~ — **đã chốt ULO, bỏ qua PLO** (2026-12-17) | `web/` và `ui-flow.md` đã đổi sang ULO | §1, §7; `de-bai.md`, `api-contract.md` còn ghi PLO | xong |
 | 13 | 3/5 ULO trong syllabus mẫu dùng động từ không đo được ("hiểu", "nắm được", "biết được") — gắn câu hỏi vào nguyên văn hay viết lại ULO trước? | Gắn nguyên văn | Gợi ý ULO của AI, độ phủ | Ex 1.3 |
 | 14 | Golden dataset chia bao nhiêu case cho mỗi việc AI; ngưỡng đạt của từng chỉ số eval (brief "Đo thành công bằng gì") | Chưa có dataset | Kết luận eval vòng 1 | trước eval vòng 1 |
-| 15 | "Tiến độ" vẽ theo mỗi lần nộp hay mỗi session? Mỗi điểm là mức đạt **cộng dồn** (công thức §7 lấy lần trả lời mới nhất của mỗi câu) hay mức đạt **riêng** của lần nộp đó? | Chưa có màn hình, chưa có API | US15–US18; `api-contract.md` chưa có endpoint tiến độ | Ex 1.4 |
-| 16 | Thời gian làm bài: bao nhiêu phút cho 10 câu; assignment bù có cùng mức giờ không; câu đã chọn có lưu dần lên server không (mất mạng lúc hết giờ thì mất bài nếu không lưu dần); câu bỏ trống khi tự nộp tính sao (xem dòng 9) | Chưa có đồng hồ | US19, §5 "Nộp assignment", §6 | Ex 1.3 |
-| 17 | Rút 10 câu từ kho thế nào: ngẫu nhiên hay cân theo ULO; mỗi sinh viên một đề khác nhau hay cả lớp chung một đề; có tránh câu sinh viên đã làm không? Chương và session ứng với nhau ra sao (một chương nhiều session?) | Bản nháp `web/` (`mock.ts`) mỗi session chỉ 10–12 câu mẫu, assignment lấy luôn các câu đã duyệt, chưa có bước rút | US6, US11, mức đạt (đề khác nhau thì trọng số khác nhau), API `getAssignment` | Ex 1.3 |
+| 15 | "Tiến độ" vẽ theo mỗi lần nộp hay mỗi session? Mỗi điểm là mức đạt **cộng dồn** (công thức §7 lấy lần trả lời mới nhất của mỗi câu) hay mức đạt **riêng** của lần nộp đó? | Cộng dồn, mỗi điểm là một lần nộp (sinh viên) hoặc một session (lớp) | US15–US18; `api-contract.md` chưa có endpoint tiến độ | Ex 1.4 |
+| 16 | Thời gian làm bài: bao nhiêu phút cho 10 câu; assignment bù có cùng mức giờ không; câu đã chọn có lưu dần lên server không (mất mạng lúc hết giờ thì mất bài nếu không lưu dần); câu bỏ trống khi tự nộp tính sao (xem dòng 9) | 15 phút cho mọi assignment, kể cả bù; không lưu dần; bỏ trống tính như sai | US19, §5 "Nộp assignment", §6 | Ex 1.3 |
+| 17 | Rút 10 câu từ kho thế nào: ngẫu nhiên hay cân theo ULO; mỗi sinh viên một đề khác nhau hay cả lớp chung một đề; có tránh câu sinh viên đã làm không? Chương và session ứng với nhau ra sao (một chương nhiều session?) | Lấy 10 câu đầu của kho đã duyệt, cả lớp chung một đề; mỗi chương là một session; kho mẫu chỉ 32 câu | US6, US11, mức đạt (đề khác nhau thì trọng số khác nhau), API `getAssignment` | Ex 1.3 |
 
 Câu 1–6 lấy nguyên từ `de-bai.md` "Cần chốt"; câu 7–11 phát sinh khi dựng màn hình; câu 12–13 phát sinh khi chuyển sang ULO; câu 14 phát sinh khi thiết kế lại chỉ số thành công; câu 15 phát sinh khi thêm story theo dõi tiến độ; câu 16 phát sinh khi thêm thời gian làm bài; câu 17 phát sinh khi đổi sang kho đề 100–150 câu mỗi chương.

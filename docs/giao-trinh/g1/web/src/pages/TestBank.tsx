@@ -1,19 +1,21 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AlertTriangle, BookOpen, Check, CircleCheck, Sparkles, UploadCloud } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { api, COURSE, PLOS, SECTIONS, SESSIONS } from '../lib/api'
+import { api, COURSE, ULOS, SECTIONS, SESSIONS } from '../lib/api'
 import { useLoad } from '../lib/hooks'
 import type { Question, Status } from '../lib/types'
 import { Empty, Failure, Loading, Modal, OpenTag, Segmented, StatusBadge } from '../components/ui'
 
 const where = (id: string | null) => SECTIONS.find((s) => s.id === id)?.where
-const sum = (q: Question) => Object.values(q.plos).reduce((a, b) => a + b, 0)
+const sum = (q: Question) => Object.values(q.ulos).reduce((a, b) => a + b, 0)
 
 export default function TestBank() {
   const { status, data, error, forced, reload } = useLoad(() => api.getQuestions(), [], false)
   const [qs, setQs] = useState<Question[]>([])
   const [session, setSession] = useState(0)
   const [filter, setFilter] = useState<'ALL' | Status>('PENDING')
+  const [ulo, setUlo] = useState('')
+  const [section, setSection] = useState('')
   const [picked, setPicked] = useState<Set<string>>(new Set())
   const [asking, setAsking] = useState<string[] | null>(null)
   const [busy, setBusy] = useState(false)
@@ -36,7 +38,7 @@ export default function TestBank() {
 
   const stats = useMemo(() => {
     const done = qs.filter((q) => q.status === 'APPROVED')
-    const cover = PLOS.map((p) => ({ id: p.id, text: p.text, n: done.filter((q) => q.plos[p.id]).length }))
+    const cover = ULOS.map((p) => ({ id: p.id, text: p.text, n: done.filter((q) => q.ulos[p.id]).length }))
     return { total: qs.length, pending: qs.length - done.length, approved: done.length, cover, gaps: cover.filter((c) => !c.n) }
   }, [qs])
 
@@ -48,13 +50,14 @@ export default function TestBank() {
     return (
       <><Head />
         <Empty title="Chưa có môn học nào" action={<Link className="btn primary" to="/lecturer/upload"><UploadCloud size={18} aria-hidden /> Nộp môn học</Link>}>
-          Tải syllabus và nội dung môn lên, hệ thống sẽ sinh câu hỏi gắn PLO để bạn duyệt.
+          Tải syllabus và nội dung môn lên, hệ thống sẽ sinh câu hỏi gắn ULO để bạn duyệt.
         </Empty>
       </>
     )
   }
 
-  const list = qs.filter((q) => (!session || q.session === session) && (filter === 'ALL' || q.status === filter))
+  const list = qs.filter((q) => (!session || q.session === session) && (filter === 'ALL' || q.status === filter)
+    && (!ulo || q.ulos[ulo] !== undefined) && (!section || q.source === section))
   const pendingShown = list.filter((q) => q.status === 'PENDING')
   const allPicked = pendingShown.length > 0 && pendingShown.every((q) => picked.has(q.id))
 
@@ -64,9 +67,9 @@ export default function TestBank() {
     return next
   })
 
-  async function setWeight(id: string, plo: string, weight: number) {
-    setQs((old) => old.map((q) => (q.id === id ? { ...q, plos: { ...q.plos, [plo]: weight } } : q)))
-    await api.updateWeight(id, plo, weight).catch((e) => setToast((e as Error).message))
+  async function setWeight(id: string, ulo: string, weight: number) {
+    setQs((old) => old.map((q) => (q.id === id ? { ...q, ulos: { ...q.ulos, [ulo]: weight } } : q)))
+    await api.updateWeight(id, ulo, weight).catch((e) => setToast((e as Error).message))
   }
 
   async function approve() {
@@ -100,19 +103,19 @@ export default function TestBank() {
       )}
 
       <section className="stats" aria-label="Tổng quan test bank">
-        <div className="card stat"><span className="muted small">Tổng số câu</span><div className="v num">{stats.total}</div></div>
+        <div className="card stat"><span className="muted small">Câu trong kho đề</span><div className="v num">{stats.total}</div></div>
         <div className="card stat warn"><span className="muted small">Chờ duyệt</span><div className="v num">{stats.pending}</div></div>
         <div className="card stat good"><span className="muted small">Đã duyệt</span><div className="v num">{stats.approved}</div></div>
         <div className={`card stat ${stats.gaps.length ? 'bad' : 'good'}`}>
-          <span className="muted small">PLO chưa có câu đã duyệt</span>
-          <div className="v num">{stats.gaps.length}<span className="small muted"> / {PLOS.length}</span></div>
+          <span className="muted small">ULO chưa có câu đã duyệt</span>
+          <div className="v num">{stats.gaps.length}<span className="small muted"> / {ULOS.length}</span></div>
         </div>
       </section>
 
       <section className="card">
         <div className="row between">
-          <h2>Độ phủ PLO của các câu đã duyệt</h2>
-          <span className="small muted">Một câu có thể đo nhiều PLO</span>
+          <h2>Độ phủ ULO của các câu đã duyệt</h2>
+          <span className="small muted">Một câu có thể đo nhiều ULO</span>
         </div>
         <div className="row" style={{ marginTop: 12 }}>
           {stats.cover.map((c) => (
@@ -123,14 +126,24 @@ export default function TestBank() {
         </div>
         {stats.gaps.length > 0 && (
           <p className="small muted" style={{ marginTop: 10 }}>
-            {stats.gaps.map((g) => g.id).join(', ')} chưa có câu nào đo. Sinh viên sẽ không có kết quả cho PLO này.
+            {stats.gaps.map((g) => g.id).join(', ')} chưa có câu nào đo. Sinh viên sẽ không có kết quả cho ULO này.
           </p>
         )}
       </section>
 
       <div className="toolbar">
-        <Segmented label="Session" value={session} onChange={setSession}
-          options={[{ value: 0, label: 'Tất cả' }, ...SESSIONS.map((s) => ({ value: s.id, label: `Session ${s.id}` }))]} />
+        <Segmented label="Chương" value={session} onChange={(v) => { setSession(v); setSection('') }}
+          options={[{ value: 0, label: 'Tất cả chương' }, ...SESSIONS.map((s) => ({ value: s.id, label: `Chương ${s.id}` }))]} />
+        <span className="row">
+          <select className="select" aria-label="Lọc theo ULO" value={ulo} onChange={(e) => setUlo(e.target.value)}>
+            <option value="">Mọi ULO</option>
+            {ULOS.map((u) => <option key={u.id} value={u.id}>{u.id}</option>)}
+          </select>
+          <select className="select" aria-label="Lọc theo mục nội dung" value={section} onChange={(e) => setSection(e.target.value)}>
+            <option value="">Mọi mục nội dung</option>
+            {SECTIONS.filter((x) => !session || x.session === session).map((x) => <option key={x.id} value={x.id}>Mục {x.id} · {x.title}</option>)}
+          </select>
+        </span>
         <Segmented label="Trạng thái" value={filter} onChange={setFilter}
           options={[{ value: 'ALL', label: 'Tất cả' }, { value: 'PENDING', label: 'Chờ duyệt' }, { value: 'APPROVED', label: 'Đã duyệt' }]} />
       </div>
@@ -144,7 +157,7 @@ export default function TestBank() {
         <span className="small muted row"><Sparkles size={14} aria-hidden /> Trọng số do AI gợi ý, chỉ có hiệu lực sau khi bạn duyệt. <OpenTag>tổng có buộc bằng 1?</OpenTag></span>
       </div>
 
-      {!list.length && <Empty title="Không có câu nào khớp bộ lọc">Đổi session hoặc trạng thái để xem câu khác.</Empty>}
+      {!list.length && <Empty title="Không có câu nào khớp bộ lọc">Đổi chương, trạng thái, ULO hoặc mục nội dung để xem câu khác.</Empty>}
 
       {list.map((q) => {
         const pending = q.status === 'PENDING'
@@ -171,12 +184,12 @@ export default function TestBank() {
                 </ul>
               </details>
               <div className="weights">
-                {Object.entries(q.plos).map(([plo, w]) => pending ? (
-                  <label key={plo} className="weight">{plo}
-                    <input type="number" min={0} max={1} step={0.1} value={w} aria-label={`Trọng số ${plo} của câu ${q.id}`}
-                      onChange={(e) => setWeight(q.id, plo, Number(e.target.value))} />
+                {Object.entries(q.ulos).map(([ulo, w]) => pending ? (
+                  <label key={ulo} className="weight">{ulo}
+                    <input type="number" min={0} max={1} step={0.1} value={w} aria-label={`Trọng số ${ulo} của câu ${q.id}`}
+                      onChange={(e) => setWeight(q.id, ulo, Number(e.target.value))} />
                   </label>
-                ) : <span key={plo} className="weight locked">{plo} × {w}</span>)}
+                ) : <span key={ulo} className="weight locked">{ulo} × {w}</span>)}
                 <span className="small muted num">Tổng {sum(q).toFixed(1)}</span>
               </div>
             </div>
@@ -205,12 +218,12 @@ export default function TestBank() {
             <span className="qid">Câu {q.id}</span>
             <p style={{ fontWeight: 500 }}>{q.text}</p>
             <p className="small muted">Đáp án đúng: {q.options[q.answer]}</p>
-            <div className="weights">{Object.entries(q.plos).map(([p, w]) => <span key={p} className="weight locked">{p} × {w}</span>)}</div>
+            <div className="weights">{Object.entries(q.ulos).map(([p, w]) => <span key={p} className="weight locked">{p} × {w}</span>)}</div>
           </div>
         ))}
         <div className="banner note">
           <AlertTriangle size={18} aria-hidden />
-          <div className="grow"><b>Sau khi duyệt, sinh viên sẽ nhận các câu này trong assignment</b> và mức đạt PLO được tính theo trọng số trên. Câu đã duyệt không sửa được trọng số.</div>
+          <div className="grow"><b>Sau khi duyệt, sinh viên sẽ nhận các câu này trong assignment</b> và mức đạt ULO được tính theo trọng số trên. Câu đã duyệt không sửa được trọng số.</div>
         </div>
       </Modal>
 

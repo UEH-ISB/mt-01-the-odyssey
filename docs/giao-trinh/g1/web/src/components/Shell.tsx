@@ -12,7 +12,7 @@ const NAV = {
   ],
   student: [
     { to: '/student/assignment', label: 'Assignment', icon: ClipboardList },
-    { to: '/student/results', label: 'Kết quả PLO', icon: Target },
+    { to: '/student/results', label: 'Kết quả ULO', icon: Target },
   ],
 }
 
@@ -23,10 +23,11 @@ const STATES: [RegExp, string[]][] = [
   [/^\/login/, ['ok', 'loading', 'error']],
   [/test-bank/, ['ok', 'loading', 'empty', 'error', 'confirm']],
   [/upload/, ['ok', 'loading', 'done', 'error']],
+  [/lecturer\/results\/.+/, ['ok', 'loading']],
   [/lecturer\/results/, ['ok', 'loading', 'empty']],
-  [/assignment\/.+/, ['ok', 'loading', 'empty', 'error', 'confirm']],
+  [/assignment\/.+/, ['ok', 'loading', 'empty', 'error', 'confirm', 'warn', 'timeout']],
   [/assignment/, ['ok', 'loading', 'empty']],
-  [/student\/results/, ['ok', 'loading', 'empty']],
+  [/student\/results/, ['ok', 'loading', 'empty', 'auto']],
 ]
 
 /** Bảng chuyển trạng thái của bản nháp; ẩn bằng ?clean=1. Không thuộc sản phẩm. */
@@ -59,7 +60,7 @@ export function Shell({ role }: { role: Role }) {
   return (
     <div className="shell">
       <aside className="side">
-        <Link to={HOME[role]} className="brand"><span className="brand-mark"><RefreshCw size={18} /></span> PLO Loop</Link>
+        <Link to={HOME[role]} className="brand"><span className="brand-mark"><RefreshCw size={18} /></span> ULO Loop</Link>
         <div className="course-box">
           <span className="small">Môn học</span>
           <b>{COURSE.id}</b>
@@ -82,7 +83,7 @@ export function Shell({ role }: { role: Role }) {
 
       <div>
         <header className="mtop">
-          <span className="brand"><span className="brand-mark"><RefreshCw size={16} /></span> PLO Loop</span>
+          <span className="brand"><span className="brand-mark"><RefreshCw size={16} /></span> ULO Loop</span>
           <span className="row small">{user.name}
             <button className="icon-btn" onClick={logout} aria-label="Đăng xuất"><LogOut size={18} /></button>
           </span>

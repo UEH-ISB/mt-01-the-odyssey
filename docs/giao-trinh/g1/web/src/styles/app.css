@@ -137,14 +137,14 @@ details > summary { cursor: pointer; color: var(--brand); font-weight: 500; font
 .letter { width: 28px; height: 28px; border-radius: 8px; background: #e9ebf5; display: grid; place-items: center; font-weight: 700; font-size: 13px; flex: none; }
 .answer:has(input:checked) .letter { background: var(--brand); color: #fff; }
 
-/* ---- Kết quả PLO ---- */
+/* ---- Kết quả ULO ---- */
 .hero { background: linear-gradient(135deg, #1b1e45 0%, #3443bd 100%); color: #fff; border: 0; display: grid; grid-template-columns: 1fr auto; gap: var(--s5); align-items: center; }
 .hero .big { font-size: 44px; font-weight: 700; line-height: 1; }
 .hero .muted { color: #c9cdf5; }
 .hero .open-tag { background: rgba(255, 255, 255, 0.14); color: #ffe3a3; border-color: rgba(255, 227, 163, 0.5); }
-.plo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
-.plo-card { display: grid; gap: 10px; align-content: start; }
-.plo-card.miss { border-color: #f0b8ae; }
+.ulo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+.ulo-card { display: grid; gap: 10px; align-content: start; }
+.ulo-card.miss { border-color: #f0b8ae; }
 .pct { font-size: 28px; font-weight: 700; line-height: 1; }
 .delta { font-size: 13px; font-weight: 700; color: var(--ok); }
 .delta.down { color: var(--err); }
@@ -196,7 +196,7 @@ table.heat td { text-align: center; padding: 10px 6px; border-radius: 8px; font-
   .card { padding: var(--s4); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3); }
   .stat .v { font-size: 24px; }
-  .two, .plo-grid { grid-template-columns: minmax(0, 1fr); }
+  .two, .ulo-grid { grid-template-columns: minmax(0, 1fr); }
   .qcard { grid-template-columns: auto 1fr; padding: var(--s4); }
   .qcard .act { grid-column: 1 / -1; }
   .qcard .act .btn { width: 100%; }
@@ -214,3 +214,11 @@ table.heat td { text-align: center; padding: 10px 6px; border-radius: 8px; font-
 
 html, body { overflow-x: clip; }
 .drop input[type='file'] { max-width: 100%; }
+
+/* Tiến độ, bộ lọc kho đề, đồng hồ làm bài */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.prog td, .prog th { white-space: nowrap; }
+.prog td:first-child { white-space: normal; min-width: 260px; }
+.select { min-height: 38px; padding: 0 10px; border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface); font-size: 14px; }
+.timer { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-strong); }
+.timer.low { background: var(--err-soft); color: var(--err); }

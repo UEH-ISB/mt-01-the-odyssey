@@ -40,13 +40,13 @@ export default function Login() {
   return (
     <div className="login">
       <section className="login-art">
-        <span className="brand"><span className="brand-mark"><RefreshCw size={18} /></span> PLO Loop</span>
+        <span className="brand"><span className="brand-mark"><RefreshCw size={18} /></span> ULO Loop</span>
         <div className="stack">
-          <h1>Biết mình thiếu PLO nào, và đọc gì để bù.</h1>
+          <h1>Biết mình thiếu ULO nào, và đọc gì để bù.</h1>
           <ul className="loop">
-            <li><span className="n"><Layers size={18} /></span><div><b>Test bank gắn PLO</b><br /><span>AI sinh câu hỏi và gợi ý trọng số. Giảng viên duyệt rồi mới phát.</span></div></li>
-            <li><span className="n"><Target size={18} /></span><div><b>Mức đạt theo từng PLO</b><br /><span>Mỗi kết quả truy ngược được tới câu hỏi và trọng số.</span></div></li>
-            <li><span className="n"><BookOpen size={18} /></span><div><b>Đọc đúng chỗ còn thiếu</b><br /><span>Gợi ý trích từ nội dung môn, rồi assignment mới cho PLO đó.</span></div></li>
+            <li><span className="n"><Layers size={18} /></span><div><b>Test bank gắn ULO</b><br /><span>AI sinh câu hỏi và gợi ý trọng số. Giảng viên duyệt rồi mới phát.</span></div></li>
+            <li><span className="n"><Target size={18} /></span><div><b>Mức đạt theo từng ULO</b><br /><span>Mỗi kết quả truy ngược được tới câu hỏi và trọng số.</span></div></li>
+            <li><span className="n"><BookOpen size={18} /></span><div><b>Đọc đúng chỗ còn thiếu</b><br /><span>Gợi ý trích từ nội dung môn, rồi assignment mới cho ULO đó.</span></div></li>
           </ul>
         </div>
         <span className="small" style={{ color: '#c9cdf5' }}>MT-01 · bản nháp Gate 1 · dữ liệu giả lập</span>
