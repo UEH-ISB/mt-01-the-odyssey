@@ -9,8 +9,8 @@ Hướng nghiên cứu gốc là "hệ thống AI agent chuẩn hóa nâng cao c
 **Phạm vi giai đoạn này: chỉ ULO, bỏ qua PLO** *(chốt 2026-12-17)*. ULO (unit learning outcome) là chuẩn đầu ra của **một môn**, lấy từ syllabus; PLO (program learning outcome) là chuẩn đầu ra của **cả chương trình**, nhiều môn cùng góp vào. Đề bài viết theo PLO; đội đo ULO trước vì câu hỏi và nội dung môn đều nằm trong một môn. Nối ULO lên PLO qua ma trận ULO–PLO trong syllabus là việc của giai đoạn sau.
 
 ```
-Syllabus + nội dung môn → AI sinh câu hỏi, gắn ULO, gợi ý trọng số → GIẢNG VIÊN DUYỆT
-        → assignment 10 câu mỗi session → mức đạt theo từng ULO
+Syllabus + nội dung môn → AI sinh kho đề (100–150 câu mỗi chương), gắn ULO, gợi ý trọng số → GIẢNG VIÊN DUYỆT
+        → assignment 10 câu rút từ kho câu đã duyệt, mỗi session → mức đạt theo từng ULO
         → ULO còn thiếu → đoạn cần đọc (có nguồn) → assignment bù → mức đạt mới
 ```
 
@@ -46,12 +46,12 @@ Tiêu chí chấp nhận viết để **test được**. P0 = cần cho "Accepta
 
 | # | Story | Tiêu chí chấp nhận | Ưu tiên | Trang |
 |---|---|---|---|---|
-| US1 | Là giảng viên, tôi muốn tải syllabus và nội dung môn lên, để hệ thống sinh test bank | Gửi 2 file → thấy tiến trình → thấy "N câu đang `PENDING`"; lỗi thì file đã chọn vẫn còn và có **Thử lại** | P0 | Nộp môn học |
+| US1 | Là giảng viên, tôi muốn tải syllabus và nội dung môn lên, để hệ thống sinh test bank | Gửi 2 file → thấy tiến trình → thấy "N câu đang `PENDING`" (kho đề cỡ 100–150 câu mỗi chương); lỗi thì file đã chọn vẫn còn và có **Thử lại** | P0 | Nộp môn học |
 | US2 | Là giảng viên, tôi muốn thấy mỗi câu kèm ULO, trọng số gợi ý và nguồn, để biết câu đó đo gì | Mỗi câu hiện: nội dung, đáp án đúng, ULO × trọng số, mục nội dung đã sinh ra nó | P0 | Test bank |
 | US3 | Là giảng viên, tôi muốn sửa trọng số ULO của câu đang `PENDING` | Sửa được khi `PENDING`; câu `APPROVED` → server trả 409 | P0 | Test bank |
 | US4 | Là giảng viên, tôi muốn duyệt một hoặc nhiều câu, để chỉ câu đã duyệt mới vào assignment | Luôn qua hộp xác nhận; sau khi duyệt câu chuyển `APPROVED`; vai khác gọi API → 403 | P0 | Test bank |
 | US5 | Là giảng viên, tôi muốn biết ULO nào chưa có câu đã duyệt | Bảng độ phủ đếm câu đã duyệt theo từng ULO; ULO bằng 0 được đánh dấu | P0 | Test bank |
-| US6 | Là sinh viên, tôi muốn làm assignment 10 câu của session | Chỉ gồm câu `APPROVED`; phản hồi không chứa đáp án; session chưa đủ câu đã duyệt thì thấy trạng thái chờ | P0 | Assignment |
+| US6 | Là sinh viên, tôi muốn làm assignment 10 câu của session | 10 câu **rút từ kho** câu `APPROVED` của chương ứng với session, không đưa cả kho; phản hồi không chứa đáp án; session chưa đủ câu đã duyệt thì thấy trạng thái chờ | P0 | Assignment |
 | US7 | Là sinh viên, tôi muốn xác nhận trước khi nộp | Hộp xác nhận nêu số câu và các câu chưa trả lời | P0 | Assignment |
 | US8 | Là sinh viên, tôi muốn thấy mức đạt từng ULO và ULO còn thiếu | Mỗi ULO: phần trăm, thanh, nhãn chữ "Đạt" / "Đang thiếu" (không chỉ dựa vào màu) | P0 | Kết quả ULO |
 | US9 | Là sinh viên, tôi muốn biết con số đó đến từ đâu | "Vì sao?" mở bảng: câu, đúng/sai, trọng số, phép tính | P0 | Kết quả ULO |
@@ -71,10 +71,10 @@ Tiêu chí chấp nhận viết để **test được**. P0 = cần cho "Accepta
 Theo "Acceptance demo" của đề bài. Mỗi bước là một màn hình trong [`ui-flow.md`](ui-flow.md).
 
 1. Giảng viên đăng nhập → **Nộp môn học**: chọn syllabus và nội dung → *Gửi và sinh test bank*.
-2. Màn hình **đang xử lý** hiện 4 bước → xong: "Đã sinh 10 câu… đang `PENDING`" → *Mở test bank để duyệt*.
-3. **Test bank** mở sẵn tab *Chờ duyệt*: xem câu, nguồn, ULO × trọng số → sửa một trọng số.
-4. Bấm *Duyệt* → **hộp xác nhận** (câu, đáp án, ULO, trọng số, hệ quả) → *Duyệt* → câu thành `APPROVED`, bảng độ phủ ULO cập nhật.
-5. Đăng xuất, đăng nhập vai sinh viên → **Assignment**: session vừa duyệt chuyển từ "Chờ giảng viên duyệt" sang *Bắt đầu · 10 câu*.
+2. Màn hình **đang xử lý** hiện 4 bước → xong: "Đã sinh 128 câu cho Chương 1… đang `PENDING`" → *Mở test bank để duyệt*.
+3. **Test bank** mở sẵn tab *Chờ duyệt*: xem câu, nguồn, ULO × trọng số → lọc theo ULO hoặc theo mục nội dung → sửa một trọng số.
+4. Chọn một hoặc nhiều câu → *Duyệt* → **hộp xác nhận** (số câu, từng câu, đáp án, ULO, trọng số, hệ quả) → *Duyệt* → câu thành `APPROVED`, bảng độ phủ ULO cập nhật.
+5. Đăng xuất, đăng nhập vai sinh viên → **Assignment**: session vừa duyệt chuyển từ "Chờ giảng viên duyệt" sang *Bắt đầu · 10 câu* (rút từ kho câu đã duyệt).
 6. Làm 10 câu → *Nộp bài* → **xác nhận nộp** → "Đang tính mức đạt theo từng ULO…".
 7. **Kết quả ULO của tôi**: 2/4 ULO đã đạt, còn thiếu ULO2 và ULO3; mở *Vì sao 26%?* thấy từng câu và trọng số.
 8. **Đọc gì để bù**: hai mục của bài giảng tuần 1 cho ULO2; ULO3 báo "chưa có bài đọc để gợi ý".
@@ -107,7 +107,7 @@ Câu chữ dưới đây là câu người dùng đọc trên màn hình.
 
 | Tình huống | Người dùng thấy |
 |---|---|
-| Đang sinh test bank | "Đang sinh test bank… Thường mất 5–20 giây. Bạn có thể ở lại trang này; chưa có gì được gửi tới sinh viên." + 4 bước tiến trình |
+| Đang sinh test bank | "Đang sinh test bank… Kho 100–150 câu có thể mất vài phút. Bạn có thể ở lại trang này; chưa có gì được gửi tới sinh viên." + 4 bước tiến trình |
 | Sinh test bank thất bại, LLM trả sai định dạng | "Không sinh được test bank. Mô hình trả về 3 câu sai định dạng (thiếu đáp án đúng) nên hệ thống không lưu câu nào. Hai file bạn chọn vẫn còn bên dưới." + *Thử lại* |
 | Chưa có môn (giảng viên) | "Chưa có môn học nào. Tải syllabus và nội dung môn lên…" + *Nộp môn học* |
 | Chưa đủ câu đã duyệt (sinh viên) | "Giảng viên chưa duyệt đủ câu hỏi cho session này. Khi duyệt xong, assignment sẽ hiện ở đây. Bạn chưa cần làm gì." — **hành vi đúng**, không phải lỗi *(de-bai.md "Vòng lặp theo từng sinh viên")* |
@@ -135,7 +135,7 @@ Câu chữ dưới đây là câu người dùng đọc trên màn hình.
 
 Chỉ dùng dữ liệu công khai, mô phỏng hoặc đã ẩn danh. Không dùng dữ liệu sinh viên thật.
 
-**Thực thể:** `Course` · `Session` · `Section` (mục nội dung: vị trí, trích đoạn) · `Question` (4 lựa chọn, đáp án, `status`, `source` → Section) · `QuestionULO` (câu × ULO × trọng số) · `Submission` (sinh viên × câu → lựa chọn) · `ULOResult` (tính ra, không lưu tay).
+**Thực thể:** `Course` · `Session` · `Section` (mục nội dung: vị trí, trích đoạn) · `Question` (4 lựa chọn, đáp án, `status`, `source` → Section) · `QuestionULO` (câu × ULO × trọng số) · `Assignment` (một sinh viên × 10 câu đã rút từ kho) · `Submission` (sinh viên × câu → lựa chọn) · `ULOResult` (tính ra, không lưu tay).
 
 **Cách tính mức đạt** — phải truy ngược được *(de-bai.md năng lực B)*:
 
@@ -203,7 +203,7 @@ Cột "Bản nháp đang tạm làm" nói thật hành vi hiện tại của [`w
 | 5 | Giữ yêu cầu ESL của đề cũ? | Không làm | Phạm vi | G1 |
 | 6 | Giữ vai quản lý chương trình và dashboard? | Không làm; chỉ 2 vai | Số vai, phân quyền | G1 |
 | 7 | ~~`de-bai.md` ghi "Streamlit trước" nhưng front-end là React~~ — **đã chốt React** (2026-12-15) | React + Vite | `de-bai.md` đã sửa cho khớp | xong |
-| 8 | Session mở assignment khi nào? | Khi có **đủ 10** câu đã duyệt | Trạng thái "chờ giảng viên duyệt" | Ex 1.3 |
+| 8 | Session mở assignment khi nào? | Khi kho có **đủ 10** câu đã duyệt (đủ rút một đề) | Trạng thái "chờ giảng viên duyệt" | Ex 1.3 |
 | 9 | Câu bỏ trống tính thế nào? | Tính như sai | Mức đạt | Ex 1.3 |
 | 10 | Có cho sửa trọng số sau khi duyệt, hoặc bỏ duyệt? | Không; server trả 409 | §5 | Ex 1.3 |
 | 11 | Sinh viên có được thấy đáp án đúng sau khi nộp? | Chỉ thấy đúng / sai, không thấy đáp án | Bảng truy vết | Ex 1.3 |
@@ -213,5 +213,6 @@ Cột "Bản nháp đang tạm làm" nói thật hành vi hiện tại của [`w
 | 14 | Golden dataset chia bao nhiêu case cho mỗi việc AI; ngưỡng đạt của từng chỉ số eval (brief "Đo thành công bằng gì") | Chưa có dataset | Kết luận eval vòng 1 | trước eval vòng 1 |
 | 15 | "Tiến độ" vẽ theo mỗi lần nộp hay mỗi session? Mỗi điểm là mức đạt **cộng dồn** (công thức §7 lấy lần trả lời mới nhất của mỗi câu) hay mức đạt **riêng** của lần nộp đó? | Chưa có màn hình, chưa có API | US15–US18; `api-contract.md` chưa có endpoint tiến độ | Ex 1.4 |
 | 16 | Thời gian làm bài: bao nhiêu phút cho 10 câu; assignment bù có cùng mức giờ không; câu đã chọn có lưu dần lên server không (mất mạng lúc hết giờ thì mất bài nếu không lưu dần); câu bỏ trống khi tự nộp tính sao (xem dòng 9) | Chưa có đồng hồ | US19, §5 "Nộp assignment", §6 | Ex 1.3 |
+| 17 | Rút 10 câu từ kho thế nào: ngẫu nhiên hay cân theo ULO; mỗi sinh viên một đề khác nhau hay cả lớp chung một đề; có tránh câu sinh viên đã làm không? Chương và session ứng với nhau ra sao (một chương nhiều session?) | Bản nháp `web/` (`mock.ts`) mỗi session chỉ 10–12 câu mẫu, assignment lấy luôn các câu đã duyệt, chưa có bước rút | US6, US11, mức đạt (đề khác nhau thì trọng số khác nhau), API `getAssignment` | Ex 1.3 |
 
-Câu 1–6 lấy nguyên từ `de-bai.md` "Cần chốt"; câu 7–11 phát sinh khi dựng màn hình; câu 12–13 phát sinh khi chuyển sang ULO; câu 14 phát sinh khi thiết kế lại chỉ số thành công; câu 15 phát sinh khi thêm story theo dõi tiến độ; câu 16 phát sinh khi thêm thời gian làm bài.
+Câu 1–6 lấy nguyên từ `de-bai.md` "Cần chốt"; câu 7–11 phát sinh khi dựng màn hình; câu 12–13 phát sinh khi chuyển sang ULO; câu 14 phát sinh khi thiết kế lại chỉ số thành công; câu 15 phát sinh khi thêm story theo dõi tiến độ; câu 16 phát sinh khi thêm thời gian làm bài; câu 17 phát sinh khi đổi sang kho đề 100–150 câu mỗi chương.
