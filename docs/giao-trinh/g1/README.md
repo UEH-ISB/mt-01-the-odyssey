@@ -14,6 +14,8 @@ Bộ bài mẫu cho các deliverable của Gate 1 và các tài liệu thiết k
 | AI agent: thiết kế graph (bài tập 4.1) | [`agent-graph.md`](agent-graph.md) |
 | ADR mức orchestration (buổi 4, mục 3.3) | [`adr-orchestration.md`](adr-orchestration.md) |
 | Bản nháp chạy được | [`web/`](web/) — React 18 + Vite + TypeScript |
+| Quy trình xây project (bảng tóm tắt 14 bước) | [`quy-trinh.md`](quy-trinh.md) |
+| Template brief và PRD | [`templates/brief.md`](templates/brief.md) · [`templates/prd.md`](templates/prd.md) |
 
 > **Cho mentor:** đây là bài mẫu, chỉ đưa ra **sau khi** đội đã tự làm bản của mình. Những điểm đề bài để ngỏ không được chốt hộ ở đây: xem PRD §9.
 
